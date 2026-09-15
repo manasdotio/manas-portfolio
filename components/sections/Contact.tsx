@@ -3,7 +3,6 @@
 import Link from "next/link";
 import styles from "./Contact.module.css";
 import { SOCIAL_LINKS } from "../data/links";
-import CopyEmailButton from "../ui/CopyEmailButton";
 import QuickContactForm from "./QuickContactForm";
 import { playClickSound } from "../ui/sound";
 
@@ -11,47 +10,41 @@ const SOCIAL_ROW_LINKS = SOCIAL_LINKS.filter((item) => item.platform !== "Email"
 
 const Contact = () => {
   return (
-    <section id="contact" className={styles.section} aria-label="Contact">
-      <div className={styles.heading}>
-        <div className={styles.headingEyebrow}>
-          <span className={styles.headingLine} />
-          <span className={styles.headingIndex}>04</span>
+    <section id="contact" className={styles.section} aria-label="Contact and inquiries">
+      <div className={styles.headingWrapper}>
+        <div className={styles.kicker}>
+          <span className={styles.kickerLine} />
+          <span>// 04 — INITIATE CONVERSATION</span>
         </div>
-        <div className={styles.headingRow}>
-          <h2 className={styles.headingPrimary}>Let&apos;s work</h2>
-          <p className={styles.headingSecondary}>together.</p>
-        </div>
+        <h2 className={styles.headingTitle}>
+          Let&apos;s Build Something Exceptional.
+        </h2>
+        <p className={styles.headingSubtitle}>
+          Have an engineering challenge, an ambitious product, or an open fullstack role? Send a message directly or reach out via email.
+        </p>
       </div>
 
       <div className={styles.contentWrap}>
-        <p className={styles.subtext}>
-          Building something interesting? Have an open fullstack or frontend role?
-          I respond to every message, usually within a few hours.
-        </p>
-
-        {/* Click-to-Copy Email */}
-        <div className="mt-4">
-          <CopyEmailButton email="manasdotio@gmail.com" />
-        </div>
-
-        {/* Primary: On-Page Message Form */}
-        <div className="mt-6 w-full">
-          <QuickContactForm />
-        </div>
-
-        <div className={styles.ctaRow}>
+        {/* Direct Email Card */}
+        <div className={styles.directEmailCard}>
+          <span className={styles.emailLabel}>Direct Inquiries</span>
           <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:manasdotio@gmail.com"
+            className={styles.emailValue}
             onClick={() => playClickSound()}
-            className={styles.ctaGhost}
           >
-            Download Resume ↗
+            manasdotio@gmail.com ↗
           </a>
         </div>
 
+        {/* Message Form */}
+        <div className="w-full">
+          <QuickContactForm />
+        </div>
+
+        {/* Understated Social Links Row */}
         <div className={styles.socialRow}>
+          <span className="text-zinc-500">// Connect across the web:</span>
           {SOCIAL_ROW_LINKS.map((item) => (
             <Link
               href={item.href}
@@ -64,6 +57,15 @@ const Contact = () => {
               {item.platform} ↗
             </Link>
           ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => playClickSound()}
+            className={styles.socialLink}
+          >
+            Resume (PDF) ↗
+          </a>
         </div>
       </div>
     </section>

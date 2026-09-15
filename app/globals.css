@@ -1,32 +1,76 @@
 @import "tailwindcss";
- 
-@theme{
-  --font-helvetica: "Helvetica", "Arial", sans-serif;
-  --font-instrument: var(--font-instrument), "Instrument Serif", serif;
-  --font-sans: serif, sans-serif;
 
-  --color-background: #0a0a0a;
-  --color-surface: #111111;
-  --color-border: #2a2a2a;
-  --color-border-hover: oklch(55.2% 0.016 285.938);
+/* ═══════════════════════════════════════════════════════════
+   Design Token System
+   5 surfaces · 3 borders · 4 radii · 5 text · 2 accent
+   ═══════════════════════════════════════════════════════════ */
 
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-instrument: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+
+  /* Surfaces — 5 values, darkest to lightest */
+  --color-surface-0: #07080b;
+  --color-surface-1: #0c0e15;
+  --color-surface-2: #12141c;
+  --color-surface-3: #1a1d28;
+  --color-surface-4: #232838;
+
+  /* Legacy aliases (for components still using old names) */
+  --color-background: #07080b;
+  --color-surface: #0c0e15;
+
+  /* Borders — 3 tiers via opacity */
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-hover: rgba(255, 255, 255, 0.18);
+
+  /* Text — 5 values */
   --color-text-primary: #ffffff;
   --color-text-secondary: #b3b3b3;
   --color-text-muted: #808080;
   --color-text-dim: #555555;
-  --color-text-ghost: #555555;
-  --color-text-hover:oklch(55.2% 0.016 285.938);
+  --color-text-ghost: #333333;
 
+  /* Accent */
   --color-accent: #60a5fa;
-  --color-status-live: #3a7a3a;
-  --color-status-wip: #7a6a2a;
+  --color-accent-strong: #3b82f6;
+
+  /* Status */
+  --color-status-live: #4ade80;
+  --color-status-wip: #fbbf24;
 }
 
 :root {
   --color-text-primary: #ffffff;
   --color-text-secondary: #b3b3b3;
   --color-text-muted: #808080;
-  --color-text-ghost: #555555;
+  --color-text-dim: #555555;
+  --color-text-ghost: #333333;
+
+  /* Surfaces as custom properties (for use in CSS modules) */
+  --surface-0: #07080b;
+  --surface-1: #0c0e15;
+  --surface-2: #12141c;
+  --surface-3: #1a1d28;
+  --surface-4: #232838;
+
+  /* Borders as custom properties */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  /* Radii — 4 values only */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Section spacing */
+  --section-gap: 48px;
+  --heading-gap: 32px;
 }
 
 /* ── Scroll reveal ── */
@@ -43,7 +87,7 @@
   transform: translateY(0);
 }
 
-/* On mobile devices & reduced motion, reveal instantly to avoid scroll stutter & composite delays */
+/* On mobile devices & reduced motion, reveal instantly */
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
@@ -73,16 +117,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #07080b;
+    background: var(--surface-0);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #202534;
-    border-radius: 9999px;
+    background: var(--surface-4);
+    border-radius: var(--radius-full);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #32384c;
+    background: rgba(255, 255, 255, 0.18);
   }
 
   html,
@@ -90,7 +134,7 @@
     width: 100%;
     min-height: 100%;
     overflow-x: hidden;
-    font-family: "Helvetica", "Arial", sans-serif;
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -101,4 +145,3 @@
     text-decoration: none;
   }
 }
-

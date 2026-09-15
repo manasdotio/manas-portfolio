@@ -6,7 +6,7 @@ const Background: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <div
       className="fixed inset-0 z-0 pointer-events-none"
       style={{
-        background: "radial-gradient(120% 120% at 50% 10%, #0d1017 0%, #07080b 100%)",
+        background: "radial-gradient(120% 120% at 50% 10%, #0c0e15 0%, #07080b 100%)",
       }}
     />
 

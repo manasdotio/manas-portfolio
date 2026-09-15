@@ -6,14 +6,15 @@ import CommandMenu from "../ui/CommandMenu";
 import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "../ui/sound";
 
 const NAV_LINKS = [
-  { label: "Work", href: "#projects", keyHint: "W" },
-  { label: "Stack", href: "#stack", keyHint: "S" },
-  { label: "About", href: "#about", keyHint: "A" },
-  { label: "Contact", href: "#contact", keyHint: "C" },
+  { label: "Work", href: "#projects" },
+  { label: "Capabilities", href: "#stack" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Header = () => {
   const [soundState, setSoundState] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setSoundState(isSoundEnabled());
@@ -22,23 +23,12 @@ const Header = () => {
     return () => window.removeEventListener("portfolio_sound_change", handleSoundChange);
   }, []);
 
-  // Keyboard shortcut listener for fast navigation: W, S, A, C (when not in input)
   useEffect(() => {
-    const handleGlobalKey = (e: KeyboardEvent) => {
-      const activeTag = document.activeElement?.tagName;
-      if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      const key = e.key.toUpperCase();
-      const match = NAV_LINKS.find((n) => n.keyHint === key);
-      if (match) {
-        playClickSound();
-        window.location.hash = match.href.replace("#", "");
-      }
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
     };
-
-    window.addEventListener("keydown", handleGlobalKey);
-    return () => window.removeEventListener("keydown", handleGlobalKey);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleSoundToggle = () => {
@@ -49,72 +39,76 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 -mx-4 sm:-mx-6 -mt-4 px-4 sm:px-6 py-2.5 backdrop-blur-md bg-[#0a0a0a]/80 border-b border-[#202430] lg:-mx-24 lg:px-24 transition-colors">
-      <nav className="mx-auto flex w-full max-w-350 items-center justify-between gap-4">
+    <header className="sticky top-5 z-50 w-full transition-all duration-300">
+      <nav
+        className={`mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-2.5 rounded-full transition-all duration-300 ${
+          scrolled
+            ? "bg-[#050505]/80 backdrop-blur-xl border border-white/[0.08] shadow-2xl shadow-black/60"
+            : "bg-[#050505]/40 backdrop-blur-md border border-white/[0.05]"
+        }`}
+      >
         {/* Logo */}
         <Link
           href="/"
           onClick={() => playClickSound()}
-          className="flex items-baseline gap-0 text-text-primary group"
+          className="group flex items-baseline gap-0.5"
         >
-          <span className="text-2xl font-bold leading-none tracking-tight group-hover:text-blue-400 transition-colors">
-            MS
+          <span className="text-base font-semibold tracking-tight text-white transition-colors group-hover:text-zinc-300">
+            Manas
           </span>
-          <span className="font-extrabold text-blue-500 font-instrument text-4xl leading-none -mt-1 -ml-0.5">
+          <span className="font-instrument text-xl font-normal italic leading-none text-zinc-400 transition-colors group-hover:text-white">
             .
           </span>
         </Link>
 
-        {/* Desktop nav — section anchors with keyboard hints */}
-        <ul className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map(({ label, href, keyHint }) => (
+        {/* Desktop Nav Links */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
                 onClick={() => playClickSound()}
-                className="group flex items-center gap-1.5 text-xs font-medium text-[#9ca3af] transition-colors hover:text-white"
+                className="rounded-full px-3.5 py-1.5 text-[13px] font-normal text-zinc-400 transition-all duration-200 hover:text-white hover:bg-white/[0.05]"
               >
-                <span>{label}</span>
-                <kbd className="hidden lg:inline-block rounded bg-[#161922] px-1 py-0.2 font-mono text-[9px] text-[#6b7280] group-hover:text-blue-400 group-hover:bg-[#1e2330] border border-[#232838] transition-colors">
-                  {keyHint}
-                </kbd>
+                {label}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Right Utility: Command Palette Search & Sound Toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Utility: Search, Sound, Available */}
+        <div className="flex items-center gap-2">
           <CommandMenu />
 
-          {/* Sound Toggle Button */}
+          {/* Sound Toggle */}
           <button
             onClick={handleSoundToggle}
-            title={soundState ? "Mute tactile sounds" : "Enable tactile sounds"}
-            className={`hidden sm:inline-flex items-center justify-center rounded-md border p-1.5 transition-colors cursor-pointer ${
+            title={soundState ? "Mute sound" : "Enable tactile sound"}
+            className={`hidden sm:inline-flex items-center justify-center rounded-full p-2 transition-all duration-200 cursor-pointer ${
               soundState
-                ? "border-blue-500/40 bg-blue-500/10 text-blue-400"
-                : "border-[#262a36] bg-[#12141c] text-[#6b7280] hover:text-[#9ca3af] hover:border-[#3b4461]"
+                ? "bg-white/10 text-white"
+                : "text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.05]"
             }`}
           >
             {soundState ? (
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
               </svg>
             ) : (
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
               </svg>
             )}
           </button>
 
+          {/* Available for work pill */}
           <a
             href="#contact"
             onClick={() => playClickSound()}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/8 px-3 py-1 text-xs font-mono font-medium text-emerald-400 transition-colors hover:border-emerald-500/60 hover:text-emerald-300"
+            className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-300 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Open to work
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="hidden sm:inline text-[12px] tracking-tight">Available</span>
           </a>
         </div>
       </nav>

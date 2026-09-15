@@ -6,36 +6,36 @@ import styles from "./Footer.module.css";
 import { playClickSound } from "../ui/sound";
 
 const Footer = () => {
+  const scrollToTop = () => {
+    playClickSound();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className={styles.footer}>
-      <div className="flex flex-col gap-1">
-        <span className={styles.left}>Manas Singh — Fullstack Developer</span>
-        <span className="font-mono text-[10px] text-[#6b7280]">
-          Next.js 16 · React 19 · Asia/Kolkata · 100/100 Core Web Vitals
+      <div className={styles.footerInner}>
+        <span className={styles.leftText}>
+          Manas Singh · Portfolio 2026 · Jaipur, India
         </span>
-      </div>
 
-      <div className="hidden md:flex items-center gap-2 font-mono text-[11px] text-[#6b7280]">
-        <span>Press</span>
-        <kbd className="rounded bg-[#171a24] px-1.5 py-0.5 border border-[#262b3a] text-[#9ca3af]">
-          ⌘K
-        </kbd>
-        <span>for command menu</span>
-      </div>
-
-      <div className={styles.right}>
-        {SOCIAL_LINKS.map((item) => (
-          <Link
-            key={item.platform}
-            href={item.href}
-            target={item.platform === "Email" ? undefined : "_blank"}
-            rel={item.platform === "Email" ? undefined : "noopener noreferrer"}
-            className={styles.socialLink}
-            onClick={() => playClickSound()}
-          >
-            {item.platform}
-          </Link>
-        ))}
+        <div className={styles.rightRow}>
+          <button onClick={scrollToTop} className={styles.backToTop}>
+            ↑ Back to top
+          </button>
+          <span className="text-zinc-700">·</span>
+          {SOCIAL_LINKS.filter(s => s.platform !== "Email").map((item) => (
+            <Link
+              key={item.platform}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              onClick={() => playClickSound()}
+            >
+              {item.platform}
+            </Link>
+          ))}
+        </div>
       </div>
     </footer>
   );

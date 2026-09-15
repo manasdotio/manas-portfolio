@@ -59,17 +59,17 @@ export default function LocalTime() {
     <button
       onClick={handleCopy}
       title="Click to copy local time & timezone"
-      className="group inline-flex items-center gap-2 rounded-full border border-[#262a36] bg-[#12141c]/90 px-3 py-1 font-mono text-[11px] text-[#9ca3af] transition-all duration-200 hover:border-[#3b4255] hover:text-[#e5e7eb] cursor-pointer"
+      className="group inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-[#12141c]/90 px-3 py-1 font-mono text-[11px] text-[#b3b3b3] transition-all duration-200 hover:border-white/[0.18] hover:text-white cursor-pointer"
     >
       <span
         className={`h-2 w-2 rounded-full ${
           isAsleep ? "bg-amber-400" : "bg-green-500 animate-pulse"
         }`}
       />
-      <span className="font-medium text-[#d1d5db]">Jaipur</span>
-      <span className="text-[#4b5563]">·</span>
+      <span className="font-medium text-white">Jaipur</span>
+      <span className="text-[#555555]">·</span>
       <span>{timeStr}</span>
-      <span className="text-[#4b5563]">·</span>
+      <span className="text-[#555555]">·</span>
       <span className={isAsleep ? "text-amber-400" : "text-green-400"}>
         {copied ? "Copied! 📋" : isAsleep ? "🌙 Sleeping" : "🟢 Coding / Active"}
       </span>

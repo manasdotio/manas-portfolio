@@ -130,6 +130,13 @@ export const PORTFOLIO_DATA = {
 
   timeline: [
     {
+      year: "2026",
+      title: "Fullstack Systems & Open Source",
+      description:
+        "Deepening fullstack architecture with Next.js, TypeScript, and modern backend systems. Building production-ready web apps and contributing to open source.",
+      enabled: true,
+    },
+    {
       year: "2025",
       title: "Shipping Real Projects",
       description:

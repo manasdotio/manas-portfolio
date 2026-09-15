@@ -34,14 +34,15 @@ function getRelativeTime(dateStr: string): string {
 }
 
 const LEVEL_COLOR: Record<0 | 1 | 2 | 3, string> = {
-  0: "bg-white/[0.06] hover:bg-white/20",
-  1: "bg-blue-500/40 hover:bg-blue-500/60",
-  2: "bg-blue-500/70 hover:bg-blue-500/90",
+  0: "bg-white/[0.08] hover:bg-white/25",
+  1: "bg-blue-400/40 hover:bg-blue-400/70",
+  2: "bg-blue-400/75 hover:bg-blue-400/90",
   3: "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] hover:bg-blue-300",
 };
 
 export default function LatestPush() {
   const [data, setData] = useState<ActivityData | null>(null);
+  const [hoveredDay, setHoveredDay] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/github-activity")
@@ -52,102 +53,67 @@ export default function LatestPush() {
         }
       })
       .catch(() => {
-        // Fail gracefully
+        // Fail silently
       });
   }, []);
 
   if (!data) {
     return (
-      <div className="w-full max-w-xl min-h-[104px] rounded-xl border border-[#212638]/50 bg-[#0c0e15]/40 p-3.5 backdrop-blur-md animate-pulse">
-        <div className="flex items-center justify-between mb-2.5">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-500/40" />
-            <div className="h-3 w-36 rounded bg-white/5" />
-          </div>
-          <div className="h-3 w-16 rounded bg-white/5" />
-        </div>
-        <div className="h-6 w-3/4 rounded bg-white/5 mb-2.5" />
-        <div className="h-4 w-1/2 rounded bg-white/5" />
+      <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2 backdrop-blur-md animate-pulse">
+        <span className="h-2 w-2 rounded-full bg-blue-500/40" />
+        <span className="font-mono text-xs text-zinc-500">Checking GitHub activity...</span>
       </div>
     );
   }
 
+  const relativeTime = getRelativeTime(data.pushedAt);
+
   return (
-    <div className="w-full max-w-xl rounded-xl border border-[#212638] bg-[#0c0e15]/85 p-3.5 backdrop-blur-md transition-all duration-300 hover:border-[#323b56] shadow-lg shadow-black/40">
-      {/* Header Row: Live Status & Repo */}
-      <div className="flex items-center justify-between flex-wrap gap-2 mb-2.5">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
-          </span>
+    <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl sm:rounded-full border border-white/[0.08] bg-white/[0.02] p-2.5 px-4 backdrop-blur-md transition-all duration-300 hover:border-white/[0.18] hover:bg-white/[0.04]">
+      {/* Live Status indicator + Repo */}
+      <div className="flex items-center gap-2.5">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        </span>
 
-          <span className="text-xs text-[#9ca3af]">
-            Latest push to{" "}
-            {data.repoUrl ? (
-              <a
-                href={data.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playClickSound()}
-                className="font-mono text-xs font-semibold text-[#60a5fa] hover:text-white underline underline-offset-2 transition-colors"
-              >
-                {data.repo}
-              </a>
-            ) : (
-              <span className="font-mono text-xs font-semibold text-[#60a5fa]">
-                {data.repo}
-              </span>
-            )}
-          </span>
-        </div>
+        <span className="text-xs text-zinc-300 font-light">
+          Active on GitHub:{" "}
+          <a
+            href={data.repoUrl || `https://github.com/manasdotio/${data.repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => playClickSound()}
+            className="font-mono font-medium text-white hover:text-blue-400 transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-blue-400"
+          >
+            {data.repo}
+          </a>
+        </span>
 
-        <span className="font-mono text-[11px] text-[#6b7280]">
-          {getRelativeTime(data.pushedAt)}
+        <span className="font-mono text-[11px] text-zinc-500">
+          · {relativeTime}
         </span>
       </div>
 
-      {/* Commit Message Snippet */}
-      {data.commitMessage && (
-        <div className="mb-3 rounded bg-[#131622] px-2.5 py-1 font-mono text-[11px] text-[#9ca3af] truncate border border-[#1e2334]">
-          <span className="text-[#4b5563] mr-1.5">$ git commit -m</span>
-          <span className="text-white">&ldquo;{data.commitMessage}&rdquo;</span>
-        </div>
-      )}
-
-      {/* 30-Day Rolling Commit Heatmap Strip */}
+      {/* 30-Day Activity Sparkline */}
       {data.days && data.days.length > 0 && (
-        <div className="pt-2 border-t border-[#181d2a] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="flex items-center gap-[2px] sm:gap-[3px] max-w-full overflow-x-auto py-0.5">
-            {data.days.map((day) => (
+        <div className="flex items-center gap-2 pt-1 sm:pt-0 sm:pl-3 sm:border-l sm:border-white/[0.08]">
+          <div className="flex items-center gap-[2px]">
+            {data.days.slice(-20).map((day) => (
               <div
                 key={day.date}
-                title={`${day.date}: ${day.count} commit${day.count === 1 ? "" : "s"}`}
-                className={`h-3.5 sm:h-4 w-1.5 sm:w-2 shrink-0 rounded-[1px] sm:rounded-sm transition-colors cursor-pointer ${
+                onMouseEnter={() => setHoveredDay(`${day.date}: ${day.count} commit${day.count === 1 ? "" : "s"}`)}
+                onMouseLeave={() => setHoveredDay(null)}
+                className={`h-3 w-1.5 rounded-[1px] transition-all duration-200 cursor-pointer ${
                   LEVEL_COLOR[day.level]
                 }`}
               />
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-mono text-[#6b7280]">
-            <span>
-              <strong className="text-[#d1d5db] font-medium">
-                {data.totalRecentCommits ?? data.days.reduce((s, d) => s + d.count, 0)}
-              </strong>{" "}
-              pushes in 30d
-            </span>
-            <span>·</span>
-            <a
-              href="https://github.com/manasdotio"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playClickSound()}
-              className="text-[#9ca3af] hover:text-[#60a5fa] transition-colors"
-            >
-              Profile ↗
-            </a>
-          </div>
+          <span className="font-mono text-[10px] text-zinc-500 whitespace-nowrap">
+            {hoveredDay || `${data.totalRecentCommits ?? 12} commits (30d)`}
+          </span>
         </div>
       )}
     </div>

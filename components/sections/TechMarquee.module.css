@@ -1,205 +1,135 @@
 .section {
-  margin-top: 44px;
-  overflow: hidden;
+  padding-top: 10px;
 }
 
-.sectionHeader {
+.headingWrapper {
+  margin-bottom: 48px;
+}
+
+.kicker {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-text-muted);
 }
 
-/* ── Balanced 2x2 Bento Grid ── */
+.kickerLine {
+  width: 24px;
+  height: 1px;
+  background: var(--color-text-dim);
+}
+
+.headingTitle {
+  font-family: var(--font-instrument);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+  margin: 0;
+}
+
+.headingSubtitle {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+/* ── Minimalist Capabilities Grid ── */
 .stackGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .stackGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stackGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
 }
 
 .stackCard {
-  background: #0c0e15;
-  border: 1px solid #1e2434;
-  border-radius: 10px;
-  padding: 20px 22px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.2s ease;
+  transition: all 0.3s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .stackCard:hover {
-    background: #0f121b;
-    transform: translateY(-2px);
-  }
-
-  .stackCard.frontend:hover {
-    border-color: rgba(196, 181, 253, 0.35);
-    box-shadow: 0 8px 24px rgba(196, 181, 253, 0.08);
-  }
-
-  .stackCard.backend:hover {
-    border-color: rgba(125, 211, 252, 0.35);
-    box-shadow: 0 8px 24px rgba(125, 211, 252, 0.08);
-  }
-
-  .stackCard.database:hover {
-    border-color: rgba(134, 239, 172, 0.35);
-    box-shadow: 0 8px 24px rgba(134, 239, 172, 0.08);
-  }
-
-  .stackCard.infra:hover {
-    border-color: rgba(252, 211, 77, 0.35);
-    box-shadow: 0 8px 24px rgba(252, 211, 77, 0.08);
-  }
+.stackCard:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-2);
 }
 
-/* ── Card Header ── */
 .cardHead {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.categoryBadge {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid currentColor;
-  transition: background-color 0.25s ease;
-}
-
-.categoryBadge.frontend {
-  background: rgba(196, 181, 253, 0.1);
-  color: #c4b5fd;
-}
-
-.categoryBadge.backend {
-  background: rgba(125, 211, 252, 0.1);
-  color: #7dd3fc;
-}
-
-.categoryBadge.database {
-  background: rgba(134, 239, 172, 0.1);
-  color: #86efac;
-}
-
-.categoryBadge.infra {
-  background: rgba(252, 211, 77, 0.1);
-  color: #fcd34d;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .categoryLabel {
   margin: 0;
-  font-family: Inter, sans-serif;
   font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.itemCountBadge {
-  font-family: monospace;
-  font-size: 11px;
-  color: #6b7280;
-  background: #121520;
-  border: 1px solid #22283a;
-  padding: 2px 9px;
-  border-radius: 9999px;
-}
-
-/* ── Horizontal Cluster of Tactile Interactive Pills ── */
-.pillsWrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.techPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border-radius: 7px;
-  background: #11141e;
-  border: 1px solid #202636;
-  color: #9ca3af;
-  font-size: 12px;
-  font-family: Inter, sans-serif;
   font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .techPill:hover {
-    background: #161b28;
-    border-color: #353e56;
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-
-  .techPill:hover .pillIcon {
-    color: #ffffff;
-  }
+.categoryIndex {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-dim);
 }
 
-.techPillActive {
-  background: rgba(59, 130, 246, 0.18) !important;
-  border-color: #3b82f6 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 14px rgba(59, 130, 246, 0.3) !important;
-  transform: translateY(-1px);
+.skillsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.pillIcon {
-  color: #6b7280;
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 300;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.skillItem:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.skillIcon {
+  color: var(--color-text-muted);
   transition: color 0.2s ease;
   flex-shrink: 0;
 }
 
-.pillIconActive {
-  color: #60a5fa !important;
-}
-
-.pillText {
-  line-height: 1;
-}
-
-.pillDot {
-  font-size: 8px;
+.skillItem:hover .skillIcon {
   color: #60a5fa;
-  margin-left: 2px;
-}
-
-/* Category Accent colors */
-.frontend .categoryLabel {
-  color: #e5e7eb;
-}
-
-.backend .categoryLabel {
-  color: #e5e7eb;
-}
-
-.database .categoryLabel {
-  color: #e5e7eb;
-}
-
-.infra .categoryLabel {
-  color: #e5e7eb;
-}
-
-@media (max-width: 768px) {
-  .stackGrid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
 }

@@ -84,17 +84,17 @@ export default async function ProjectDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#07080b] text-[#e5e7eb] selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen w-full bg-[#07080b] text-white selection:bg-blue-600 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
       />
       {/* Top Sticky Bar */}
-      <header className="sticky top-0 z-50 border-b border-[#202534] bg-[#07080b]/85 px-6 py-3.5 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-white/[0.10] bg-[#07080b]/85 px-6 py-3.5 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-2 text-xs font-mono font-medium text-[#9ca3af] hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 text-xs font-mono font-medium text-[#b3b3b3] hover:text-white transition-colors"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
             <span>Back to selected work</span>
@@ -106,7 +106,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400 hover:bg-blue-500/20 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400 hover:bg-blue-500/20 hover:text-white transition-colors"
               >
                 <span>Live Demo</span>
                 <span>↗</span>
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#272d3e] bg-[#12151e] px-3 py-1 text-xs font-medium text-[#d1d5db] hover:border-[#3c455d] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.10] bg-[#12141c] px-3 py-1 text-xs font-medium text-white hover:border-white/[0.18] hover:text-white transition-colors"
             >
               <span>GitHub</span>
               <span>↗</span>
@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         {/* Project Header */}
         <div className="mb-10">
           <div className="mb-4 flex items-center gap-3">
-            <span className="rounded bg-[#161a26] border border-[#2b334a] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#60a5fa]">
+            <span className="rounded bg-[#12141c] border border-white/[0.10] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#60a5fa]">
               {project.year}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.name}
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#9ca3af] font-light leading-relaxed max-w-2xl">
+          <p className="text-lg sm:text-xl text-[#b3b3b3] font-light leading-relaxed max-w-2xl">
             {project.caseStudy.tagline}
           </p>
 
@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded border border-[#23293a] bg-[#11141e] px-3 py-1 font-mono text-xs text-[#9ca3af]"
+                className="rounded border border-white/[0.10] bg-[#12141c] px-3 py-1 font-mono text-xs text-[#b3b3b3]"
               >
                 {tag}
               </span>
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Hero Media Preview */}
-        <div className="mb-16 overflow-hidden rounded-xl border border-[#252b3d] bg-[#10131d] shadow-2xl shadow-black/80">
+        <div className="mb-16 overflow-hidden rounded-xl border border-white/[0.10] bg-[#0c0e15] shadow-2xl shadow-black/80">
           <Image
             src={project.image}
             alt={`${project.name} preview`}
@@ -174,7 +174,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Structured Case Study Sections */}
-        <div className="space-y-16 text-sm sm:text-base leading-relaxed text-[#a3a3a3]">
+        <div className="space-y-16 text-sm sm:text-base leading-relaxed text-[#b3b3b3]">
           {/* Section 1: Overview */}
           <section className="space-y-4">
             <div className="flex items-center gap-3">
@@ -183,19 +183,19 @@ export default async function ProjectDetailPage({ params }: Props) {
                 Overview &amp; Context
               </h2>
             </div>
-            <p className="text-[#a3a3a3] leading-relaxed">
+            <p className="text-[#b3b3b3] leading-relaxed">
               {project.caseStudy.overview}
             </p>
           </section>
 
           {/* Section 2: The Challenge & The Solution */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="rounded-lg border border-[#202535] bg-[#0c0f16] p-6 space-y-3">
+            <div className="rounded-lg border border-white/[0.10] bg-[#0c0e15] p-6 space-y-3">
               <div className="flex items-center gap-2">
                 <span className="text-amber-400 text-sm">⚠️</span>
                 <h3 className="font-semibold text-white text-base">The Technical Challenge</h3>
               </div>
-              <p className="text-xs sm:text-sm text-[#9ca3af] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#b3b3b3] leading-relaxed">
                 {project.caseStudy.problem}
               </p>
             </div>
@@ -205,7 +205,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-blue-400 text-sm">💡</span>
                 <h3 className="font-semibold text-white text-base">The Engineered Solution</h3>
               </div>
-              <p className="text-xs sm:text-sm text-[#9ca3af] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#b3b3b3] leading-relaxed">
                 {project.caseStudy.solution}
               </p>
             </div>
@@ -224,13 +224,13 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.caseStudy.architecture.map((arch, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-[#1e2332] bg-[#0d1017] p-5 space-y-2 hover:border-[#333d54] transition-colors"
+                  className="rounded-lg border border-white/[0.10] bg-[#12141c] p-5 space-y-2 hover:border-white/[0.18] transition-colors"
                 >
                   <span className="font-mono text-[10px] text-blue-400 font-semibold uppercase tracking-wider">
                     Architecture 0{i + 1}
                   </span>
                   <h4 className="font-semibold text-white text-sm">{arch.title}</h4>
-                  <p className="text-xs text-[#888888] leading-relaxed">{arch.description}</p>
+                  <p className="text-xs text-[#808080] leading-relaxed">{arch.description}</p>
                 </div>
               ))}
             </div>
@@ -249,7 +249,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.caseStudy.features.map((feat, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 rounded-md border border-[#1a1f2c] bg-[#0b0e14] p-3.5 text-xs text-[#d1d5db]"
+                  className="flex items-start gap-3 rounded-lg border border-white/[0.10] bg-[#0c0e15] p-3.5 text-xs text-white"
                 >
                   <span className="text-blue-400 font-bold mt-0.5">✓</span>
                   <span>{feat}</span>
@@ -267,10 +267,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               </h2>
             </div>
 
-            <div className="rounded-lg border border-[#1e2434] bg-[#0b0d13] p-6 space-y-3">
+            <div className="rounded-lg border border-white/[0.10] bg-[#0c0e15] p-6 space-y-3">
               <ul className="space-y-2.5">
                 {project.caseStudy.learnings.map((learning, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#9ca3af]">
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#b3b3b3]">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
                     <span>{learning}</span>
                   </li>
@@ -281,10 +281,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Bottom Pagination / Next Project */}
-        <div className="mt-20 pt-10 border-t border-[#1f2434] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-20 pt-10 border-t border-white/[0.10] flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link
             href="/#projects"
-            className="text-xs font-mono text-[#9ca3af] hover:text-white transition-colors"
+            className="text-xs font-mono text-[#b3b3b3] hover:text-white transition-colors"
           >
             ← Back to all projects
           </Link>
@@ -294,7 +294,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               href={`/projects/${nextProject.slug}`}
               className="group flex flex-col items-end text-right"
             >
-              <span className="text-[11px] font-mono text-[#6b7280] uppercase tracking-wider">
+              <span className="text-[11px] font-mono text-[#808080] uppercase tracking-wider">
                 Next Project
               </span>
               <span className="font-instrument text-xl text-white group-hover:text-blue-400 transition-colors">

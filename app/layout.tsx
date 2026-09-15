@@ -1,6 +1,12 @@
 import "./globals.css";
 import type { ReactNode } from "react";
-import { Instrument_Serif } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -127,7 +133,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={instrumentSerif.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-black text-white antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"

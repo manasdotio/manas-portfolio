@@ -66,11 +66,11 @@ export default function QuickContactForm() {
   )}&body=${encodeURIComponent(formData.message)}`;
 
   return (
-    <div className="w-full max-w-xl rounded-xl border border-[#202534] bg-[#0c0e16]/80 p-5 sm:p-6 backdrop-blur-md shadow-xl shadow-black/60">
-      <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#1b202d]">
+    <div className="w-full max-w-xl rounded-xl border border-white/[0.10] bg-[#0c0e15]/80 p-5 sm:p-6 backdrop-blur-md shadow-xl shadow-black/60">
+      <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-          <h3 className="font-mono text-xs font-semibold tracking-wider text-[#d1d5db] uppercase">
+          <h3 className="font-mono text-xs font-semibold tracking-wider text-white uppercase">
             Quick Message
           </h3>
         </div>
@@ -90,7 +90,7 @@ export default function QuickContactForm() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-name" className="block font-mono text-[11px] text-[#9ca3af] mb-1">
+            <label htmlFor="contact-name" className="block font-mono text-[11px] text-[#b3b3b3] mb-1">
               Your Name
             </label>
             <input
@@ -100,12 +100,12 @@ export default function QuickContactForm() {
               placeholder="e.g. Sarah Connor"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full rounded-lg border border-[#232838] bg-[#121520] px-3.5 py-2 text-xs text-white placeholder-[#4b5563] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+              className="w-full rounded-lg border border-white/[0.10] bg-[#12141c] px-3.5 py-2 text-xs text-white placeholder-[#555555] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
             />
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="block font-mono text-[11px] text-[#9ca3af] mb-1">
+            <label htmlFor="contact-email" className="block font-mono text-[11px] text-[#b3b3b3] mb-1">
               Email Address
             </label>
             <input
@@ -115,13 +115,13 @@ export default function QuickContactForm() {
               placeholder="sarah@company.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-lg border border-[#232838] bg-[#121520] px-3.5 py-2 text-xs text-white placeholder-[#4b5563] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+              className="w-full rounded-lg border border-white/[0.10] bg-[#12141c] px-3.5 py-2 text-xs text-white placeholder-[#555555] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block font-mono text-[11px] text-[#9ca3af] mb-1">
+          <label htmlFor="contact-message" className="block font-mono text-[11px] text-[#b3b3b3] mb-1">
             Message
           </label>
           <textarea
@@ -131,7 +131,7 @@ export default function QuickContactForm() {
             placeholder="Tell me about your team, role, or project..."
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full resize-none rounded-lg border border-[#232838] bg-[#121520] px-3.5 py-2 text-xs text-white placeholder-[#4b5563] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+            className="w-full resize-none rounded-lg border border-white/[0.10] bg-[#12141c] px-3.5 py-2 text-xs text-white placeholder-[#555555] outline-none transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function QuickContactForm() {
               {feedbackMessage}
             </p>
           ) : (
-            <span className="text-[11px] font-mono text-[#6b7280]">Replies within 24 hours</span>
+            <span className="text-[11px] font-mono text-[#808080]">Replies within 24 hours</span>
           )}
 
           <button

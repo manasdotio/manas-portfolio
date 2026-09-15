@@ -252,13 +252,13 @@ export default function CommandMenu() {
         }}
         title="Open Command Palette (⌘K)"
         aria-label="Open Command Palette"
-        className="group inline-flex items-center gap-1.5 rounded-md border border-[#262a36] bg-[#12141c]/80 px-2.5 py-1 text-xs text-[#9ca3af] transition-colors hover:border-[#3b4461] hover:text-white cursor-pointer"
+        className="group inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-400 transition-all duration-200 hover:border-white/[0.18] hover:bg-white/[0.07] hover:text-white cursor-pointer"
       >
-        <svg className="h-3.5 w-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span className="font-mono text-[11px] sm:font-sans sm:text-xs">Search</span>
-        <kbd className="hidden sm:inline-block rounded bg-[#1e2330] px-1.5 py-0.5 font-mono text-[10px] text-[#9ca3af] group-hover:text-white">
+        <kbd className="hidden sm:inline-block rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 group-hover:text-white">
           ⌘K
         </kbd>
       </button>
@@ -271,12 +271,12 @@ export default function CommandMenu() {
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full max-w-xl overflow-hidden rounded-xl border border-[#2d3345] bg-[#0e1017] shadow-2xl shadow-black/80"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0e15] shadow-2xl shadow-black/80"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center border-b border-[#232736] px-4 py-3">
-          <svg className="h-4 w-4 text-[#60a5fa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="flex items-center border-b border-white/[0.06] px-4 py-3">
+          <svg className="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -285,11 +285,11 @@ export default function CommandMenu() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Type a command or jump to..."
-            className="ml-3 w-full bg-transparent font-sans text-sm text-white placeholder-[#6b7280] outline-none"
+            className="ml-3 w-full bg-transparent font-sans text-sm text-white placeholder-[#808080] outline-none"
           />
           <kbd
             onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded border border-[#2d3345] bg-[#171a24] px-1.5 py-0.5 font-mono text-[10px] text-[#9ca3af] hover:text-white"
+            className="cursor-pointer rounded border border-white/[0.10] bg-[#1a1d28] px-1.5 py-0.5 font-mono text-[10px] text-[#b3b3b3] hover:text-white"
           >
             ESC
           </kbd>
@@ -304,7 +304,7 @@ export default function CommandMenu() {
         {/* Results List */}
         <div className="max-h-[360px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#6b7280]">
+            <div className="py-8 text-center text-xs text-[#808080]">
               No commands matching &ldquo;{search}&rdquo;
             </div>
           ) : (
@@ -320,19 +320,19 @@ export default function CommandMenu() {
                   onMouseEnter={() => setSelectedIndex(i)}
                   className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-xs transition-colors ${
                     isSelected
-                      ? "bg-[#1f2538] text-white"
-                      : "text-[#9ca3af] hover:bg-[#151824] hover:text-white"
+                      ? "bg-[#232838] text-white"
+                      : "text-[#b3b3b3] hover:bg-[#12141c] hover:text-white"
                   }`}
                 >
                   <div className="flex flex-col gap-0.5">
                     <span className="font-medium text-white">{cmd.title}</span>
                     {cmd.subtitle && (
-                      <span className="font-mono text-[11px] text-[#6b7280]">{cmd.subtitle}</span>
+                      <span className="font-mono text-[11px] text-[#808080]">{cmd.subtitle}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
                     {cmd.badge && (
-                      <span className="rounded bg-[#141722] px-2 py-0.5 font-mono text-[10px] text-[#818cf8] border border-[#282d3f]">
+                      <span className="rounded bg-[#12141c] px-2 py-0.5 font-mono text-[10px] text-[#818cf8] border border-white/[0.10]">
                         {cmd.badge}
                       </span>
                     )}
@@ -347,14 +347,14 @@ export default function CommandMenu() {
         </div>
 
         {/* Palette Footer Help */}
-        <div className="flex items-center justify-between border-t border-[#1f2330] bg-[#0a0c12] px-4 py-2 text-[11px] text-[#6b7280]">
+        <div className="flex items-center justify-between border-t border-white/[0.06] bg-[#07080b] px-4 py-2.5 text-[11px] text-zinc-500">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="rounded bg-[#171a24] px-1 py-0.5 font-mono text-[10px]">↑</kbd>{" "}
-              <kbd className="rounded bg-[#171a24] px-1 py-0.5 font-mono text-[10px]">↓</kbd> navigate
+              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↑</kbd>{" "}
+              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↓</kbd> navigate
             </span>
             <span>
-              <kbd className="rounded bg-[#171a24] px-1 py-0.5 font-mono text-[10px]">↵</kbd> select
+              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↵</kbd> select
             </span>
           </div>
           <div>
@@ -366,7 +366,7 @@ export default function CommandMenu() {
                 setSoundState(next);
                 playToggleSound(next);
               }}
-              className="font-mono text-[#9ca3af] hover:text-white cursor-pointer underline underline-offset-2"
+              className="font-mono text-[#b3b3b3] hover:text-white cursor-pointer underline underline-offset-2"
             >
               {soundState ? "Enabled 🔊" : "Muted 🔇"}
             </button>
