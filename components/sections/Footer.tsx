@@ -15,14 +15,14 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <span className={styles.leftText}>
-          Manas Singh · Portfolio 2026 · Jaipur, India
+          Manas Singh · Jaipur, India
         </span>
 
         <div className={styles.rightRow}>
           <button onClick={scrollToTop} className={styles.backToTop}>
             ↑ Back to top
           </button>
-          <span className="text-zinc-700">·</span>
+          <span className="text-[var(--faint)]">·</span>
           {SOCIAL_LINKS.filter(s => s.platform !== "Email").map((item) => (
             <Link
               key={item.platform}

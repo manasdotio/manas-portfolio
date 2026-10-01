@@ -1,135 +1,97 @@
 .section {
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .headingWrapper {
-  margin-bottom: 48px;
+  margin-bottom: 28px;
 }
 
 .kicker {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 9px;
+  margin-bottom: 14px;
+  color: var(--sage);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--color-text-muted);
 }
 
 .kickerLine {
-  width: 24px;
+  width: 20px;
   height: 1px;
-  background: var(--color-text-dim);
+  background: currentColor;
 }
 
 .headingTitle {
-  font-family: var(--font-instrument);
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 400;
-  line-height: 1.1;
-  color: #ffffff;
   margin: 0;
+  color: var(--ink);
+  font-family: var(--font-instrument);
+  font-size: clamp(38px, 4.8vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .headingSubtitle {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 300;
-  color: var(--color-text-muted);
-  max-width: 580px;
-  line-height: 1.6;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-/* ── Minimalist Capabilities Grid ── */
 .stackGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-@media (min-width: 640px) {
-  .stackGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .stackGrid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
 }
 
 .stackCard {
-  background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  transition: all 0.3s ease;
-}
-
-.stackCard:hover {
-  border-color: var(--border-hover);
-  background: var(--surface-2);
+  min-width: 0;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--border-default);
 }
 
 .cardHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
 }
 
 .categoryLabel {
   margin: 0;
-  font-size: 13px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  color: #ffffff;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-family: var(--font-mono);
-}
-
-.categoryIndex {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-text-dim);
 }
 
 .skillsList {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
 }
 
 .skillItem {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-  color: var(--color-text-secondary);
+  gap: 7px;
+  color: var(--ink-soft);
   font-size: 13px;
-  font-weight: 300;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.skillItem:hover {
-  color: #ffffff;
-  transform: translateX(3px);
+  line-height: 1.8;
 }
 
 .skillIcon {
-  color: var(--color-text-muted);
-  transition: color 0.2s ease;
-  flex-shrink: 0;
+  color: var(--sage);
 }
 
-.skillItem:hover .skillIcon {
-  color: #60a5fa;
+@media (max-width: 640px) {
+  .stackGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stackCard {
+    padding: 17px 0 18px;
+  }
 }

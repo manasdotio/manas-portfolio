@@ -76,26 +76,23 @@ export async function GET() {
       // Non-critical
     }
 
-    // Process 30-day heatmap data from public push events
+    // Public events provide a sample of recent pushes, not a contribution count.
     const events = eventsRes.ok ? await eventsRes.json() : [];
     const pushEvents = Array.isArray(events)
       ? events.filter((e) => e.type === "PushEvent")
       : [];
+    // GitHub returns at most 100 events here. Earlier days may be outside that sample.
+    const coverageStart = Array.isArray(events) && events.length === 100
+      ? events[events.length - 1]?.created_at?.slice(0, 10)
+      : null;
 
     const countsByDate: Record<string, number> = {};
     pushEvents.forEach((e) => {
       const d = e.created_at?.slice(0, 10);
       if (d) {
-        const commitCount = e.payload?.commits?.length || 1;
-        countsByDate[d] = (countsByDate[d] || 0) + commitCount;
+        countsByDate[d] = (countsByDate[d] || 0) + 1;
       }
     });
-
-    // Make sure today's active push is represented
-    const todayStr = new Date().toISOString().slice(0, 10);
-    if (!countsByDate[todayStr]) {
-      countsByDate[todayStr] = 1;
-    }
 
     // Generate 30 consecutive days (oldest to newest)
     const days: Array<{
@@ -105,10 +102,12 @@ export async function GET() {
     }> = [];
 
     const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
     for (let i = 29; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(today.getDate() - i);
+      const d = new Date(today);
+      d.setUTCDate(today.getUTCDate() - i);
       const dateStr = d.toISOString().slice(0, 10);
+      if (coverageStart && dateStr < coverageStart) continue;
       const count = countsByDate[dateStr] || 0;
 
       let level: 0 | 1 | 2 | 3 = 0;
@@ -121,7 +120,7 @@ export async function GET() {
       days.push({ date: dateStr, count, level });
     }
 
-    const totalRecentCommits = days.reduce((sum, d) => sum + d.count, 0);
+    const totalRecentPushes = days.reduce((sum, d) => sum + d.count, 0);
 
     return NextResponse.json({
       repo: activeRepo.name,
@@ -129,8 +128,8 @@ export async function GET() {
       repoUrl: activeRepo.html_url,
       commitMessage,
       commitSha,
-      totalRecentCommits,
-      days,
+      totalRecentPushes,
+      days: eventsRes.ok ? days : [],
     });
   } catch {
     return NextResponse.json({ repo: null, pushedAt: null, days: [] });

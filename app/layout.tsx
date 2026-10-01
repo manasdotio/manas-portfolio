@@ -19,11 +19,11 @@ const instrumentSerif = Instrument_Serif({
 export const metadata = {
   metadataBase: new URL("https://manassingh.dev"),
   title: {
-    default: "Manas Singh — Fullstack Developer",
+    default: "Manas Singh — Developer, Builder, Learner",
     template: "%s | Manas Singh",
   },
   description:
-    "Fullstack developer based in Jaipur building complete web applications — from database to UI. Open to full-time roles and freelance projects.",
+    "Developer and curious builder based in Jaipur, making thoughtful web software, learning deeply, and building useful things after midnight.",
   keywords: [
     "fullstack developer",
     "React",
@@ -56,9 +56,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Manas Singh — Fullstack Developer",
+    title: "Manas Singh — Developer, Builder, Learner",
     description:
-      "Fullstack developer based in Jaipur building complete web applications — from database to UI.",
+      "Developer and curious builder based in Jaipur, making thoughtful web software and learning deeply.",
     url: "https://manassingh.dev",
     siteName: "Manas Singh Portfolio",
     images: [
@@ -66,7 +66,7 @@ export const metadata = {
         url: "https://manassingh.dev/og.svg",
         width: 1200,
         height: 630,
-        alt: "Manas Singh — Fullstack Developer",
+        alt: "Manas Singh — Developer, Builder, Learner",
       },
     ],
     locale: "en_US",
@@ -74,8 +74,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manas Singh — Fullstack Developer",
-    description: "Fullstack developer building complete web applications — from database to UI.",
+    title: "Manas Singh — Developer, Builder, Learner",
+    description: "Developer and curious builder building thoughtful web software from Jaipur.",
     creator: "@manasdotio",
     images: ["https://manassingh.dev/og.svg"],
   },
@@ -112,6 +112,8 @@ const jsonLd = {
         "Tailwind CSS",
         "Web Development",
         "Browser Extensions",
+        "Interaction Design",
+        "Music Software",
       ],
     },
     {
@@ -119,7 +121,7 @@ const jsonLd = {
       "@id": "https://manassingh.dev/#website",
       url: "https://manassingh.dev",
       name: "Manas Singh Portfolio",
-      description: "Portfolio of Manas Singh, Fullstack Developer based in Jaipur.",
+      description: "Portfolio of Manas Singh, a curious developer and builder based in Jaipur.",
       publisher: {
         "@id": "https://manassingh.dev/#person",
       },
@@ -134,7 +136,7 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-black text-white antialiased" suppressHydrationWarning>
+      <body className="min-h-screen bg-[var(--paper)] text-[var(--ink)] antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

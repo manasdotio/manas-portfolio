@@ -16,12 +16,10 @@ export default function LocalTime() {
           timeZone: "Asia/Kolkata",
           hour: "numeric",
           minute: "2-digit",
-          second: "2-digit",
           hour12: true,
         });
         setTimeStr(formatter.format(now));
 
-        // Check hour in IST
         const hourFormatter = new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Kolkata",
           hour: "numeric",
@@ -40,12 +38,7 @@ export default function LocalTime() {
   }, []);
 
   if (!timeStr) {
-    return (
-      <div className="flex items-center gap-2 text-xs text-text-muted font-mono">
-        <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-        <span>Jaipur, IN · IST</span>
-      </div>
-    );
+    return <span className="text-[11px] text-[var(--muted)]">Jaipur · IST</span>;
   }
 
   const handleCopy = () => {
@@ -59,19 +52,14 @@ export default function LocalTime() {
     <button
       onClick={handleCopy}
       title="Click to copy local time & timezone"
-      className="group inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-[#12141c]/90 px-3 py-1 font-mono text-[11px] text-[#b3b3b3] transition-all duration-200 hover:border-white/[0.18] hover:text-white cursor-pointer"
+      className="group inline-flex cursor-pointer items-center gap-2 text-[11px] text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
     >
-      <span
-        className={`h-2 w-2 rounded-full ${
-          isAsleep ? "bg-amber-400" : "bg-green-500 animate-pulse"
-        }`}
-      />
-      <span className="font-medium text-white">Jaipur</span>
-      <span className="text-[#555555]">·</span>
+      <span className={`h-1.5 w-1.5 rounded-full ${isAsleep ? "bg-[var(--ochre)]" : "bg-[var(--sage)]"}`} />
+      <span>Jaipur</span>
+      <span className="text-[var(--faint)]">·</span>
       <span>{timeStr}</span>
-      <span className="text-[#555555]">·</span>
-      <span className={isAsleep ? "text-amber-400" : "text-green-400"}>
-        {copied ? "Copied! 📋" : isAsleep ? "🌙 Sleeping" : "🟢 Coding / Active"}
+      <span className={`hidden sm:inline ${isAsleep ? "text-[var(--ochre)]" : "text-[var(--sage)]"}`}>
+        · {copied ? "Copied" : isAsleep ? "quiet hours" : "in the workshop"}
       </span>
     </button>
   );

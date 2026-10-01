@@ -42,10 +42,10 @@ const ScrollProgress = () => {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[60] h-0.5 bg-transparent pointer-events-none" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 bg-transparent" aria-hidden="true">
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-accent/40 via-accent to-accent/40 will-change-transform"
+        className="h-full w-full origin-left bg-[var(--terracotta)] will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

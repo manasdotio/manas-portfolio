@@ -1,378 +1,307 @@
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
-import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "./sound";
-import { PORTFOLIO_DATA } from "../../data/portfolio";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { getEnabledProjects, PORTFOLIO_DATA } from "../../data/portfolio";
+import { playClickSound } from "./sound";
 
 type CommandItem = {
   id: string;
   title: string;
-  category: "Navigation" | "Projects" | "Actions" | "Preferences";
+  category: "Go to" | "Projects" | "Actions";
   subtitle?: string;
   badge?: string;
   action: () => void;
 };
 
+const CATEGORY_ORDER: CommandItem["category"][] = ["Go to", "Projects", "Actions"];
+
 export default function CommandMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [soundState, setSoundState] = useState(false);
-  const [copiedMessage, setCopiedMessage] = useState<string | null>(null);
+  const [shortcutLabel, setShortcutLabel] = useState("Ctrl K");
+  const [message, setMessage] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const resultRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
-    setSoundState(isSoundEnabled());
-    const handleSoundChange = () => setSoundState(isSoundEnabled());
-    window.addEventListener("portfolio_sound_change", handleSoundChange);
-    return () => window.removeEventListener("portfolio_sound_change", handleSoundChange);
+    try { localStorage.removeItem("portfolio_sound"); } catch { /* Storage may be unavailable. */ }
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcutLabel("⌘ K");
   }, []);
 
-  const commands: CommandItem[] = useMemo(() => [
-    // Navigation
-    {
-      id: "nav-work",
-      title: "Jump to Selected Work",
-      category: "Navigation",
-      badge: "Projects",
-      action: () => {
-        window.location.hash = "projects";
-        setIsOpen(false);
-      },
-    },
-    {
-      id: "nav-stack",
-      title: "Jump to Tech Stack",
-      category: "Navigation",
-      badge: "Skills",
-      action: () => {
-        window.location.hash = "stack";
-        setIsOpen(false);
-      },
-    },
-    {
-      id: "nav-about",
-      title: "Jump to About & Timeline",
-      category: "Navigation",
-      badge: "Bio",
-      action: () => {
-        window.location.hash = "about";
-        setIsOpen(false);
-      },
-    },
-    {
-      id: "nav-contact",
-      title: "Jump to Contact",
-      category: "Navigation",
-      badge: "Get in touch",
-      action: () => {
-        window.location.hash = "contact";
-        setIsOpen(false);
-      },
-    },
+  const commands = useMemo<CommandItem[]>(() => {
+    const close = () => setIsOpen(false);
+    const openExternal = (url: string) => {
+      window.open(url, "_blank", "noopener,noreferrer");
+      close();
+    };
 
-    // Projects — dynamically generated from portfolio data
-    ...PORTFOLIO_DATA.projects
-      .filter((p) => p.enabled)
-      .flatMap((p) => {
-        const entries: CommandItem[] = [];
-        if (p.liveUrl && p.liveUrl !== "#") {
-          entries.push({
-            id: `proj-${p.slug}-live`,
-            title: `${p.name} — Live Demo`,
-            subtitle: p.liveUrl.replace("https://", ""),
+    return [
+      ...[
+        { id: "work", title: "Selected work", hash: "projects" },
+        { id: "toolkit", title: "Toolkit", hash: "stack" },
+        { id: "about", title: "About", hash: "about" },
+        { id: "contact", title: "Contact", hash: "contact" },
+      ].map(({ id, title, hash }) => ({
+        id: `nav-${id}`,
+        title,
+        category: "Go to" as const,
+        action: () => {
+          window.location.hash = hash;
+          close();
+        },
+      })),
+      ...getEnabledProjects().flatMap((project) => {
+        const items: CommandItem[] = [{
+          id: `project-${project.slug}`,
+          title: project.name,
+          category: "Projects",
+          badge: "Case study",
+          action: () => { window.location.href = `/projects/${project.slug}`; },
+        }];
+        if (project.liveUrl && project.liveUrl !== "#") {
+          items.push({
+            id: `project-${project.slug}-demo`,
+            title: `${project.name} demo`,
             category: "Projects",
-            badge: p.status,
-            action: () => {
-              window.open(p.liveUrl, "_blank");
-              setIsOpen(false);
-            },
+            badge: "Live",
+            action: () => openExternal(project.liveUrl!),
           });
         }
-        entries.push({
-          id: `proj-${p.slug}-gh`,
-          title: `${p.name} — Source Code`,
-          subtitle: p.githubUrl.replace("https://", ""),
+        items.push({
+          id: `project-${project.slug}-source`,
+          title: `${project.name} source`,
           category: "Projects",
           badge: "GitHub",
-          action: () => {
-            window.open(p.githubUrl, "_blank");
-            setIsOpen(false);
-          },
+          action: () => openExternal(project.githubUrl),
         });
-        return entries;
+        return items;
       }),
-
-    // Actions
-    {
-      id: "act-copy-email",
-      title: "Copy Email Address",
-      subtitle: PORTFOLIO_DATA.personal.email,
-      category: "Actions",
-      badge: "Clipboard",
-      action: () => {
-        navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
-        setCopiedMessage("Email copied to clipboard!");
-        setTimeout(() => {
-          setCopiedMessage(null);
-          setIsOpen(false);
-        }, 1200);
+      {
+        id: "copy-email",
+        title: "Copy email address",
+        subtitle: PORTFOLIO_DATA.personal.email,
+        category: "Actions",
+        action: () => {
+          navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email)
+            .then(() => setMessage("Email copied to clipboard"))
+            .catch(() => setMessage("Could not copy email"));
+        },
       },
-    },
-    {
-      id: "act-resume",
-      title: "Download Resume",
-      subtitle: "Opens resume PDF in new tab",
-      category: "Actions",
-      badge: "PDF",
-      action: () => {
-        window.open("/resume.pdf", "_blank");
-        setIsOpen(false);
+      {
+        id: "resume",
+        title: "Open résumé",
+        category: "Actions",
+        badge: "PDF",
+        action: () => openExternal(PORTFOLIO_DATA.personal.resumeUrl),
       },
-    },
-    {
-      id: "act-gh",
-      title: "View GitHub Profile",
-      subtitle: "github.com/manasdotio",
-      category: "Actions",
-      badge: "Profile",
-      action: () => {
-        window.open("https://github.com/manasdotio", "_blank");
-        setIsOpen(false);
+      {
+        id: "github",
+        title: "GitHub profile",
+        category: "Actions",
+        action: () => openExternal("https://github.com/manasdotio"),
       },
-    },
-    {
-      id: "act-linkedin",
-      title: "View LinkedIn Profile",
-      subtitle: "linkedin.com/in/manasdotio",
-      category: "Actions",
-      badge: "Network",
-      action: () => {
-        window.open("https://www.linkedin.com/in/manasdotio", "_blank");
-        setIsOpen(false);
+      {
+        id: "linkedin",
+        title: "LinkedIn profile",
+        category: "Actions",
+        action: () => openExternal("https://www.linkedin.com/in/manasdotio"),
       },
-    },
-
-    // Preferences
-    {
-      id: "pref-sound",
-      title: soundState ? "Disable Tactile Sounds" : "Enable Tactile Sounds",
-      subtitle: "Synthesized Web Audio clicks on interactions",
-      category: "Preferences",
-      badge: soundState ? "ON" : "OFF",
-      action: () => {
-        const next = !soundState;
-        setSoundEnabled(next);
-        setSoundState(next);
-        playToggleSound(next);
-      },
-    },
-  ], [soundState]);
+    ];
+  }, []);
 
   const filtered = useMemo(() => {
-    if (!search.trim()) return commands;
-    const q = search.toLowerCase();
-    return commands.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        (c.subtitle && c.subtitle.toLowerCase().includes(q)) ||
-        c.category.toLowerCase().includes(q)
+    const query = search.trim().toLowerCase();
+    if (!query) return commands;
+    return commands.filter((command) =>
+      [command.title, command.subtitle, command.badge, command.category]
+        .some((value) => value?.toLowerCase().includes(query))
     );
   }, [commands, search]);
 
   useEffect(() => {
     setSelectedIndex(0);
+    setMessage(null);
   }, [search]);
 
-  // Global keybindings
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if user is actively typing in another form field
-      const activeTag = document.activeElement?.tagName;
-      const isInput = activeTag === "INPUT" || activeTag === "TEXTAREA";
+    if (!isOpen) {
+      setSearch("");
+      setMessage(null);
+      return;
+    }
 
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        setIsOpen((prev) => {
-          if (!prev) playClickSound();
-          return !prev;
-        });
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(frame);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) resultRefs.current[selectedIndex]?.scrollIntoView({ block: "nearest" });
+  }, [isOpen, selectedIndex, filtered]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const active = document.activeElement;
+      const typing = active instanceof HTMLElement &&
+        (active.isContentEditable || active.matches("input, textarea, select"));
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (!isOpen) playClickSound();
+        setIsOpen(!isOpen);
         return;
       }
-
-      if (e.key === "/" && !isInput && !isOpen) {
-        e.preventDefault();
+      if (event.key === "/" && !typing && !isOpen) {
+        event.preventDefault();
         playClickSound();
         setIsOpen(true);
         return;
       }
+      if (!isOpen) return;
 
-      if (isOpen) {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          setIsOpen(false);
-        } else if (e.key === "ArrowDown") {
-          e.preventDefault();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsOpen(false);
+      } else if (active === inputRef.current && event.key === "ArrowDown" && filtered.length) {
+        event.preventDefault();
+        setSelectedIndex((index) => (index + 1) % filtered.length);
+      } else if (active === inputRef.current && event.key === "ArrowUp" && filtered.length) {
+        event.preventDefault();
+        setSelectedIndex((index) => (index - 1 + filtered.length) % filtered.length);
+      } else if (active === inputRef.current && event.key === "Enter") {
+        event.preventDefault();
+        const command = filtered[selectedIndex];
+        if (command) {
           playClickSound();
-          setSelectedIndex((prev) => (prev + 1) % (filtered.length || 1));
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          playClickSound();
-          setSelectedIndex((prev) => (prev - 1 + filtered.length) % (filtered.length || 1));
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          const target = filtered[selectedIndex];
-          if (target) {
-            playClickSound();
-            target.action();
-          }
+          command.action();
         }
       }
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, filtered, selectedIndex]);
+  }, [filtered, isOpen, selectedIndex]);
 
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setSearch("");
-      setCopiedMessage(null);
+  const trapFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("input, button"));
+    if (!controls.length) return;
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
-  }, [isOpen]);
+  };
 
-  if (!isOpen) {
-    return (
+  return (
+    <>
       <button
-        onClick={() => {
-          playClickSound();
-          setIsOpen(true);
-        }}
-        title="Open Command Palette (⌘K)"
-        aria-label="Open Command Palette"
-        className="group inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-400 transition-all duration-200 hover:border-white/[0.18] hover:bg-white/[0.07] hover:text-white cursor-pointer"
+        type="button"
+        onClick={() => { playClickSound(); setIsOpen(true); }}
+        aria-label="Search this site"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--paper-light)] px-3.5 py-1.5 text-xs text-[var(--ink-soft)] transition-colors hover:border-[var(--terracotta)] hover:text-[var(--ink)]"
       >
-        <svg className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg aria-hidden="true" className="h-3.5 w-3.5 text-[var(--muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span className="font-mono text-[11px] sm:font-sans sm:text-xs">Search</span>
-        <kbd className="hidden sm:inline-block rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 group-hover:text-white">
-          ⌘K
-        </kbd>
+        <kbd className="hidden font-mono text-[10px] text-[var(--muted)] sm:inline">{shortcutLabel}</kbd>
       </button>
-    );
-  }
 
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/75 p-4 pt-16 sm:pt-24 backdrop-blur-sm animate-in fade-in duration-150"
-      onClick={() => setIsOpen(false)}
-    >
-      <div
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0e15] shadow-2xl shadow-black/80"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Search Input Bar */}
-        <div className="flex items-center border-b border-white/[0.06] px-4 py-3">
-          <svg className="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            ref={inputRef}
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Type a command or jump to..."
-            className="ml-3 w-full bg-transparent font-sans text-sm text-white placeholder-[#808080] outline-none"
-          />
-          <kbd
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded border border-white/[0.10] bg-[#1a1d28] px-1.5 py-0.5 font-mono text-[10px] text-[#b3b3b3] hover:text-white"
+      {isOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[rgba(8,7,6,0.84)] px-4 pb-6 pt-[min(10vh,88px)]"
+          onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}
+        >
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search and navigate"
+            onKeyDown={trapFocus}
+            className="w-full max-w-[560px] overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--paper-light)] text-[var(--ink)]"
           >
-            ESC
-          </kbd>
-        </div>
-
-        {copiedMessage && (
-          <div className="bg-green-500/10 border-b border-green-500/20 px-4 py-2 text-center font-mono text-xs text-green-400">
-            {copiedMessage}
-          </div>
-        )}
-
-        {/* Results List */}
-        <div className="max-h-[360px] overflow-y-auto p-2">
-          {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#808080]">
-              No commands matching &ldquo;{search}&rdquo;
+            <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
+              <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                ref={inputRef}
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                aria-label="Search sections, projects, and actions"
+                placeholder="Search projects, pages, actions..."
+                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close search"
+                className="shrink-0 rounded border border-[var(--border-default)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--terracotta)]"
+              >
+                ESC
+              </button>
             </div>
-          ) : (
-            filtered.map((cmd, i) => {
-              const isSelected = i === selectedIndex;
-              return (
-                <div
-                  key={cmd.id}
-                  onClick={() => {
-                    playClickSound();
-                    cmd.action();
-                  }}
-                  onMouseEnter={() => setSelectedIndex(i)}
-                  className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-xs transition-colors ${
-                    isSelected
-                      ? "bg-[#232838] text-white"
-                      : "text-[#b3b3b3] hover:bg-[#12141c] hover:text-white"
-                  }`}
-                >
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-medium text-white">{cmd.title}</span>
-                    {cmd.subtitle && (
-                      <span className="font-mono text-[11px] text-[#808080]">{cmd.subtitle}</span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {cmd.badge && (
-                      <span className="rounded bg-[#12141c] px-2 py-0.5 font-mono text-[10px] text-[#818cf8] border border-white/[0.10]">
-                        {cmd.badge}
-                      </span>
-                    )}
-                    {isSelected && (
-                      <span className="font-mono text-[10px] text-[#60a5fa]">↵</span>
-                    )}
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
 
-        {/* Palette Footer Help */}
-        <div className="flex items-center justify-between border-t border-white/[0.06] bg-[#07080b] px-4 py-2.5 text-[11px] text-zinc-500">
-          <div className="flex items-center gap-3">
-            <span>
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↑</kbd>{" "}
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↓</kbd> navigate
-            </span>
-            <span>
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↵</kbd> select
-            </span>
+            <div id="search-results" className="max-h-[min(55dvh,420px)] overflow-y-auto px-2 py-2">
+              {filtered.length === 0 ? (
+                <p className="px-3 py-8 text-center text-sm text-[var(--muted)]">No matches. Try a project or section name.</p>
+              ) : CATEGORY_ORDER.map((category) => {
+                const items = filtered.filter((command) => command.category === category);
+                if (!items.length) return null;
+                return (
+                  <div key={category} className="py-1">
+                    <div className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">{category}</div>
+                    {items.map((command) => {
+                      const index = filtered.findIndex((item) => item.id === command.id);
+                      const selected = index === selectedIndex;
+                      return (
+                        <button
+                          key={command.id}
+                          ref={(element) => { resultRefs.current[index] = element; }}
+                          type="button"
+                          onMouseEnter={() => setSelectedIndex(index)}
+                          onClick={() => { playClickSound(); command.action(); }}
+                          className={`flex w-full items-center justify-between gap-4 rounded-sm px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--terracotta)] ${selected ? "bg-[var(--paper-deep)]" : "hover:bg-[rgba(43,36,30,0.04)]"}`}
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-[13px] text-[var(--ink)]">{command.title}</span>
+                            {command.subtitle && <span className="block truncate text-[11px] text-[var(--muted)]">{command.subtitle}</span>}
+                          </span>
+                          {command.badge && <span className="shrink-0 font-mono text-[10px] text-[var(--muted)]">{command.badge}</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="border-t border-[var(--border-subtle)] px-4 py-2.5 font-mono text-[10px] text-[var(--muted)]">
+              <span role="status">{message || "↑ ↓ move  ·  Enter open  ·  Esc close"}</span>
+            </div>
           </div>
-          <div>
-            <span>Sound: </span>
-            <button
-              onClick={() => {
-                const next = !soundState;
-                setSoundEnabled(next);
-                setSoundState(next);
-                playToggleSound(next);
-              }}
-              className="font-mono text-[#b3b3b3] hover:text-white cursor-pointer underline underline-offset-2"
-            >
-              {soundState ? "Enabled 🔊" : "Muted 🔇"}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+        </div>,
+        document.body
+      )}
+    </>
   );
 }

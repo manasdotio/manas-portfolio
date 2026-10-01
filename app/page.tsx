@@ -6,16 +6,14 @@ import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/sections/Footer";
 import Background from "../components/ui/Background";
-import ScrollProgress from "../components/ui/ScrollProgress";
 import Reveal from "../components/ui/Reveal";
 
 export default function Page() {
   return (
     <Background>
-      <ScrollProgress />
-      <div className="mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16 pt-2">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
         <Header />
-        <main className="flex flex-col space-y-16 sm:space-y-20 md:space-y-24 lg:space-y-28 pb-20">
+        <main className="flex flex-col gap-10 pb-12 sm:gap-14 lg:gap-20">
           <Hero />
 
           <Reveal delay={50}>

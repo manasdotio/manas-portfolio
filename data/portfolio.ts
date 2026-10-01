@@ -30,7 +30,9 @@ export type Project = {
   liveUrl?: string;
   githubUrl: string;
   image: string;
+  previewCaption: string;
   altImage?: string;
+  personalNote?: string;
   caseStudy: CaseStudy;
 };
 
@@ -38,12 +40,6 @@ export type TimelineItem = {
   year: string;
   title: string;
   description: string;
-  enabled: boolean;
-};
-
-export type MetricItem = {
-  value: string;
-  label: string;
   enabled: boolean;
 };
 
@@ -64,7 +60,8 @@ export const PORTFOLIO_DATA = {
     availableForWork: true,
     resumeUrl: "/resume.pdf",
     bioShort:
-      "I build things for the open web — a distraction-free Firefox extension with real users, a browser-based desktop OS running at 60 FPS, and a full-stack video platform with production-grade auth. Self-taught since 2022. Based in Jaipur, open to remote.",
+      "I build browser tools and web apps, from a Firefox extension that clears YouTube's feed to an interactive desktop in the browser. Self-taught since 2022 and based in Jaipur.",
+    workingRule: "Make the quiet parts work before polishing the loud ones.",
   },
 
   socialLinks: [
@@ -121,26 +118,19 @@ export const PORTFOLIO_DATA = {
     { name: "Docker", category: "infra", enabled: false },    // Set to true when needed
   ] as SkillItem[],
 
-  metrics: [
-    { value: "60 FPS", label: "Browser OS window manager", enabled: true },
-    { value: "0 ms", label: "Content flash on Firefox ext.", enabled: true },
-    { value: "3+", label: "Shipped projects with real users", enabled: true },
-    { value: "Open", label: "To full-time & remote roles", enabled: true },
-  ] as MetricItem[],
-
   timeline: [
     {
       year: "2026",
-      title: "Fullstack Systems & Open Source",
+      title: "Building in public",
       description:
-        "Deepening fullstack architecture with Next.js, TypeScript, and modern backend systems. Building production-ready web apps and contributing to open source.",
+        "Refining the projects I use every day and looking for a frontend or fullstack role.",
       enabled: true,
     },
     {
       year: "2025",
-      title: "Shipping Real Projects",
+      title: "First projects in the wild",
       description:
-        "Built Intentional YT (Firefox extension), a browser OS simulator, and VividStream. Actively looking for my first full-time role.",
+        "Published Intentional YT for Firefox and built a browser desktop and a video platform.",
       enabled: true,
     },
     {
@@ -148,30 +138,23 @@ export const PORTFOLIO_DATA = {
       title: "Fullstack & Backend APIs",
       description:
         "Learned Node.js, Express, and MongoDB. Built REST APIs with authentication, token rotation, and database queries.",
-      enabled: true,
+      enabled: false,
     },
     {
       year: "2023",
       title: "React & Modern Frontend",
       description:
         "Built interactive web applications using React, TypeScript, and Tailwind CSS. Focused on clean UI and component reusability.",
-      enabled: true,
+      enabled: false,
     },
     {
       year: "2022",
-      title: "First Steps into Coding",
+      title: "Started teaching myself",
       description:
-        "Started learning programming fundamentals, semantic HTML, modern CSS layouts, and vanilla JavaScript.",
+        "Began with HTML, CSS, and JavaScript, then kept building to learn the rest.",
       enabled: true,
     },
   ] as TimelineItem[],
-
-  currentFocus: [
-    "Actively interviewing for fullstack / frontend roles",
-    "Based in Jaipur · Open to remote or relocation",
-    "Daily builder — check GitHub activity above",
-    "Strong in React, TypeScript, Node.js, MongoDB, PostgreSQL",
-  ],
 
   projects: [
     {
@@ -181,17 +164,18 @@ export const PORTFOLIO_DATA = {
       status: "Live",
       enabled: true,
       description:
-        "Browser-based desktop environment built with React and Vite. Draggable and resizable windows powered by react-rnd, taskbar with window manager, in-memory virtual file system with search, plus Notepad, Photos, and Camera apps.",
+        "An interactive browser desktop with draggable windows, a taskbar, and small utility apps. Built to explore the details of window state and interaction.",
       tags: ["React", "TypeScript", "Tailwind", "Vite"],
       liveUrl: "https://operating-system-nine.vercel.app",
       githubUrl: "https://github.com/manasdotio/operating-system",
       image: "/assets/os.webp",
+      previewCaption: "Browser desktop with its taskbar and app launcher.",
       caseStudy: {
         tagline: "A fully draggable, interactive desktop environment running purely in the browser.",
         overview:
           "Operating System is a personal engineering challenge to recreate the familiar feel and ergonomics of a desktop GUI inside a browser tab. It handles multi-window z-index layering, window minimization/maximization, a centralized taskbar, and pre-installed utility apps.",
         problem:
-          "Managing overlapping, resizable, and draggable windows in React often leads to state collisions, laggy drag events, and complex z-index management. The challenge was building an architecture that feels fluid at 60 FPS while keeping the component tree clean.",
+          "Managing overlapping, resizable, and draggable windows in React can lead to state collisions and complex z-index rules. The challenge was keeping interactions fluid while the component tree stayed understandable.",
         solution:
           "Leveraged react-rnd for hardware-accelerated transforms, coupled with a centralized WindowManager state. Storing window state in an in-memory virtual tree allows instantaneous search across simulated files and seamless window focus switching on click.",
         features: [
@@ -229,12 +213,14 @@ export const PORTFOLIO_DATA = {
       status: "Live",
       enabled: true,
       description:
-        "Lightweight, distraction-free YouTube extension for Firefox & Chromium. Zero tracking, zero content flash at document start, granular toggles to remove home feed, Shorts, and recommendations, plus watch time tracking.",
+        "A browser extension that hides YouTube's home feed, Shorts, and recommendations before they appear. Preferences and watch time stay in the browser.",
       tags: ["JavaScript", "Browser Extension", "Firefox", "Chrome", "CSS"],
       liveUrl: "https://addons.mozilla.org/en-US/firefox/addon/intentional-yt/",
       githubUrl: "https://github.com/manasdotio/intentional-yt",
       image: "/assets/intentional-yt.webp",
+      previewCaption: "The empty home feed is the point: the extension hides it before the page settles.",
       altImage: "/assets/intentional-yt-cluttered.webp",
+      personalNote: "Built for the days I want the video, not the feed.",
       caseStudy: {
         tagline: "A privacy-first browser extension designed to strip distraction from YouTube.",
         overview:
@@ -242,12 +228,12 @@ export const PORTFOLIO_DATA = {
         problem:
           "Most content-blocking extensions inject their styles or scripts after the page loads (DOMContentLoaded), causing an annoying 'flash of unstyled content' (FOUC) where clickbait thumbnails flicker on screen for 300ms before disappearing. Furthermore, many commercial extensions track user viewing data.",
         solution:
-          "Engineered a zero-telemetry architecture injecting declarative CSS rules at 'run_at: document_start' so blacklisted elements are blocked before the first paint occurs. User preferences and watch timers are stored locally using browser.storage.local with 0% external network calls.",
+          "Applied declarative CSS at document_start so selected page elements are hidden before the first paint. Preferences and watch timers are stored locally with browser.storage.local.",
         features: [
-          "Zero flash of algorithmic content via document_start injection",
+          "Early hiding of feed elements via document_start injection",
           "Granular toggle switches: hide homepage feed, comments, or Shorts",
           "Local-first watch time timer keeping you aware of usage",
-          "100% private: no tracking scripts, no telemetry, zero analytics",
+          "No tracking scripts, telemetry, or analytics",
           "Published live on Mozilla Firefox Add-ons (AMO)",
         ],
         architecture: [
@@ -278,13 +264,14 @@ export const PORTFOLIO_DATA = {
       status: "In Progress",
       enabled: true,
       description:
-        "Full-stack MERN video streaming platform with JWT access/refresh token rotation via HttpOnly cookies, Cloudinary-backed media pipeline, and MongoDB aggregation pipelines for feed rankings, watch history, and analytics.",
+        "An in-progress video platform focused on sessions, media uploads, and feed queries. Built with React, Express, MongoDB, and Cloudinary.",
       tags: ["React", "Node.js", "Express", "MongoDB"],
       liveUrl: "#",
       githubUrl: "https://github.com/manasdotio/vividstream",
       image: "/assets/vividstream.svg",
+      previewCaption: "Player interface from an in-progress video platform.",
       caseStudy: {
-        tagline: "Full-stack video streaming and community platform with production-grade authentication.",
+        tagline: "An in-progress video platform with session handling, media uploads, and community features.",
         overview:
           "VividStream is an end-to-end fullstack platform built with the MERN stack (MongoDB, Express, React, Node.js). It supports video uploads with cloud transcode pipelines, channel subscriptions, like/dislike interactions, and personalized watch histories.",
         problem:
@@ -321,3 +308,15 @@ export const PORTFOLIO_DATA = {
     },
   ] as Project[],
 };
+
+const PROJECT_ORDER = ["intentional-yt", "operating-system", "vividstream"];
+
+export function getEnabledProjects(): Project[] {
+  const rank = (slug: string) => {
+    const index = PROJECT_ORDER.indexOf(slug);
+    return index === -1 ? PROJECT_ORDER.length : index;
+  };
+  return PORTFOLIO_DATA.projects
+    .filter((project) => project.enabled)
+    .sort((a, b) => rank(a.slug) - rank(b.slug));
+}

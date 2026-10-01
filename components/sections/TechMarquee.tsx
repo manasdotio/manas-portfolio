@@ -48,14 +48,11 @@ const ICON_MAP: Record<string, IconType> = {
   Linux: SiLinux,
 };
 
-const CATEGORY_META: Record<
-  SkillCategory,
-  { label: string; index: string }
-> = {
-  frontend: { label: "Frontend & UI", index: "01" },
-  backend: { label: "Backend & Systems", index: "02" },
-  database: { label: "Data & Storage", index: "03" },
-  infra: { label: "Tools & Infra", index: "04" },
+const CATEGORY_LABELS: Record<SkillCategory, string> = {
+  frontend: "Interfaces",
+  backend: "APIs",
+  database: "Data",
+  infra: "Tools",
 };
 
 const CATEGORIES: SkillCategory[] = ["frontend", "backend", "database", "infra"];
@@ -64,7 +61,6 @@ const TechMarquee = () => {
   const enabledSkills = PORTFOLIO_DATA.skills.filter((s) => s.enabled);
 
   const stackGroups = CATEGORIES.map((cat) => {
-    const meta = CATEGORY_META[cat];
     const items = enabledSkills
       .filter((s) => s.category === cat)
       .map((s) => ({
@@ -74,8 +70,7 @@ const TechMarquee = () => {
 
     return {
       category: cat,
-      label: meta.label,
-      index: meta.index,
+      label: CATEGORY_LABELS[cat],
       items,
     };
   }).filter((group) => group.items.length > 0);
@@ -85,14 +80,11 @@ const TechMarquee = () => {
       <div className={styles.headingWrapper}>
         <div className={styles.kicker}>
           <span className={styles.kickerLine} />
-          <span>// 02 — CAPABILITIES &amp; ARCHITECTURE</span>
+          <span>02 / Toolkit</span>
         </div>
         <h2 className={styles.headingTitle}>
-          Crafted with Modern Primitives.
+          Tools I reach for.
         </h2>
-        <p className={styles.headingSubtitle}>
-          Specialized across client performance, typed APIs, distributed datastores, and browser runtime environments.
-        </p>
       </div>
 
       <div className={styles.stackGrid}>
@@ -100,7 +92,6 @@ const TechMarquee = () => {
           <article className={styles.stackCard} key={group.label}>
             <div className={styles.cardHead}>
               <h3 className={styles.categoryLabel}>{group.label}</h3>
-              <span className={styles.categoryIndex}>({group.index})</span>
             </div>
 
             <div className={styles.skillsList}>
