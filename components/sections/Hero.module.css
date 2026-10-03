@@ -1,0 +1,200 @@
+.hero {
+  padding: clamp(76px, 9vw, 130px) 0 clamp(54px, 6vw, 80px);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 25px;
+  color: var(--terracotta-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.kicker span {
+  margin-left: 7px;
+  font-size: 14px;
+}
+
+.name {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(3.8rem, 6.4vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.085em;
+  line-height: .98;
+  white-space: nowrap;
+}
+
+.name em {
+  color: var(--terracotta-dark);
+  font-family: var(--font-instrument);
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+
+.role {
+  margin: 19px 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.role span {
+  padding: 0 9px;
+  color: var(--terracotta);
+}
+
+.intro {
+  max-width: 600px;
+  margin: 50px 0 0;
+  color: var(--ink);
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.75;
+}
+
+.personalLine {
+  max-width: 500px;
+  margin: 22px 0 0;
+  color: var(--terracotta-dark);
+  font-family: var(--font-instrument);
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px 30px;
+  margin-top: 46px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border-default);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.links a:hover {
+  color: var(--terracotta-dark);
+}
+
+.links a span {
+  color: var(--terracotta);
+  font-size: 15px;
+}
+
+.artwork {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 0 0 auto;
+}
+
+.artworkFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 2px;
+  background: var(--paper-deep);
+}
+
+.artworkFrame::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(16, 17, 19, .3));
+  content: "";
+  pointer-events: none;
+}
+
+.artworkImage {
+  object-fit: cover;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr);
+    gap: 34px;
+  }
+
+  .name {
+    font-size: clamp(3.1rem, 6.3vw, 4.5rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 65px 0 65px;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .name {
+    font-size: clamp(3.5rem, 11vw, 5.5rem);
+  }
+
+  .intro {
+    margin-top: 39px;
+  }
+
+  .links {
+    margin-top: 35px;
+  }
+
+  .artwork {
+    max-width: 315px;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .name {
+    font-size: clamp(3.2rem, 11.5vw, 4.3rem);
+  }
+
+  .role {
+    line-height: 1.8;
+  }
+
+  .artwork {
+    max-width: 280px;
+    margin-right: 0;
+  }
+}

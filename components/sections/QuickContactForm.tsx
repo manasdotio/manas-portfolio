@@ -123,7 +123,7 @@ export default function QuickContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 bg-[var(--ink)] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--paper)] transition-colors duration-200 hover:bg-[var(--terracotta)] disabled:cursor-wait disabled:opacity-50"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 bg-[var(--terracotta)] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#18120e] transition-colors duration-200 hover:bg-[var(--terracotta-dark)] disabled:cursor-wait disabled:opacity-50"
           >
             {status === "submitting" ? (
               <>

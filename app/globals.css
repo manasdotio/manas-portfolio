@@ -5,43 +5,43 @@
   --font-instrument: var(--font-instrument), "Instrument Serif", Georgia, serif;
   --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
 
-  --color-surface-0: #f7f4ee;
-  --color-surface-1: #fffdfa;
-  --color-surface-2: #efebe3;
-  --color-surface-3: #e4ddd2;
-  --color-surface-4: #d7ccbd;
-  --color-background: #f7f4ee;
-  --color-surface: #fffdfa;
-  --color-border: rgba(43, 36, 30, 0.1);
-  --color-border-default: rgba(43, 36, 30, 0.16);
-  --color-border-hover: rgba(165, 76, 46, 0.4);
-  --color-text-primary: #2b241f;
-  --color-text-secondary: #554c43;
-  --color-text-muted: #71675d;
-  --color-text-dim: #887d71;
-  --color-text-ghost: #a89d91;
-  --color-accent: #a84f31;
-  --color-accent-strong: #8f4129;
-  --color-status-live: #54715a;
-  --color-status-wip: #8b6425;
+  --color-surface-0: #101113;
+  --color-surface-1: #191b1e;
+  --color-surface-2: #222428;
+  --color-surface-3: #303238;
+  --color-surface-4: #41434a;
+  --color-background: #101113;
+  --color-surface: #191b1e;
+  --color-border: rgba(244, 240, 233, 0.1);
+  --color-border-default: rgba(244, 240, 233, 0.18);
+  --color-border-hover: rgba(184, 162, 138, 0.55);
+  --color-text-primary: #e9e6de;
+  --color-text-secondary: #beb9b0;
+  --color-text-muted: #9c978e;
+  --color-text-dim: #817c76;
+  --color-text-ghost: #6f6b67;
+  --color-accent: #b8a28a;
+  --color-accent-strong: #d0bca6;
+  --color-status-live: #a5b8aa;
+  --color-status-wip: #c6b18e;
 }
 
 :root {
-  --ink: #2b241f;
-  --ink-soft: #554c43;
-  --muted: #71675d;
-  --faint: #887d71;
-  --paper: #f7f4ee;
-  --paper-light: #fffdfa;
-  --paper-deep: #efebe3;
-  --paper-dark: #d7ccbd;
-  --terracotta: #a84f31;
-  --terracotta-dark: #8f4129;
-  --sage: #54715a;
-  --ochre: #8b6425;
-  --border-subtle: rgba(43, 36, 30, 0.1);
-  --border-default: rgba(43, 36, 30, 0.16);
-  --border-hover: rgba(165, 76, 46, 0.4);
+  --ink: #e9e6de;
+  --ink-soft: #beb9b0;
+  --muted: #9c978e;
+  --faint: #817c76;
+  --paper: #101113;
+  --paper-light: #191b1e;
+  --paper-deep: #222428;
+  --paper-dark: #41434a;
+  --terracotta: #b8a28a;
+  --terracotta-dark: #d0bca6;
+  --sage: #a5b8aa;
+  --ochre: #c6b18e;
+  --border-subtle: rgba(244, 240, 233, 0.1);
+  --border-default: rgba(244, 240, 233, 0.18);
+  --border-hover: rgba(184, 162, 138, 0.55);
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -77,6 +77,7 @@
   html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+    color-scheme: dark;
   }
 
   body {
@@ -94,7 +95,7 @@
 
   ::selection {
     background: var(--terracotta);
-    color: #fffaf4;
+    color: #17120e;
   }
 
   ::-webkit-scrollbar {

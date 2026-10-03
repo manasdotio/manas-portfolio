@@ -64,10 +64,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--terracotta)] selection:text-[#fffaf4]">
+    <div className="min-h-screen w-full bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--terracotta)] selection:text-[#18120e]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }} />
 
-      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[rgba(247,244,238,0.94)] px-5 py-3.5 backdrop-blur-md sm:px-8">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[rgba(16,17,19,0.94)] px-5 py-3.5 backdrop-blur-md sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <Link href="/#projects" className="group inline-flex items-center gap-2 text-xs text-[var(--ink-soft)] transition-colors hover:text-[var(--terracotta-dark)]">
             <span className="transition-transform group-hover:-translate-x-1">←</span>
@@ -80,9 +80,9 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[var(--terracotta)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#fffaf4] transition-colors hover:bg-[var(--terracotta-dark)]"
+                className="inline-flex items-center gap-1.5 bg-[var(--terracotta)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#18120e] transition-colors hover:bg-[var(--terracotta-dark)]"
               >
-                Live demo <span>↗</span>
+                {project.slug === "intentional-yt" ? "Visit site" : "Live demo"} <span>↗</span>
               </a>
             )}
             <a
@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
               <p className="text-sm leading-[1.7]">{project.caseStudy.problem}</p>
             </div>
-            <div className="border border-[rgba(85,115,93,0.35)] bg-[rgba(85,115,93,0.09)] p-6">
+            <div className="border border-[rgba(167,211,179,0.35)] bg-[rgba(167,211,179,0.08)] p-6">
               <div className="mb-3 flex items-center gap-2 text-[var(--sage)]">
                 <span className="font-instrument text-xl">✳</span>
                 <h3 className="text-sm font-semibold text-[var(--ink)]">The approach</h3>

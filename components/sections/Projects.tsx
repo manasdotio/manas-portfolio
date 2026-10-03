@@ -41,17 +41,12 @@ const Projects = () => {
               <figure className={`${styles.imageWrap} ${isYt ? styles.intentionalImageWrap : ""}`}>
                 <Image
                   src={project.image}
-                  alt={isYt ? "Intentional YT hiding the YouTube home feed with its extension controls open" : `${project.name} interface preview`}
+                  alt={isYt ? "Intentional YT extension controls beside a YouTube video" : `${project.name} interface preview`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                   className={styles.projectImage}
                   {...(index === 0 ? { priority: true } : { loading: "lazy" as const })}
                 />
-                {isYt && (
-                  <figcaption className={styles.imageCaption}>
-                    Firefox extension / home feed hidden
-                  </figcaption>
-                )}
               </figure>
 
               {/* Card Content */}
@@ -68,7 +63,7 @@ const Projects = () => {
 
                 {isYt && (
                   <div className={styles.publishNote}>
-                    Published on Firefox Add-ons
+                    Available for Chrome, Edge &amp; Firefox
                   </div>
                 )}
 
@@ -107,7 +102,7 @@ const Projects = () => {
                       className={styles.actionLink}
                       onClick={() => playClickSound()}
                     >
-                      Live Demo ↗
+                      {isYt ? "Visit site" : "Live Demo"} ↗
                     </a>
                   )}
                   <a

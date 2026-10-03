@@ -60,7 +60,7 @@ export const PORTFOLIO_DATA = {
     availableForWork: true,
     resumeUrl: "/resume.pdf",
     bioShort:
-      "I build browser tools and web apps, from a Firefox extension that clears YouTube's feed to an interactive desktop in the browser. Self-taught since 2022 and based in Jaipur.",
+      "I build browser tools and web apps, from a cross-browser extension that clears YouTube's feed to an interactive desktop in the browser. Self-taught since 2022 and based in Jaipur.",
     workingRule: "Make the quiet parts work before polishing the loud ones.",
   },
 
@@ -213,41 +213,42 @@ export const PORTFOLIO_DATA = {
       status: "Live",
       enabled: true,
       description:
-        "A browser extension that hides YouTube's home feed, Shorts, and recommendations before they appear. Preferences and watch time stay in the browser.",
-      tags: ["JavaScript", "Browser Extension", "Firefox", "Chrome", "CSS"],
-      liveUrl: "https://addons.mozilla.org/en-US/firefox/addon/intentional-yt/",
+        "A free, open-source extension for Chrome, Edge, and Firefox. Hide YouTube feeds, Shorts, and recommendations, set a daily watch limit, and keep your data in the browser.",
+      tags: ["Browser Extension", "Chrome / Edge / Firefox", "JavaScript", "CSS"],
+      liveUrl: "https://www.intentionalyt.me/",
       githubUrl: "https://github.com/manasdotio/intentional-yt",
-      image: "/assets/intentional-yt.webp",
-      previewCaption: "The empty home feed is the point: the extension hides it before the page settles.",
+      image: "/assets/intentional-yt-card.webp",
+      previewCaption: "The extension controls alongside a video, with distracting YouTube surfaces hidden.",
       altImage: "/assets/intentional-yt-cluttered.webp",
       personalNote: "Built for the days I want the video, not the feed.",
       caseStudy: {
-        tagline: "A privacy-first browser extension designed to strip distraction from YouTube.",
+        tagline: "A free, open-source way to watch YouTube with fewer distractions and a daily watch budget.",
         overview:
-          "Intentional YT is an open-source browser add-on published on Firefox AMO and compatible with Chromium browsers. It lets users reclaim their focus by surgically removing the homepage algorithm, infinite Shorts shelf, and sidebar recommendations without breaking core video playback.",
+          "Intentional YT is a free, MIT-licensed extension available for Chrome, Edge, and Firefox. It gives people separate controls for YouTube's home feed, Shorts, recommendations, comments, and thumbnails, plus daily playback limits, break reminders, and Focus Lock. Settings and watch-time counters stay in the browser.",
         problem:
-          "Most content-blocking extensions inject their styles or scripts after the page loads (DOMContentLoaded), causing an annoying 'flash of unstyled content' (FOUC) where clickbait thumbnails flicker on screen for 300ms before disappearing. Furthermore, many commercial extensions track user viewing data.",
+          "YouTube's feeds, Shorts, and recommendations can pull someone away from the video they meant to watch. Hiding those surfaces after they render still lets distractions flash on screen, while a simple hide switch does not help people manage how long they watch.",
         solution:
-          "Applied declarative CSS at document_start so selected page elements are hidden before the first paint. Preferences and watch timers are stored locally with browser.storage.local.",
+          "Load blocking styles at document_start so selected distractions are hidden early. Keep the controls separate so users can preserve search or subscriptions, track active playback against a daily budget, and add scheduled blocking or a Focus Lock cooldown. Store preferences and counters locally without an account or extension telemetry.",
         features: [
-          "Early hiding of feed elements via document_start injection",
-          "Granular toggle switches: hide homepage feed, comments, or Shorts",
-          "Local-first watch time timer keeping you aware of usage",
-          "No tracking scripts, telemetry, or analytics",
-          "Published live on Mozilla Firefox Add-ons (AMO)",
+          "Separate controls for the home feed, sidebar recommendations, Shorts, comments, and thumbnails",
+          "Early hiding of distracting elements with a document_start stylesheet",
+          "Daily limit that counts active playback and pauses videos at the threshold",
+          "Break reminders, scheduled blocking, and Focus Lock with a PIN and cooldown",
+          "Browser-local settings and watch-time counters with no account or telemetry",
+          "Free, MIT-licensed releases for Chrome, Edge, and Firefox",
         ],
         architecture: [
           {
-            title: "Early DOM Interception",
-            description: "Content script rules applied before initial render to prevent visual layout flashing.",
+            title: "Early Distraction Blocking",
+            description: "A blocking stylesheet loads at document_start so selected YouTube surfaces are hidden early in page loading.",
           },
           {
-            title: "Local Storage State Machine",
-            description: "Synchronizes extension popup toggles with active YouTube tabs via browser runtime messaging.",
+            title: "Local Preferences and Counters",
+            description: "The extension keeps control settings, blocklists, and watch-time counters in local browser storage instead of requiring an account.",
           },
           {
-            title: "Zero-Dependency Footprint",
-            description: "Built with pure vanilla JavaScript and high-performance CSS attribute selectors for minimum memory overhead.",
+            title: "Playback-Aware Limits",
+            description: "A daily budget counts active video playback, pauses videos at the limit, and resets the local counter at midnight.",
           },
         ],
         learnings: [

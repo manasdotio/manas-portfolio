@@ -71,6 +71,10 @@
   background: var(--paper-deep);
 }
 
+.intentionalImageWrap {
+  background: #dceafa;
+}
+
 .projectImage {
   object-fit: cover;
   filter: saturate(0.88) contrast(0.98);
@@ -78,28 +82,8 @@
 }
 
 .intentionalImageWrap .projectImage {
-  object-position: right top;
-  transform: scale(2.5);
-  transform-origin: right top;
-}
-
-.projectCard:hover .intentionalImageWrap .projectImage {
-  transform: scale(2.5);
-}
-
-.imageCaption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  max-width: 100%;
-  padding: 8px 11px;
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  background: var(--paper);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  object-fit: contain;
+  filter: none;
 }
 
 .projectCard:hover .projectImage:not(.intentionalImageWrap .projectImage) {

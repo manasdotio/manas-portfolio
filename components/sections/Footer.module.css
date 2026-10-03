@@ -2,7 +2,7 @@
   width: 100%;
   padding: 28px 24px 36px;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(255, 233, 211, 0.025);
+  background: var(--paper-light);
 }
 
 .footerInner {

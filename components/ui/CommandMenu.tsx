@@ -280,7 +280,7 @@ export default function CommandMenu() {
                           type="button"
                           onMouseEnter={() => setSelectedIndex(index)}
                           onClick={() => { playClickSound(); command.action(); }}
-                          className={`flex w-full items-center justify-between gap-4 rounded-sm px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--terracotta)] ${selected ? "bg-[var(--paper-deep)]" : "hover:bg-[rgba(43,36,30,0.04)]"}`}
+                          className={`flex w-full items-center justify-between gap-4 rounded-sm px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--terracotta)] ${selected ? "bg-[var(--paper-deep)]" : "hover:bg-[var(--paper-deep)]"}`}
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-[13px] text-[var(--ink)]">{command.title}</span>
