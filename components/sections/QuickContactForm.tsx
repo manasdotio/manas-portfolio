@@ -83,9 +83,9 @@ export default function QuickContactForm() {
   )}&body=${encodeURIComponent(formData.message)}`;
 
   return (
-    <div className="w-full rounded-[14px] border border-white/[0.08] bg-[#0c0e13] p-6 sm:p-7">
-      <div className="flex items-center justify-between gap-3 mb-5 pb-3.5 border-b border-white/[0.07]">
-        <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-200 uppercase">
+    <div className="w-full rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 sm:p-7">
+      <div className="flex items-center justify-between gap-3 mb-5 pb-3.5 border-b border-[var(--border-subtle)]">
+        <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--color-text-primary)] uppercase">
           Send a Note
         </h3>
         <a
@@ -93,7 +93,7 @@ export default function QuickContactForm() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => playClickSound()}
-          className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400 hover:text-zinc-100 transition-colors"
+          className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
           title="Compose in Gmail Web"
         >
           <span>Open in Gmail</span>
@@ -115,7 +115,7 @@ export default function QuickContactForm() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-name" className="block font-mono text-[11px] text-zinc-400 mb-1.5">
+            <label htmlFor="contact-name" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
               Name
             </label>
             <input
@@ -125,12 +125,12 @@ export default function QuickContactForm() {
               placeholder="Your name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full rounded-lg border border-white/[0.09] bg-[#12151c] px-3.5 py-2.5 text-[13px] text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/30"
+              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
             />
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="block font-mono text-[11px] text-zinc-400 mb-1.5">
+            <label htmlFor="contact-email" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
               Email
             </label>
             <input
@@ -140,13 +140,13 @@ export default function QuickContactForm() {
               placeholder="you@company.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-lg border border-white/[0.09] bg-[#12151c] px-3.5 py-2.5 text-[13px] text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/30"
+              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block font-mono text-[11px] text-zinc-400 mb-1.5">
+          <label htmlFor="contact-message" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
             Message
           </label>
           <textarea
@@ -156,7 +156,7 @@ export default function QuickContactForm() {
             placeholder="Tell me about your team, role, or project..."
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full resize-none rounded-lg border border-white/[0.09] bg-[#12151c] px-3.5 py-2.5 text-[13px] text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/30"
+            className="w-full resize-none rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
           />
         </div>
 
@@ -165,24 +165,26 @@ export default function QuickContactForm() {
             {feedbackMessage ? (
               <p
                 className={`text-xs font-mono ${
-                  status === "success" ? "text-emerald-400" : "text-rose-400"
+                  status === "success" ? "text-emerald-500" : "text-rose-500"
                 }`}
               >
                 {feedbackMessage}
               </p>
             ) : (
-              <span className="text-[11px] font-mono text-zinc-500">Typically replies within 24h</span>
+              <span className="text-[11px] font-mono text-[var(--color-text-muted)]">
+                Typically replies within 24h
+              </span>
             )}
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4.5 py-2.5 text-xs font-medium text-zinc-950 transition-colors duration-200 hover:bg-white disabled:opacity-50 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4.5 py-2.5 text-xs font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] disabled:opacity-50 cursor-pointer shrink-0"
           >
             {status === "submitting" ? (
               <>
-                <span className="h-3 w-3 animate-spin rounded-full border-2 border-zinc-900 border-t-transparent" />
+                <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 <span>Sending...</span>
               </>
             ) : status === "success" ? (

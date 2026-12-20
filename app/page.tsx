@@ -15,7 +15,7 @@ export default function Page() {
       <ScrollProgress />
       <div className="mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16 pt-2">
         <Header />
-        <main className="flex flex-col space-y-16 sm:space-y-20 md:space-y-24 lg:space-y-28 pb-20">
+        <main className="flex flex-col space-y-14 sm:space-y-16 md:space-y-20 lg:space-y-22 pb-20">
           <Hero />
 
           <Reveal delay={50}>

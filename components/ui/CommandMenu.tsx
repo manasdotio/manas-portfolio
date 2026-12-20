@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "./sound";
+import { useTheme } from "./theme";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 type CommandItem = {
@@ -17,6 +18,7 @@ type CommandItem = {
 export default function CommandMenu() {
   const router = useRouter();
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -184,6 +186,18 @@ export default function CommandMenu() {
 
       // Preferences
       {
+        id: "pref-theme",
+        title: theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode",
+        subtitle: "Toggle archival light and matte dark theme",
+        category: "Preferences",
+        badge: theme === "light" ? "LIGHT" : "DARK",
+        action: () => {
+          const next = toggleTheme();
+          playToggleSound(next === "light");
+          setIsOpen(false);
+        },
+      },
+      {
         id: "pref-sound",
         title: soundState ? "Disable Tactile Sounds" : "Enable Tactile Sounds",
         subtitle: "Synthesized Web Audio clicks on interactions",
@@ -197,7 +211,7 @@ export default function CommandMenu() {
         },
       },
     ];
-  }, [soundState, pathname, router]);
+  }, [soundState, theme, toggleTheme, pathname, router]);
 
   const filtered = useMemo(() => {
     if (!search.trim()) return commands;
@@ -314,13 +328,13 @@ export default function CommandMenu() {
         }}
         title="Open Command Palette (⌘K)"
         aria-label="Open Command Palette"
-        className="group inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-zinc-400 transition-colors duration-200 hover:border-white/[0.16] hover:bg-white/[0.04] hover:text-zinc-100 cursor-pointer"
+        className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--chip-bg)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)] cursor-pointer"
       >
-        <svg className="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-zinc-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <svg className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span className="font-mono text-[11px] sm:font-sans sm:text-xs">Search</span>
-        <kbd className="hidden sm:inline-block rounded bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 group-hover:text-zinc-200">
+        <kbd className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]">
           ⌘K
         </kbd>
       </button>
@@ -331,7 +345,7 @@ export default function CommandMenu() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/75 p-4 pt-16 sm:pt-24 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 p-4 pt-16 sm:pt-24 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={() => setIsOpen(false)}
     >
       <div
@@ -339,12 +353,12 @@ export default function CommandMenu() {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0e15] shadow-2xl shadow-black/80"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--surface-1)] shadow-2xl shadow-black/25"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center border-b border-white/[0.06] px-4 py-3">
-          <svg className="h-4 w-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="flex items-center border-b border-[var(--border-subtle)] px-4 py-3">
+          <svg className="h-4 w-4 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -356,13 +370,13 @@ export default function CommandMenu() {
             aria-label="Search commands"
             aria-controls="command-menu-list"
             aria-activedescendant={activeCommandId ? `cmd-option-${activeCommandId}` : undefined}
-            className="ml-3 w-full bg-transparent font-sans text-sm text-white placeholder-[#808080] outline-none"
+            className="ml-3 w-full bg-transparent font-sans text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] outline-none"
           />
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close command palette"
-            className="cursor-pointer rounded border border-white/[0.10] bg-[#1a1d28] px-1.5 py-0.5 font-mono text-[10px] text-[#b3b3b3] hover:text-white"
+            className="cursor-pointer rounded border border-[var(--border-default)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
           >
             ESC
           </button>
@@ -372,7 +386,7 @@ export default function CommandMenu() {
           <div
             role="status"
             aria-live="polite"
-            className="bg-green-500/10 border-b border-green-500/20 px-4 py-2 text-center font-mono text-xs text-green-400"
+            className="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center font-mono text-xs text-emerald-500"
           >
             {copiedMessage}
           </div>
@@ -386,7 +400,7 @@ export default function CommandMenu() {
           className="max-h-[360px] overflow-y-auto p-2"
         >
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#808080]">
+            <div className="py-8 text-center text-xs text-[var(--color-text-muted)]">
               No commands matching &ldquo;{search}&rdquo;
             </div>
           ) : (
@@ -409,24 +423,24 @@ export default function CommandMenu() {
                   onMouseEnter={() => setSelectedIndex(i)}
                   className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${
                     isSelected
-                      ? "bg-[#232838] text-white"
-                      : "text-[#b3b3b3] hover:bg-[#12141c] hover:text-white"
+                      ? "bg-[var(--surface-3)] text-[var(--color-text-primary)]"
+                      : "text-[var(--color-text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--color-text-primary)]"
                   }`}
                 >
                   <div className="flex flex-col gap-0.5">
-                    <span className="font-medium text-white">{cmd.title}</span>
+                    <span className="font-medium text-[var(--color-text-primary)]">{cmd.title}</span>
                     {cmd.subtitle && (
-                      <span className="font-mono text-[11px] text-[#808080]">{cmd.subtitle}</span>
+                      <span className="font-mono text-[11px] text-[var(--color-text-muted)]">{cmd.subtitle}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
                     {cmd.badge && (
-                      <span className="rounded bg-[#12151c] px-2 py-0.5 font-mono text-[10px] text-zinc-400 border border-white/[0.08]">
+                      <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] border border-[var(--border-subtle)]">
                         {cmd.badge}
                       </span>
                     )}
                     {isSelected && (
-                      <span className="font-mono text-[10px] text-sky-300">↵</span>
+                      <span className="font-mono text-[10px] text-[var(--color-accent-strong)]">↵</span>
                     )}
                   </div>
                 </button>
@@ -436,14 +450,14 @@ export default function CommandMenu() {
         </div>
 
         {/* Palette Footer Help */}
-        <div className="flex items-center justify-between border-t border-white/[0.06] bg-[#07080b] px-4 py-2.5 text-[11px] text-zinc-500">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--surface-0)] px-4 py-2.5 text-[11px] text-[var(--color-text-muted)]">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↑</kbd>{" "}
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↓</kbd> navigate
+              <kbd className="rounded bg-[var(--surface-2)] px-1 py-0.5 font-mono text-[10px]">↑</kbd>{" "}
+              <kbd className="rounded bg-[var(--surface-2)] px-1 py-0.5 font-mono text-[10px]">↓</kbd> navigate
             </span>
             <span>
-              <kbd className="rounded bg-[#1a1d28] px-1 py-0.5 font-mono text-[10px]">↵</kbd> select
+              <kbd className="rounded bg-[var(--surface-2)] px-1 py-0.5 font-mono text-[10px]">↵</kbd> select
             </span>
           </div>
           <div>
@@ -456,7 +470,7 @@ export default function CommandMenu() {
                 setSoundState(next);
                 playToggleSound(next);
               }}
-              className="font-mono text-[#b3b3b3] hover:text-white cursor-pointer underline underline-offset-2"
+              className="font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer underline underline-offset-2"
             >
               {soundState ? "On" : "Off"}
             </button>

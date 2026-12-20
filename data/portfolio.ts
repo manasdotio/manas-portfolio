@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
     availableForWork: true,
     resumeUrl: "/resume.pdf",
     bioShort:
-      "I build things for the open web — a zero-telemetry YouTube focus extension across Chrome, Firefox, and Edge (26 languages), a browser-based desktop OS with a POSIX virtual file system, and a full-stack video backend. Based in Jaipur, open to remote.",
+      "Fullstack developer building a zero-telemetry YouTube extension (Chrome, Firefox, Edge), a browser OS with a POSIX virtual file system, and MERN video APIs.",
   },
 
   socialLinks: [

@@ -112,13 +112,13 @@
   color: var(--color-text-muted);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(255, 255, 255, 0.12);
+  text-decoration-color: var(--border-default);
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .socialLink:hover {
-  color: #ffffff;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  color: var(--color-text-primary);
+  text-decoration-color: var(--border-hover);
 }
 
 .formCol {

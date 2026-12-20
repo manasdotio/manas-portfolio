@@ -128,14 +128,14 @@
 }
 
 .skillButton:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.035);
+  color: var(--color-text-primary);
+  background: var(--chip-bg);
 }
 
 .skillItemActive {
-  color: #ffffff;
-  background: rgba(147, 197, 253, 0.08);
-  border-color: rgba(147, 197, 253, 0.25);
+  color: var(--color-text-primary);
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-border);
 }
 
 .skillIcon {
