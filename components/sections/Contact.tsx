@@ -2,70 +2,75 @@
 
 import Link from "next/link";
 import styles from "./Contact.module.css";
-import { SOCIAL_LINKS } from "../data/links";
 import QuickContactForm from "./QuickContactForm";
 import { playClickSound } from "../ui/sound";
+import { PORTFOLIO_DATA } from "../../data/portfolio";
 
-const SOCIAL_ROW_LINKS = SOCIAL_LINKS.filter((item) => item.platform !== "Email");
+const SOCIAL_ROW_LINKS = PORTFOLIO_DATA.socialLinks.filter(
+  (item) => item.platform !== "Email"
+);
 
 const Contact = () => {
+  const { email, resumeUrl } = PORTFOLIO_DATA.personal;
+
   return (
     <section id="contact" className={styles.section} aria-label="Contact and inquiries">
-      <div className={styles.headingWrapper}>
-        <div className={styles.kicker}>
-          <span className={styles.kickerLine} />
-          <span>// 04 — INITIATE CONVERSATION</span>
-        </div>
-        <h2 className={styles.headingTitle}>
-          Let&apos;s Build Something Exceptional.
-        </h2>
-        <p className={styles.headingSubtitle}>
-          Have an engineering challenge, an ambitious product, or an open fullstack role? Send a message directly or reach out via email.
-        </p>
-      </div>
+      <div className={styles.layoutGrid}>
+        {/* Left Column: Editorial Invite & Direct Channels */}
+        <div className={styles.infoCol}>
+          <div className={styles.headingWrapper}>
+            <div className={styles.kicker}>
+              <span className={styles.kickerIndex}>04</span>
+              <span className={styles.kickerDivider} aria-hidden="true">/</span>
+              <span>Contact</span>
+            </div>
+            <h2 className={styles.headingTitle}>
+              Let&apos;s Work Together.
+            </h2>
+            <p className={styles.headingSubtitle}>
+              Have an engineering challenge, a product idea, or an open fullstack role? Reach out directly or send a note here.
+            </p>
+          </div>
 
-      <div className={styles.contentWrap}>
-        {/* Direct Email Card */}
-        <div className={styles.directEmailCard}>
-          <span className={styles.emailLabel}>Direct Inquiries</span>
-          <a
-            href="mailto:manasdotio@gmail.com"
-            className={styles.emailValue}
-            onClick={() => playClickSound()}
-          >
-            manasdotio@gmail.com ↗
-          </a>
-        </div>
+          <div className={styles.directEmailCard}>
+            <span className={styles.emailLabel}>Direct Email</span>
+            <a
+              href={`mailto:${email}`}
+              className={styles.emailValue}
+              onClick={() => playClickSound()}
+            >
+              {email} ↗
+            </a>
+          </div>
 
-        {/* Message Form */}
-        <div className="w-full">
-          <QuickContactForm />
-        </div>
-
-        {/* Understated Social Links Row */}
-        <div className={styles.socialRow}>
-          <span className="text-zinc-500">// Connect across the web:</span>
-          {SOCIAL_ROW_LINKS.map((item) => (
-            <Link
-              href={item.href}
-              className={styles.socialLink}
-              key={item.platform}
+          <div className={styles.socialRow}>
+            {SOCIAL_ROW_LINKS.map((item) => (
+              <Link
+                href={item.href}
+                className={styles.socialLink}
+                key={item.platform}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClickSound()}
+              >
+                {item.platform} ↗
+              </Link>
+            ))}
+            <a
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClickSound()}
+              className={styles.socialLink}
             >
-              {item.platform} ↗
-            </Link>
-          ))}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playClickSound()}
-            className={styles.socialLink}
-          >
-            Resume (PDF) ↗
-          </a>
+              Resume (PDF) ↗
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column: Message Form */}
+        <div className={styles.formCol}>
+          <QuickContactForm />
         </div>
       </div>
     </section>

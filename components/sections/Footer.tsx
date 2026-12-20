@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { SOCIAL_LINKS } from "../data/links";
 import styles from "./Footer.module.css";
 import { playClickSound } from "../ui/sound";
+import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 const Footer = () => {
+  const { name, city, country } = PORTFOLIO_DATA.personal;
+  const currentYear = new Date().getFullYear();
+
   const scrollToTop = () => {
     playClickSound();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -15,26 +18,28 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <span className={styles.leftText}>
-          Manas Singh · Portfolio 2026 · Jaipur, India
+          {name} — {city}, {country} · {currentYear}
         </span>
 
         <div className={styles.rightRow}>
-          <button onClick={scrollToTop} className={styles.backToTop}>
-            ↑ Back to top
+          {PORTFOLIO_DATA.socialLinks
+            .filter((s) => s.platform !== "Email")
+            .map((item) => (
+              <Link
+                key={item.platform}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialLink}
+                onClick={() => playClickSound()}
+              >
+                {item.platform}
+              </Link>
+            ))}
+          <span className={styles.divider} aria-hidden="true">·</span>
+          <button type="button" onClick={scrollToTop} className={styles.backToTop}>
+            Top ↑
           </button>
-          <span className="text-zinc-700">·</span>
-          {SOCIAL_LINKS.filter(s => s.platform !== "Email").map((item) => (
-            <Link
-              key={item.platform}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-              onClick={() => playClickSound()}
-            >
-              {item.platform}
-            </Link>
-          ))}
         </div>
       </div>
     </footer>

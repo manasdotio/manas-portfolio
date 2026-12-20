@@ -1,9 +1,20 @@
 import { NextResponse } from "next/server";
+import { PORTFOLIO_DATA } from "../../../data/portfolio";
+
+type ContactPayload = {
+  name?: unknown;
+  email?: unknown;
+  message?: unknown;
+};
 
 export async function POST(req: Request) {
+  const contactEmail = PORTFOLIO_DATA.personal.email;
+
   try {
-    const body = await req.json();
-    const { name, email, message } = body;
+    const body: ContactPayload = await req.json();
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -36,7 +47,7 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify({
           from: "portfolio@manassingh.dev",
-          to: "manasdotio@gmail.com",
+          to: contactEmail,
           subject: `Portfolio Contact from ${name}`,
           text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
         }),
@@ -56,7 +67,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("Error processing contact form:", error);
     return NextResponse.json(
-      { error: "Failed to send message. Please reach out directly to manasdotio@gmail.com." },
+      { error: `Failed to send message. Please reach out directly to ${contactEmail}.` },
       { status: 500 }
     );
   }

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectDates: Record<string, Date> = {
     "operating-system": new Date("2025-03-01"),
-    "intentional-yt": new Date("2025-04-01"),
+    "intentional-yt": new Date("2026-04-01"),
     "vividstream": new Date("2025-06-01"),
   };
 

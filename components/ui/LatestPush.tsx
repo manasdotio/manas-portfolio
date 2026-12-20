@@ -10,8 +10,8 @@ type DayData = {
 };
 
 type ActivityData = {
-  repo: string;
-  pushedAt: string;
+  repo: string | null;
+  pushedAt: string | null;
   repoUrl?: string;
   commitMessage?: string | null;
   commitSha?: string | null;
@@ -34,85 +34,112 @@ function getRelativeTime(dateStr: string): string {
 }
 
 const LEVEL_COLOR: Record<0 | 1 | 2 | 3, string> = {
-  0: "bg-white/[0.08] hover:bg-white/25",
-  1: "bg-blue-400/40 hover:bg-blue-400/70",
-  2: "bg-blue-400/75 hover:bg-blue-400/90",
-  3: "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] hover:bg-blue-300",
+  0: "bg-white/[0.07] hover:bg-white/20",
+  1: "bg-sky-300/35 hover:bg-sky-300/60",
+  2: "bg-sky-300/65 hover:bg-sky-300/85",
+  3: "bg-sky-300 hover:bg-sky-200",
 };
 
 export default function LatestPush() {
   const [data, setData] = useState<ActivityData | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [hoveredDay, setHoveredDay] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
+
     fetch("/api/github-activity")
-      .then((r) => r.json())
-      .then((json: ActivityData) => {
-        if (json.repo && json.pushedAt) {
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: ActivityData | null) => {
+        if (!active) return;
+        if (json?.repo && json?.pushedAt) {
           setData(json);
         }
+        setLoaded(true);
       })
       .catch(() => {
-        // Fail silently
+        if (active) setLoaded(true);
       });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  if (!data) {
+  if (!loaded) {
     return (
-      <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2 backdrop-blur-md animate-pulse">
-        <span className="h-2 w-2 rounded-full bg-blue-500/40" />
-        <span className="font-mono text-xs text-zinc-500">Checking GitHub activity...</span>
+      <div className="inline-flex items-center gap-2.5 rounded-lg border border-white/[0.07] bg-[#0c0e13]/70 px-3.5 py-2">
+        <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
+        <span className="font-mono text-[11px] text-zinc-500">Syncing GitHub activity...</span>
       </div>
     );
   }
 
+  if (!data?.repo || !data?.pushedAt) {
+    return null;
+  }
+
   const relativeTime = getRelativeTime(data.pushedAt);
+  const days = data.days ?? [];
+  const totalCommits =
+    typeof data.totalRecentCommits === "number"
+      ? data.totalRecentCommits
+      : days.reduce((sum, d) => sum + d.count, 0);
+
+  const commitSummary =
+    totalCommits === 1 ? "1 push (30d)" : `${totalCommits} commits (30d)`;
 
   return (
-    <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl sm:rounded-full border border-white/[0.08] bg-white/[0.02] p-2.5 px-4 backdrop-blur-md transition-all duration-300 hover:border-white/[0.18] hover:bg-white/[0.04]">
-      {/* Live Status indicator + Repo */}
-      <div className="flex items-center gap-2.5">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-        </span>
-
-        <span className="text-xs text-zinc-300 font-light">
-          Active on GitHub:{" "}
-          <a
-            href={data.repoUrl || `https://github.com/manasdotio/${data.repo}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playClickSound()}
-            className="font-mono font-medium text-white hover:text-blue-400 transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-blue-400"
-          >
-            {data.repo}
-          </a>
-        </span>
-
+    <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-white/[0.08] bg-[#0c0e13]/80 px-3.5 py-2 transition-colors duration-200 hover:border-white/[0.15]">
+      {/* Repo + Timestamp */}
+      <div className="flex items-center gap-2 text-xs">
+        <span className="font-mono text-[11px] text-zinc-500">Latest push</span>
+        <a
+          href={data.repoUrl || `https://github.com/manasdotio/${data.repo}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => playClickSound()}
+          title={
+            data.commitMessage
+              ? `${data.commitSha ? `[${data.commitSha}] ` : ""}${data.commitMessage}`
+              : undefined
+          }
+          className="font-mono text-[11px] font-medium text-zinc-200 hover:text-white transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40"
+        >
+          {data.repo}
+        </a>
         <span className="font-mono text-[11px] text-zinc-500">
           · {relativeTime}
         </span>
       </div>
 
       {/* 30-Day Activity Sparkline */}
-      {data.days && data.days.length > 0 && (
-        <div className="flex items-center gap-2 pt-1 sm:pt-0 sm:pl-3 sm:border-l sm:border-white/[0.08]">
-          <div className="flex items-center gap-[2px]">
-            {data.days.slice(-20).map((day) => (
+      {days.length > 0 && (
+        <div className="flex items-center gap-2.5 sm:pl-3 sm:border-l sm:border-white/[0.08]">
+          <div
+            className="flex items-center gap-[2px]"
+            role="img"
+            aria-label={`GitHub push activity: ${commitSummary}`}
+          >
+            {days.map((day) => (
               <div
                 key={day.date}
-                onMouseEnter={() => setHoveredDay(`${day.date}: ${day.count} commit${day.count === 1 ? "" : "s"}`)}
+                title={`${day.date}: ${day.count} commit${day.count === 1 ? "" : "s"}`}
+                onMouseEnter={() =>
+                  setHoveredDay(
+                    `${day.date}: ${day.count} commit${day.count === 1 ? "" : "s"}`
+                  )
+                }
                 onMouseLeave={() => setHoveredDay(null)}
-                className={`h-3 w-1.5 rounded-[1px] transition-all duration-200 cursor-pointer ${
+                className={`h-2.5 w-[3px] rounded-[1px] transition-colors duration-150 cursor-pointer ${
                   LEVEL_COLOR[day.level]
                 }`}
               />
             ))}
           </div>
 
-          <span className="font-mono text-[10px] text-zinc-500 whitespace-nowrap">
-            {hoveredDay || `${data.totalRecentCommits ?? 12} commits (30d)`}
+          <span className="font-mono text-[10px] text-zinc-500 whitespace-nowrap tabular-nums">
+            {hoveredDay || commitSummary}
           </span>
         </div>
       )}

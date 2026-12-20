@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { playClickSound } from "./sound";
+import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 export default function LocalTime() {
+  const { city, timezone } = PORTFOLIO_DATA.personal;
   const [timeStr, setTimeStr] = useState<string>("");
-  const [isAsleep, setIsAsleep] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -13,66 +14,48 @@ export default function LocalTime() {
       try {
         const now = new Date();
         const formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Kolkata",
+          timeZone: timezone,
           hour: "numeric",
           minute: "2-digit",
-          second: "2-digit",
           hour12: true,
         });
         setTimeStr(formatter.format(now));
-
-        // Check hour in IST
-        const hourFormatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Kolkata",
-          hour: "numeric",
-          hour12: false,
-        });
-        const hour = parseInt(hourFormatter.format(now), 10);
-        setIsAsleep(hour >= 23 || hour < 7);
       } catch {
-        setTimeStr("Jaipur, IN");
+        setTimeStr("");
       }
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(updateTime, 15_000);
     return () => clearInterval(interval);
-  }, []);
+  }, [timezone]);
 
   if (!timeStr) {
     return (
-      <div className="flex items-center gap-2 text-xs text-text-muted font-mono">
-        <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-        <span>Jaipur, IN · IST</span>
-      </div>
+      <span className="font-mono text-[11px] text-zinc-500">
+        {city} · IST
+      </span>
     );
   }
 
   const handleCopy = () => {
     playClickSound();
-    navigator.clipboard.writeText(`Jaipur, India (IST) — Current time: ${timeStr}`);
+    navigator.clipboard.writeText(`${city}, India (IST) — ${timeStr}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
-      title="Click to copy local time & timezone"
-      className="group inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-[#12141c]/90 px-3 py-1 font-mono text-[11px] text-[#b3b3b3] transition-all duration-200 hover:border-white/[0.18] hover:text-white cursor-pointer"
+      title="Click to copy local time"
+      aria-label={`Local time in ${city}: ${timeStr} IST`}
+      className="inline-flex items-center gap-2 font-mono text-[11px] text-zinc-400 transition-colors hover:text-zinc-200 cursor-pointer tabular-nums"
     >
-      <span
-        className={`h-2 w-2 rounded-full ${
-          isAsleep ? "bg-amber-400" : "bg-green-500 animate-pulse"
-        }`}
-      />
-      <span className="font-medium text-white">Jaipur</span>
-      <span className="text-[#555555]">·</span>
-      <span>{timeStr}</span>
-      <span className="text-[#555555]">·</span>
-      <span className={isAsleep ? "text-amber-400" : "text-green-400"}>
-        {copied ? "Copied! 📋" : isAsleep ? "🌙 Sleeping" : "🟢 Coding / Active"}
-      </span>
+      <span>{city}</span>
+      <span className="text-zinc-700" aria-hidden="true">/</span>
+      <span className="text-zinc-300">{copied ? "Copied" : `${timeStr} IST`}</span>
     </button>
   );
 }

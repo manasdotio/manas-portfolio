@@ -31,6 +31,12 @@ export type Project = {
   githubUrl: string;
   image: string;
   altImage?: string;
+  extraImage?: string;
+  extraImageCaption?: string;
+  storeLinks?: Array<{
+    label: string;
+    href: string;
+  }>;
   caseStudy: CaseStudy;
 };
 
@@ -45,6 +51,11 @@ export type MetricItem = {
   value: string;
   label: string;
   enabled: boolean;
+};
+
+export type FocusItem = {
+  label: string;
+  text: string;
 };
 
 export type SocialLink = {
@@ -64,7 +75,7 @@ export const PORTFOLIO_DATA = {
     availableForWork: true,
     resumeUrl: "/resume.pdf",
     bioShort:
-      "I build things for the open web — a distraction-free Firefox extension with real users, a browser-based desktop OS running at 60 FPS, and a full-stack video platform with production-grade auth. Self-taught since 2022. Based in Jaipur, open to remote.",
+      "I build things for the open web — a zero-telemetry YouTube focus extension across Chrome, Firefox, and Edge (26 languages), a browser-based desktop OS with a POSIX virtual file system, and a full-stack video backend. Based in Jaipur, open to remote.",
   },
 
   socialLinks: [
@@ -123,24 +134,24 @@ export const PORTFOLIO_DATA = {
 
   metrics: [
     { value: "60 FPS", label: "Browser OS window manager", enabled: true },
-    { value: "0 ms", label: "Content flash on Firefox ext.", enabled: true },
-    { value: "3+", label: "Shipped projects with real users", enabled: true },
-    { value: "Open", label: "To full-time & remote roles", enabled: true },
+    { value: "0 ms", label: "Zero-flash content blocking", enabled: true },
+    { value: "3 Stores", label: "Chrome, Firefox & Edge live", enabled: true },
+    { value: "26 Langs", label: "Localized on Intentional YT", enabled: true },
   ] as MetricItem[],
 
   timeline: [
     {
       year: "2026",
-      title: "Fullstack Systems & Open Source",
+      title: "Intentional YT v3.0 & Fullstack Systems",
       description:
-        "Deepening fullstack architecture with Next.js, TypeScript, and modern backend systems. Building production-ready web apps and contributing to open source.",
+        "Launched intentionalyt.me and shipped Intentional YT v3.0 across Chrome, Firefox, and Edge in 26 languages alongside Next.js and TypeScript web systems.",
       enabled: true,
     },
     {
       year: "2025",
-      title: "Shipping Real Projects",
+      title: "Shipping Core Projects",
       description:
-        "Built Intentional YT (Firefox extension), a browser OS simulator, and VividStream. Actively looking for my first full-time role.",
+        "Built WebOS (browser desktop simulator with POSIX VFS & terminal CLI), Intentional YT, and the VividStream video backend.",
       enabled: true,
     },
     {
@@ -167,11 +178,19 @@ export const PORTFOLIO_DATA = {
   ] as TimelineItem[],
 
   currentFocus: [
-    "Actively interviewing for fullstack / frontend roles",
-    "Based in Jaipur · Open to remote or relocation",
-    "Daily builder — check GitHub activity above",
-    "Strong in React, TypeScript, Node.js, MongoDB, PostgreSQL",
-  ],
+    {
+      label: "Building",
+      text: "Full-stack video streaming APIs and privacy-first browser tools",
+    },
+    {
+      label: "Deep Dive",
+      text: "Next.js App Router, TypeScript architecture, and MongoDB aggregation pipelines",
+    },
+    {
+      label: "Status",
+      text: "Open to fullstack / frontend engineering roles (remote or relocation)",
+    },
+  ] as FocusItem[],
 
   projects: [
     {
@@ -181,93 +200,110 @@ export const PORTFOLIO_DATA = {
       status: "Live",
       enabled: true,
       description:
-        "Browser-based desktop environment built with React and Vite. Draggable and resizable windows powered by react-rnd, taskbar with window manager, in-memory virtual file system with search, plus Notepad, Photos, and Camera apps.",
-      tags: ["React", "TypeScript", "Tailwind", "Vite"],
+        "Browser-based desktop environment built with React 19, Vite, and Redux Toolkit. Features a multi-instance PID window manager (react-rnd, Alt+Tab, Ctrl+K Spotlight), POSIX virtual file system with drag-and-drop ingestion, interactive Terminal CLI, Task Manager, and File Explorer.",
+      tags: ["React", "JavaScript", "Redux", "Tailwind", "Vite", "Vitest"],
       liveUrl: "https://operating-system-nine.vercel.app",
       githubUrl: "https://github.com/manasdotio/operating-system",
       image: "/assets/os.webp",
       caseStudy: {
-        tagline: "A fully draggable, interactive desktop environment running purely in the browser.",
+        tagline: "A multi-instance desktop environment with a POSIX virtual file system and CLI shell running in the browser.",
         overview:
-          "Operating System is a personal engineering challenge to recreate the familiar feel and ergonomics of a desktop GUI inside a browser tab. It handles multi-window z-index layering, window minimization/maximization, a centralized taskbar, and pre-installed utility apps.",
+          "Operating System (WebOS) recreates desktop ergonomics inside a browser tab. It coordinates multi-instance application lifecycles by PID, dynamic z-index window stacking, Alt+Tab switching, a Ctrl+K Spotlight palette, a reactive POSIX-style Virtual File System backed by localStorage, and built-in utilities including Terminal, File Explorer, Task Manager, Notepad, Settings, and Camera.",
         problem:
-          "Managing overlapping, resizable, and draggable windows in React often leads to state collisions, laggy drag events, and complex z-index management. The challenge was building an architecture that feels fluid at 60 FPS while keeping the component tree clean.",
+          "Coordinating overlapping, resizable multi-instance windows alongside live inter-app state (like closing a GUI window from a Terminal `kill <pid>` command or syncing host drag-and-drop files across open Explorer windows) quickly causes state desync and laggy dragging.",
         solution:
-          "Leveraged react-rnd for hardware-accelerated transforms, coupled with a centralized WindowManager state. Storing window state in an in-memory virtual tree allows instantaneous search across simulated files and seamless window focus switching on click.",
+          "Combined react-rnd hardware-accelerated window transforms with a centralized PID Process & Window Manager and an event-driven POSIX VFS pub/sub store, keeping drag/resize fluid at 60 FPS while syncing GUI apps and CLI commands in real time.",
         features: [
-          "Draggable & resizable windows with snap bounds",
-          "Active taskbar with open application indicators",
-          "Virtual in-memory file system with instant search",
-          "Functional Notepad, Photos gallery, and interactive Camera utility",
-          "Persistent desktop settings and theme adjustments",
+          "Multi-instance PID window manager with Alt+Tab & Ctrl+K Spotlight",
+          "POSIX-style Virtual File System with localStorage & JSON backup",
+          "Interactive Bash-like Terminal CLI (`neofetch`, `ps`, `kill`, Tab autocomplete)",
+          "Task Manager with live process control & 60 FPS CPU telemetry",
+          "Windows 11-inspired File Explorer with host drag-and-drop ingestion",
         ],
         architecture: [
           {
-            title: "Centralized Window Manager",
-            description: "Tracks active window IDs, stacking order, minimized flags, and coordinates in a single state slice.",
+            title: "Process & Z-Index Manager",
+            description: "Assigns unique PIDs per window instance and manages focus stacking, minimize/maximize lifecycles, and live telemetry footers.",
           },
           {
-            title: "Virtual File System",
-            description: "Simulates nested directory hierarchies in memory, allowing users to create, delete, and inspect files.",
+            title: "Reactive POSIX VFS",
+            description: "Hierarchical tree store (`readFile`, `writeFile`, `mkdir`, `unlink`) with pub/sub notifications across Explorer, Notepad, and Terminal.",
           },
           {
-            title: "Sub-pixel Transform Rendering",
-            description: "Utilizes CSS GPU-accelerated translate3d to avoid expensive layout recalculations during rapid resizing.",
+            title: "Vitest & CI Quality Gates",
+            description: "Core VFS path resolution and CRUD operations verified with automated Vitest suites and ESLint in CI.",
           },
         ],
         learnings: [
-          "Mastered coordinate math and boundary detection for draggable DOM elements.",
-          "Learned how to design modular window app wrappers so new mini-apps can be plugged in with minimal code.",
-          "Understood real-world state management challenges when handling multiple active focus layers.",
+          "Designed a shared pub/sub VFS layer so CLI redirects and GUI file operations stay instantaneously synchronized.",
+          "Handled multi-instance coordinate bounds, z-index focus promotion, and keyboard shortcuts cleanly in React 19.",
+          "Built a bi-directional window status telemetry bar without forcing unnecessary desktop re-renders.",
         ],
       },
     },
     {
       slug: "intentional-yt",
       name: "Intentional YT",
-      year: 2025,
+      year: 2026,
       status: "Live",
       enabled: true,
       description:
-        "Lightweight, distraction-free YouTube extension for Firefox & Chromium. Zero tracking, zero content flash at document start, granular toggles to remove home feed, Shorts, and recommendations, plus watch time tracking.",
-      tags: ["JavaScript", "Browser Extension", "Firefox", "Chrome", "CSS"],
-      liveUrl: "https://addons.mozilla.org/en-US/firefox/addon/intentional-yt/",
+        "Privacy-first YouTube focus extension (v3.0) for Chrome, Firefox, and Edge in 26 languages. Zero-flash document_start blocking, 15-video Newspaper Cap, hard daily watch limits that pause playback, channel/keyword filters, and Focus Lock — 100% local with zero telemetry.",
+      tags: ["JavaScript", "Browser Extension", "Chrome", "Firefox", "Edge", "CSS"],
+      liveUrl: "https://www.intentionalyt.me",
       githubUrl: "https://github.com/manasdotio/intentional-yt",
       image: "/assets/intentional-yt.webp",
       altImage: "/assets/intentional-yt-cluttered.webp",
+      extraImage: "/assets/intentional-yt-panels.webp",
+      extraImageCaption: "Intentional YT v3.0 — Channel/Keyword Blocklists, Focus Lock Shield, and Mindful Intent Gate",
+      storeLinks: [
+        {
+          label: "Chrome Web Store",
+          href: "https://chromewebstore.google.com/detail/intentional-yt/plhapakjiekkfhpjmhmjaplnbckpndbg",
+        },
+        {
+          label: "Firefox Add-ons",
+          href: "https://addons.mozilla.org/en-US/firefox/addon/intentional-yt/",
+        },
+        {
+          label: "Edge Add-ons",
+          href: "https://microsoftedge.microsoft.com/addons/detail/intentional-yt-youtube-/jjgijacfockomgkhljkhalhapnloonbb",
+        },
+      ],
       caseStudy: {
-        tagline: "A privacy-first browser extension designed to strip distraction from YouTube.",
+        tagline: "Keep the videos. Lose the rabbit holes — a zero-telemetry YouTube focus extension for Chrome, Firefox, and Edge.",
         overview:
-          "Intentional YT is an open-source browser add-on published on Firefox AMO and compatible with Chromium browsers. It lets users reclaim their focus by surgically removing the homepage algorithm, infinite Shorts shelf, and sidebar recommendations without breaking core video playback.",
+          "Intentional YT (v3.0) is a source-available browser extension published on Chrome Web Store, Firefox Add-ons, and Microsoft Edge Add-ons across 26 languages. It transforms YouTube into a deliberate study and watch tool with zero account sign-up and zero external network calls.",
         problem:
-          "Most content-blocking extensions inject their styles or scripts after the page loads (DOMContentLoaded), causing an annoying 'flash of unstyled content' (FOUC) where clickbait thumbnails flicker on screen for 300ms before disappearing. Furthermore, many commercial extensions track user viewing data.",
+          "Most distraction blockers run after DOMContentLoaded—causing a jarring flash of clickbait thumbnails before hiding them—rely on soft dismissible timers, and miss YouTube's single-page-app route transitions while collecting telemetry.",
         solution:
-          "Engineered a zero-telemetry architecture injecting declarative CSS rules at 'run_at: document_start' so blacklisted elements are blocked before the first paint occurs. User preferences and watch timers are stored locally using browser.storage.local with 0% external network calls.",
+          "Engineered zero-flash declarative CSS injection at `run_at: document_start`, paired with YouTube SPA route lifecycle listeners, a finite 15-Video Newspaper Cap, hard daily playback-pausing watch budgets, channel/keyword allowlists, and a PIN-protected Focus Lock stored purely in `browser.storage.local`.",
         features: [
-          "Zero flash of algorithmic content via document_start injection",
-          "Granular toggle switches: hide homepage feed, comments, or Shorts",
-          "Local-first watch time timer keeping you aware of usage",
-          "100% private: no tracking scripts, no telemetry, zero analytics",
-          "Published live on Mozilla Firefox Add-ons (AMO)",
+          "Zero-flash document_start blocking of Shorts, feeds, and sidebars",
+          "15-Video Newspaper Cap to end infinite homepage scrolling",
+          "Hard daily watch limits that pause active playback when reached",
+          "Channel & keyword blocklists plus study-only Allowlist mode",
+          "Focus Lock (PIN + cooldown timer), schedules & Mindful Intent Gate",
+          "Shipped across Chrome, Firefox, and Edge in 26 languages with 0% telemetry",
         ],
         architecture: [
           {
-            title: "Early DOM Interception",
-            description: "Content script rules applied before initial render to prevent visual layout flashing.",
+            title: "Pre-Paint DOM Blocking",
+            description: "Injects scoped CSS rules at `document_start` so algorithmic surfaces never render before first paint.",
           },
           {
-            title: "Local Storage State Machine",
-            description: "Synchronizes extension popup toggles with active YouTube tabs via browser runtime messaging.",
+            title: "SPA Lifecycle & Playback Enforcement",
+            description: "Tracks YouTube client-side route transitions (`yt-navigate-finish`) and active video time to enforce hard budgets.",
           },
           {
-            title: "Zero-Dependency Footprint",
-            description: "Built with pure vanilla JavaScript and high-performance CSS attribute selectors for minimum memory overhead.",
+            title: "Local-First Storage & Focus Lock",
+            description: "Synchronizes filters, cooldown timers, and localization (26 locales) locally with zero external API requests.",
           },
         ],
         learnings: [
-          "Learned the browser WebExtensions API lifecycle (background workers, content scripts, popup context).",
-          "Gained deep appreciation for browser rendering pipelines and avoiding layout thrashing.",
-          "Navigated the Firefox Add-on review and publishing workflow successfully.",
+          "Built a cross-browser WebExtensions codebase passing review across Chrome Web Store, Firefox AMO, and Edge Add-ons.",
+          "Handled YouTube's dynamic SPA DOM mutations without layout thrashing or breaking normal video playback.",
+          "Designed intentional friction (Focus Lock cooldowns, Newspaper Cap, Intent Gate) rather than all-or-nothing blocking.",
         ],
       },
     },

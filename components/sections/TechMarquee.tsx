@@ -24,6 +24,7 @@ import {
   SiVite,
 } from "../ui/techIcons";
 import { PORTFOLIO_DATA, SkillCategory } from "../../data/portfolio";
+import { doesProjectMatchTech, useTechFilter } from "../ui/stackFilter";
 
 const ICON_MAP: Record<string, IconType> = {
   React: SiReact,
@@ -61,16 +62,25 @@ const CATEGORY_META: Record<
 const CATEGORIES: SkillCategory[] = ["frontend", "backend", "database", "infra"];
 
 const TechMarquee = () => {
+  const { selectedTech, toggleTechFilter } = useTechFilter();
   const enabledSkills = PORTFOLIO_DATA.skills.filter((s) => s.enabled);
+  const enabledProjects = PORTFOLIO_DATA.projects.filter((p) => p.enabled);
 
   const stackGroups = CATEGORIES.map((cat) => {
     const meta = CATEGORY_META[cat];
     const items = enabledSkills
       .filter((s) => s.category === cat)
-      .map((s) => ({
-        name: s.name,
-        icon: ICON_MAP[s.name] ?? SiReact,
-      }));
+      .map((s) => {
+        const matchCount = enabledProjects.filter((p) =>
+          doesProjectMatchTech(p.tags, s.name)
+        ).length;
+
+        return {
+          name: s.name,
+          icon: ICON_MAP[s.name] ?? SiReact,
+          matchCount,
+        };
+      });
 
     return {
       category: cat,
@@ -80,35 +90,67 @@ const TechMarquee = () => {
     };
   }).filter((group) => group.items.length > 0);
 
+  const handleFilterClick = (skillName: string) => {
+    const next = toggleTechFilter(skillName);
+    if (next) {
+      document
+        .getElementById("projects")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <section id="stack" className={styles.section} aria-label="Capabilities and stack">
       <div className={styles.headingWrapper}>
         <div className={styles.kicker}>
-          <span className={styles.kickerLine} />
-          <span>// 02 — CAPABILITIES &amp; ARCHITECTURE</span>
+          <span className={styles.kickerIndex}>02</span>
+          <span className={styles.kickerDivider} aria-hidden="true">/</span>
+          <span>Capabilities</span>
         </div>
         <h2 className={styles.headingTitle}>
-          Crafted with Modern Primitives.
+          Core Stack &amp; Tooling.
         </h2>
         <p className={styles.headingSubtitle}>
-          Specialized across client performance, typed APIs, distributed datastores, and browser runtime environments.
+          Focused on typed interfaces, resilient REST APIs, relational and document stores, and browser extension runtimes.
         </p>
       </div>
 
-      <div className={styles.stackGrid}>
+      <div className={styles.stackMatrix}>
         {stackGroups.map((group) => (
-          <article className={styles.stackCard} key={group.label}>
+          <article className={styles.stackCell} key={group.label}>
             <div className={styles.cardHead}>
+              <span className={styles.categoryIndex}>{group.index}</span>
               <h3 className={styles.categoryLabel}>{group.label}</h3>
-              <span className={styles.categoryIndex}>({group.index})</span>
             </div>
 
             <div className={styles.skillsList}>
               {group.items.map((item) => {
                 const IconComponent = item.icon;
+                const isInteractive = item.matchCount > 0;
+                const isActive = selectedTech === item.name;
+
+                if (isInteractive) {
+                  return (
+                    <button
+                      key={item.name}
+                      type="button"
+                      onClick={() => handleFilterClick(item.name)}
+                      aria-pressed={isActive}
+                      title={`Filter projects by ${item.name}`}
+                      className={`${styles.skillItem} ${styles.skillButton} ${
+                        isActive ? styles.skillItemActive : ""
+                      }`}
+                    >
+                      <IconComponent size={14} className={styles.skillIcon} />
+                      <span className="flex-1 text-left">{item.name}</span>
+                      <span className={styles.skillCount}>{item.matchCount}</span>
+                    </button>
+                  );
+                }
+
                 return (
                   <div key={item.name} className={styles.skillItem}>
-                    <IconComponent size={15} className={styles.skillIcon} />
+                    <IconComponent size={14} className={styles.skillIcon} />
                     <span>{item.name}</span>
                   </div>
                 );

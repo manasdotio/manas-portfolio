@@ -61,14 +61,6 @@ export const metadata = {
       "Fullstack developer based in Jaipur building complete web applications — from database to UI.",
     url: "https://manassingh.dev",
     siteName: "Manas Singh Portfolio",
-    images: [
-      {
-        url: "https://manassingh.dev/og.svg",
-        width: 1200,
-        height: 630,
-        alt: "Manas Singh — Fullstack Developer",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -77,7 +69,6 @@ export const metadata = {
     title: "Manas Singh — Fullstack Developer",
     description: "Fullstack developer building complete web applications — from database to UI.",
     creator: "@manasdotio",
-    images: ["https://manassingh.dev/og.svg"],
   },
 };
 
@@ -90,11 +81,10 @@ const jsonLd = {
       name: "Manas Singh",
       jobTitle: "Fullstack Developer",
       url: "https://manassingh.dev",
-      image: "https://manassingh.dev/og.svg",
+      image: "https://manassingh.dev/assets/avatar.webp",
       sameAs: [
         "https://github.com/manasdotio",
         "https://www.linkedin.com/in/manasdotio",
-        "https://twitter.com/manasdotio",
         "https://x.com/manasdotio",
       ],
       address: {

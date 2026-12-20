@@ -1,99 +1,87 @@
 .section {
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .headingWrapper {
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 .kicker {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 14px;
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--color-text-muted);
 }
 
-.kickerLine {
-  width: 24px;
-  height: 1px;
-  background: var(--color-text-dim);
+.kickerIndex {
+  color: var(--color-text-secondary);
+}
+
+.kickerDivider {
+  color: var(--color-text-ghost);
 }
 
 .headingTitle {
   font-family: var(--font-instrument);
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(36px, 4.6vw, 52px);
   font-weight: 400;
-  line-height: 1.1;
-  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .headingSubtitle {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 15px;
   font-weight: 300;
-  color: var(--color-text-muted);
-  max-width: 580px;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  line-height: 1.65;
 }
 
-/* ── Minimalist Capabilities Grid ── */
-.stackGrid {
+/* ── Unified Hairline Architectural Matrix ── */
+.stackMatrix {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 @media (min-width: 640px) {
-  .stackGrid {
+  .stackMatrix {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .stackGrid {
+  .stackMatrix {
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
   }
 }
 
-.stackCard {
+.stackCell {
   background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 24px 20px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
-}
-
-.stackCard:hover {
-  border-color: var(--border-hover);
-  background: var(--surface-2);
 }
 
 .cardHead {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
-}
-
-.categoryLabel {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  text-transform: uppercase;
-  font-family: var(--font-mono);
 }
 
 .categoryIndex {
@@ -102,34 +90,73 @@
   color: var(--color-text-dim);
 }
 
+.categoryLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
 .skillsList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .skillItem {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 0;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
   color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 300;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.skillItem:hover {
+.skillButton {
+  width: calc(100% + 16px);
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.skillButton:hover {
   color: #ffffff;
-  transform: translateX(3px);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.skillItemActive {
+  color: #ffffff;
+  background: rgba(147, 197, 253, 0.08);
+  border-color: rgba(147, 197, 253, 0.25);
 }
 
 .skillIcon {
   color: var(--color-text-muted);
-  transition: color 0.2s ease;
+  transition: color 0.18s ease;
   flex-shrink: 0;
 }
 
-.skillItem:hover .skillIcon {
-  color: #60a5fa;
+.skillButton:hover .skillIcon,
+.skillItemActive .skillIcon {
+  color: var(--color-accent);
+}
+
+.skillCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-dim);
+  transition: color 0.18s ease;
+}
+
+.skillButton:hover .skillCount,
+.skillItemActive .skillCount {
+  color: var(--color-accent);
 }
