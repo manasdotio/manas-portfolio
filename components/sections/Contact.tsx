@@ -1,5 +1,7 @@
 "use client";
 
+import CopyEmailButton from "../ui/CopyEmailButton";
+import LocalTime from "../ui/LocalTime";
 import Link from "next/link";
 import styles from "./Contact.module.css";
 import QuickContactForm from "./QuickContactForm";
@@ -14,26 +16,18 @@ const Contact = () => {
   const { email, resumeUrl } = PORTFOLIO_DATA.personal;
 
   return (
-    <section id="contact" className={styles.section} aria-label="Contact and inquiries">
+    <section id="contact" className="portfolio-section" aria-label="Contact and inquiries">
       <div className={styles.layoutGrid}>
         {/* Left Column: Editorial Invite & Direct Channels */}
         <div className={styles.infoCol}>
-          <div className={styles.headingWrapper}>
-            <div className={styles.kicker}>
-              <span className={styles.kickerIndex}>04</span>
-              <span className={styles.kickerDivider} aria-hidden="true">/</span>
-              <span>Contact</span>
-            </div>
-            <h2 className={styles.headingTitle}>
-              Let&apos;s Work Together.
-            </h2>
+          <div>
+            <h2 className="section-title">Let’s talk</h2>
             <p className={styles.headingSubtitle}>
-              Have an engineering challenge, a product idea, or an open fullstack role? Reach out directly or send a note here.
+              Want to work together or ask how I built something? Send me a note. A couple of lines is plenty.
             </p>
           </div>
 
           <div className={styles.directEmailCard}>
-            <span className={styles.emailLabel}>Direct Email</span>
             <a
               href={`mailto:${email}`}
               className={styles.emailValue}
@@ -41,6 +35,7 @@ const Contact = () => {
             >
               {email} ↗
             </a>
+            <CopyEmailButton email={email} />
           </div>
 
           <div className={styles.socialRow}>
@@ -63,9 +58,10 @@ const Contact = () => {
               onClick={() => playClickSound()}
               className={styles.socialLink}
             >
-              Resume (PDF) ↗
+              Résumé (PDF) ↗
             </a>
           </div>
+          <LocalTime />
         </div>
 
         {/* Right Column: Message Form */}

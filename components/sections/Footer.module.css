@@ -11,14 +11,8 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .footer {
-    padding: 36px 64px;
-  }
-}
-
 .footerInner {
-  max-width: 1232px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -35,8 +29,7 @@
 }
 
 .leftText {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--color-text-muted);
   letter-spacing: 0.03em;
 }
@@ -45,13 +38,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  gap: 12px;
+  font-size: 13px;
 }
 
 .divider {
   color: var(--color-text-ghost);
+}
+
+@media (max-width: 360px) {
+  .divider {
+    display: none;
+  }
 }
 
 .backToTop {

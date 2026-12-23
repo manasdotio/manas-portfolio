@@ -32,7 +32,7 @@ export default function LocalTime() {
 
   if (!timeStr) {
     return (
-      <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+      <span className="text-sm text-[var(--color-text-muted)]">
         {city} · IST
       </span>
     );
@@ -51,7 +51,7 @@ export default function LocalTime() {
       onClick={handleCopy}
       title="Click to copy local time"
       aria-label={`Local time in ${city}: ${timeStr} IST`}
-      className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)] cursor-pointer tabular-nums"
+      className="inline-flex self-start items-center gap-2 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)] cursor-pointer tabular-nums"
     >
       <span>{city}</span>
       <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>

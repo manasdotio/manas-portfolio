@@ -1,51 +1,3 @@
-.section {
-  padding-top: 8px;
-}
-
-.headingWrapper {
-  margin-bottom: 36px;
-}
-
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--color-text-muted);
-}
-
-.kickerIndex {
-  color: var(--color-text-secondary);
-}
-
-.kickerDivider {
-  color: var(--color-text-ghost);
-}
-
-.headingTitle {
-  font-family: var(--font-instrument);
-  font-size: clamp(36px, 4.6vw, 52px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: var(--color-text-primary);
-  margin: 0;
-}
-
-.headingSubtitle {
-  margin-top: 10px;
-  font-size: 15px;
-  font-weight: 300;
-  color: var(--color-text-secondary);
-  max-width: 560px;
-  line-height: 1.65;
-}
-
-/* ── Unified Hairline Architectural Matrix ── */
 .stackMatrix {
   display: grid;
   grid-template-columns: 1fr;
@@ -75,29 +27,10 @@
   flex-direction: column;
 }
 
-.cardHead {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.categoryIndex {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-text-dim);
-}
-
 .categoryLabel {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  margin-bottom: 14px;
+  font-size: 17px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-primary);
 }
 
 .skillsList {
@@ -110,53 +43,19 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 8px;
-  margin: 0 -8px;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  padding: 6px 0;
   color: var(--color-text-secondary);
-  font-size: 13px;
-  font-weight: 300;
-  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.skillButton {
-  width: calc(100% + 16px);
-  background: transparent;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.skillButton:hover {
-  color: var(--color-text-primary);
-  background: var(--chip-bg);
-}
-
-.skillItemActive {
-  color: var(--color-text-primary);
-  background: var(--chip-active-bg);
-  border-color: var(--chip-active-border);
+  font-size: 15px;
 }
 
 .skillIcon {
-  color: var(--color-text-muted);
-  transition: color 0.18s ease;
+  color: var(--color-accent);
   flex-shrink: 0;
 }
 
-.skillButton:hover .skillIcon,
-.skillItemActive .skillIcon {
-  color: var(--color-accent);
-}
-
-.skillCount {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-text-dim);
-  transition: color 0.18s ease;
-}
-
-.skillButton:hover .skillCount,
-.skillItemActive .skillCount {
-  color: var(--color-accent);
+@media (max-width: 639px) {
+  .skillsList {
+    flex-flow: row wrap;
+    gap: 4px 20px;
+  }
 }

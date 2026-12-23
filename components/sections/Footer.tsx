@@ -1,17 +1,18 @@
 "use client";
 
+import CommandMenu from "../ui/CommandMenu";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 import { playClickSound } from "../ui/sound";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 
-const Footer = () => {
+const Footer = ({ showSearch = true }: { showSearch?: boolean }) => {
   const { name, city, country } = PORTFOLIO_DATA.personal;
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
     playClickSound();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -36,6 +37,7 @@ const Footer = () => {
                 {item.platform}
               </Link>
             ))}
+          {showSearch && <CommandMenu />}
           <span className={styles.divider} aria-hidden="true">·</span>
           <button type="button" onClick={scrollToTop} className={styles.backToTop}>
             Top ↑

@@ -19,7 +19,7 @@ export default function QuickContactForm() {
     e.preventDefault();
     playClickSound();
 
-    if (botcheck) {
+    if (botcheck || status === "submitting") {
       return;
     }
 
@@ -44,6 +44,7 @@ export default function QuickContactForm() {
       // their API is behind Cloudflare which blocks server-side Node.js fetches.
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
@@ -58,19 +59,16 @@ export default function QuickContactForm() {
 
       const data: { success?: boolean; message?: string } = await res.json();
 
-      if (!data.success) {
+      if (!res.ok || !data.success) {
         throw new Error(data.message || "Failed to send message.");
       }
 
       setStatus("success");
       setFeedbackMessage("Thank you. Your message has been sent.");
       setFormData({ name: "", email: "", message: "" });
-    } catch (err: unknown) {
+    } catch {
       setStatus("error");
-      const message = err instanceof Error ? err.message : "";
-      setFeedbackMessage(
-        message || `Something went wrong. Please email directly at ${contactEmail}.`
-      );
+      setFeedbackMessage("Couldn’t confirm delivery. Your draft is still here.");
     }
   };
 
@@ -82,18 +80,22 @@ export default function QuickContactForm() {
       : `Portfolio Inquiry — ${ownerName}`
   )}&body=${encodeURIComponent(formData.message)}`;
 
+  const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(
+    formData.name ? "Message from " + formData.name : "Portfolio inquiry"
+  )}&body=${encodeURIComponent(formData.message)}`;
+
   return (
-    <div className="w-full rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 sm:p-7">
-      <div className="flex items-center justify-between gap-3 mb-5 pb-3.5 border-b border-[var(--border-subtle)]">
-        <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--color-text-primary)] uppercase">
-          Send a Note
+    <div className="w-full rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-5 sm:p-7">
+      <div className="flex items-center justify-between flex-wrap gap-3 mb-5 pb-3.5 border-b border-[var(--border-subtle)]">
+        <h3 className="text-lg font-medium">
+          Send a note
         </h3>
         <a
           href={gmailComposeUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => playClickSound()}
-          className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
+          className="inline-flex items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
           title="Compose in Gmail Web"
         >
           <span>Open in Gmail</span>
@@ -101,7 +103,17 @@ export default function QuickContactForm() {
         </a>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <noscript>To send a note, use the email link or open Gmail.</noscript>
+      <form
+        onSubmit={handleSubmit}
+        onChange={() => {
+          if (status === "success" || status === "error") {
+            setStatus("idle");
+            setFeedbackMessage("");
+          }
+        }}
+        className="flex flex-col gap-4"
+      >
         {/* Hidden honeypot against automated spam */}
         <input
           type="checkbox"
@@ -115,48 +127,53 @@ export default function QuickContactForm() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-name" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
+            <label htmlFor="contact-name" className="block text-sm text-[var(--color-text-secondary)] mb-1.5">
               Name
             </label>
             <input
               id="contact-name"
+              autoComplete="name"
               type="text"
+              readOnly={status === "submitting"}
               required
               placeholder="Your name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
+              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
+            <label htmlFor="contact-email" className="block text-sm text-[var(--color-text-secondary)] mb-1.5">
               Email
             </label>
             <input
               id="contact-email"
+              autoComplete="email"
               type="email"
+              readOnly={status === "submitting"}
               required
               placeholder="you@company.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
+              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-accent"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block font-mono text-[11px] text-[var(--color-text-secondary)] mb-1.5">
+          <label htmlFor="contact-message" className="block text-sm text-[var(--color-text-secondary)] mb-1.5">
             Message
           </label>
           <textarea
             id="contact-message"
+            readOnly={status === "submitting"}
             required
             rows={4}
             placeholder="Tell me about your team, role, or project..."
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full resize-none rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-[var(--border-hover)]"
+            className="w-full resize-y rounded-lg border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder-[var(--color-text-dim)] outline-none transition-colors focus:border-accent"
           />
         </div>
 
@@ -164,15 +181,20 @@ export default function QuickContactForm() {
           <div aria-live="polite">
             {feedbackMessage ? (
               <p
-                className={`text-xs font-mono ${
-                  status === "success" ? "text-emerald-500" : "text-rose-500"
+                className={`text-sm ${
+                  status === "success" ? "text-[var(--color-status-live)]" : "text-[var(--color-error)]"
                 }`}
               >
                 {feedbackMessage}
+                {status === "error" && (
+                  <a href={mailto} className="ml-1 text-accent underline underline-offset-4">
+                    Open draft in email
+                  </a>
+                )}
               </p>
             ) : (
-              <span className="text-[11px] font-mono text-[var(--color-text-muted)]">
-                Typically replies within 24h
+              <span className="text-sm text-[var(--color-text-muted)]">
+                I usually reply within a day
               </span>
             )}
           </div>
@@ -180,7 +202,7 @@ export default function QuickContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4.5 py-2.5 text-xs font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] disabled:opacity-50 cursor-pointer shrink-0"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4.5 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] disabled:opacity-50 cursor-pointer shrink-0"
           >
             {status === "submitting" ? (
               <>
@@ -191,7 +213,7 @@ export default function QuickContactForm() {
               <span>Sent</span>
             ) : (
               <>
-                <span>Send Message</span>
+                <span>Send message</span>
                 <span className="font-mono">→</span>
               </>
             )}

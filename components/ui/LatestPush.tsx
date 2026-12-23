@@ -68,9 +68,9 @@ export default function LatestPush() {
 
   if (!loaded) {
     return (
-      <div className="inline-flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-2">
+      <div data-activity className="inline-flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-2">
         <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-text-dim)]" />
-        <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+        <span className="text-sm text-[var(--color-text-muted)]">
           Syncing GitHub activity...
         </span>
       </div>
@@ -92,10 +92,10 @@ export default function LatestPush() {
     totalCommits === 1 ? "1 push (30d)" : `${totalCommits} commits (30d)`;
 
   return (
-    <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-2 transition-colors duration-200 hover:border-[var(--border-hover)]">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-2 transition-colors duration-200 hover:border-[var(--border-hover)]">
       {/* Repo + Timestamp */}
-      <div className="flex items-center gap-2 text-xs">
-        <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-sm text-[var(--color-text-muted)]">
           Latest push
         </span>
         <a
@@ -108,18 +108,18 @@ export default function LatestPush() {
               ? `${data.commitSha ? `[${data.commitSha}] ` : ""}${data.commitMessage}`
               : undefined
           }
-          className="font-mono text-[11px] font-medium text-[var(--color-text-primary)] hover:opacity-80 transition-opacity underline underline-offset-4 decoration-[var(--border-default)] hover:decoration-[var(--border-hover)]"
+          className="text-sm font-medium [overflow-wrap:anywhere] text-[var(--color-text-primary)] hover:opacity-80 transition-opacity underline underline-offset-4 decoration-[var(--border-default)] hover:decoration-[var(--border-hover)]"
         >
           {data.repo}
         </a>
-        <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+        <span className="text-sm text-[var(--color-text-muted)]">
           · {relativeTime}
         </span>
       </div>
 
       {/* 30-Day Activity Sparkline */}
       {days.length > 0 && (
-        <div className="flex items-center gap-2.5 sm:pl-3 sm:border-l sm:border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div
             className="flex items-center gap-[2px]"
             role="img"
@@ -142,7 +142,7 @@ export default function LatestPush() {
             ))}
           </div>
 
-          <span className="font-mono text-[10px] text-[var(--color-text-muted)] whitespace-nowrap tabular-nums">
+          <span className="text-xs text-[var(--color-text-muted)] whitespace-nowrap tabular-nums">
             {hoveredDay || commitSummary}
           </span>
         </div>

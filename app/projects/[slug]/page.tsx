@@ -3,6 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { PORTFOLIO_DATA } from "../../../data/portfolio";
+import TerminalDemo from "../../../components/ui/TerminalDemo";
+import PlaybackDemo from "../../../components/ui/PlaybackDemo";
+import ProjectPreview from "../../../components/ui/ProjectPreview";
 import CommandMenu from "../../../components/ui/CommandMenu";
 import ThemeToggle from "../../../components/ui/ThemeToggle";
 import Footer from "../../../components/sections/Footer";
@@ -89,27 +92,27 @@ export default async function ProjectDetailPage({ params }: Props) {
       />
 
       {/* Top Sticky Bar */}
-      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-scrolled)] px-6 sm:px-10 lg:px-16 py-3.5 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1232px] items-center justify-between gap-3">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-scrolled)] px-3 sm:px-10 py-2.5 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-1">
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
+            className="group inline-flex min-h-10 items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
-            <span>Selected Work</span>
+            <span>Work</span>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1 sm:gap-2.5">
             <CommandMenu />
-            <ThemeToggle />
+            <ThemeToggle className="size-10" />
             {project.liveUrl && project.liveUrl !== "#" && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--btn-primary-bg)] px-3 py-1.5 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--btn-primary-bg)] min-h-10 px-2 sm:px-3 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors"
               >
-                <span>Live</span>
+                <span>{isLive ? "Live" : "Preview"}</span>
                 <span className="font-mono">↗</span>
               </a>
             )}
@@ -117,7 +120,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-1)] px-3 py-1.5 text-xs font-mono text-[var(--color-text-primary)] hover:border-[var(--border-hover)] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-1)] min-h-10 px-2 sm:px-3 text-xs font-mono text-[var(--color-text-primary)] hover:border-[var(--border-hover)] transition-colors"
             >
               <span>GitHub</span>
               <span>↗</span>
@@ -127,7 +130,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-4xl px-6 py-12 lg:py-20">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-6 py-12 lg:py-20">
         {/* Project Header */}
         <div className="mb-10">
           <div className="mb-5 flex items-center gap-3 font-mono text-xs">
@@ -137,7 +140,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span
                 className="h-1.5 w-1.5 rounded-full"
                 style={{
-                  backgroundColor: isLive ? "var(--color-status-live)" : "var(--color-status-wip)",
+                  backgroundColor: project.status === "In Progress" ? "var(--color-status-wip)" : "var(--color-status-live)",
                 }}
               />
               {project.status}
@@ -151,6 +154,12 @@ export default async function ProjectDetailPage({ params }: Props) {
           <p className="text-base sm:text-xl text-[var(--color-text-secondary)] font-light leading-relaxed max-w-[58ch]">
             {project.caseStudy.tagline}
           </p>
+
+          {!isLive && project.liveUrl && project.liveUrl !== "#" && (
+            <p className="mt-4 max-w-prose text-sm text-[var(--color-text-muted)]">
+              This project is still in progress. If the preview takes a while to load, you can explore the architecture below.
+            </p>
+          )}
 
           {/* Tech Stack Pills & Store Links */}
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -166,6 +175,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {project.storeLinks && project.storeLinks.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-4 font-mono text-xs">
+              {project.storeLinks.some(store=>store.users !== undefined) && <p className="w-full text-[var(--color-text-muted)]">Store user counts on 23 Dec 2026</p>}
               {project.storeLinks.map((store) => (
                 <a
                   key={store.label}
@@ -174,7 +184,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-accent-strong)] transition-colors underline underline-offset-4 decoration-[var(--border-default)] hover:decoration-[var(--color-accent-strong)]"
                 >
-                  <span>{store.label}</span>
+                  <span>{store.label}{store.users !== undefined && " · "+store.users+" users"}</span>
                   <span>↗</span>
                 </a>
               ))}
@@ -182,18 +192,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           )}
         </div>
 
-        {/* Hero Media Preview */}
-        <div className="mb-16 overflow-hidden rounded-[14px] border border-[var(--border-default)] bg-[var(--surface-stage)]">
-          <Image
-            src={project.image}
-            alt={`${project.name} preview`}
-            width={1200}
-            height={675}
-            priority
-            sizes="(max-width: 768px) 100vw, 896px"
-            className="w-full h-auto object-cover max-h-[540px]"
-          />
-        </div>
+        {project.slug === "operating-system" && <TerminalDemo />}
+        {project.slug === "vividstream" && <PlaybackDemo />}
+        <ProjectPreview name={project.name} image={project.image} original={project.altImage} />
 
         {/* Secondary Product UI Showcase (if available) */}
         {project.extraImage && (
@@ -215,7 +216,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         )}
 
         {/* Structured Case Study Sections */}
-        <div className="space-y-16 text-sm sm:text-[15px] leading-[1.75] text-[var(--color-text-secondary)] font-light">
+        <div className="space-y-12 text-base leading-[1.75] text-[var(--color-text-secondary)]">
           {/* Section 1: Overview */}
           <section className="space-y-4">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
@@ -223,8 +224,8 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
               <span>Overview</span>
             </div>
-            <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
-              Context &amp; Scope
+            <h2 className="font-instrument text-4xl sm:text-[42px] text-[var(--color-text-primary)] font-normal">
+              What I built
             </h2>
             <p className="max-w-[65ch] text-[var(--color-text-secondary)]">
               {project.caseStudy.overview}
@@ -234,19 +235,19 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* Problem & Solution Hairline Split */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px rounded-[14px] border border-[var(--border-subtle)] bg-[var(--border-subtle)] overflow-hidden">
             <div className="bg-[var(--surface-1)] p-6 sm:p-7 space-y-3">
-              <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+              <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
                 The Challenge
               </span>
-              <p className="text-[13.5px] text-[var(--color-text-secondary)] leading-relaxed">
+              <p className="text-base text-[var(--color-text-secondary)] leading-relaxed">
                 {project.caseStudy.problem}
               </p>
             </div>
 
             <div className="bg-[var(--surface-1)] p-6 sm:p-7 space-y-3">
-              <span className="block font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-accent-strong)]">
+              <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent-strong)]">
                 The Solution
               </span>
-              <p className="text-[13.5px] text-[var(--color-text-secondary)] leading-relaxed">
+              <p className="text-base text-[var(--color-text-secondary)] leading-relaxed">
                 {project.caseStudy.solution}
               </p>
             </div>
@@ -260,8 +261,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
                 <span>Architecture</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
-                System Design &amp; Decisions
+              <h2 className="font-instrument text-4xl sm:text-[42px] text-[var(--color-text-primary)] font-normal">
+                How it works
               </h2>
             </div>
 
@@ -271,11 +272,11 @@ export default async function ProjectDetailPage({ params }: Props) {
                   key={i}
                   className="bg-[var(--surface-1)] p-5 sm:p-6 space-y-2.5"
                 >
-                  <span className="block font-mono text-[10.5px] text-[var(--color-text-muted)] uppercase tracking-wider">
+                  <span className="block font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">
                     0{i + 1}
                   </span>
-                  <h4 className="font-medium text-[var(--color-text-primary)] text-sm">{arch.title}</h4>
-                  <p className="text-[13px] text-[var(--color-text-secondary)] leading-relaxed">{arch.description}</p>
+                  <h3 className="font-medium text-[var(--color-text-primary)] text-sm">{arch.title}</h3>
+                  <p className="text-[15px] text-[var(--color-text-secondary)] leading-relaxed">{arch.description}</p>
                 </div>
               ))}
             </div>
@@ -287,10 +288,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)] mb-2">
                 <span className="text-[var(--color-text-secondary)]">03</span>
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
-                <span>Capabilities</span>
+                <span>Features</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
-                Key Features Shipped
+              <h2 className="font-instrument text-4xl sm:text-[42px] text-[var(--color-text-primary)] font-normal">
+                What it does
               </h2>
             </div>
 
@@ -298,7 +299,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.caseStudy.features.map((feat, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4 text-[13px] text-[var(--color-text-primary)]"
+                  className="flex items-start gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4 text-[15px] text-[var(--color-text-primary)]"
                 >
                   <span className="font-mono text-[11px] text-[var(--color-accent-strong)] mt-0.5">—</span>
                   <span>{feat}</span>
@@ -307,7 +308,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </ul>
           </section>
 
-          {/* Section 4: What I Learned */}
+          {/* Section 4: What I learned */}
           <section className="space-y-5">
             <div>
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)] mb-2">
@@ -315,7 +316,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
                 <span>Retrospective</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
+              <h2 className="font-instrument text-4xl sm:text-[42px] text-[var(--color-text-primary)] font-normal">
                 What I Learned
               </h2>
             </div>
@@ -323,7 +324,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6">
               <ul className="space-y-3">
                 {project.caseStudy.learnings.map((learning, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[13.5px] text-[var(--color-text-secondary)]">
+                  <li key={i} className="flex items-start gap-3 text-base text-[var(--color-text-secondary)]">
                     <span className="font-mono text-[11px] text-[var(--color-text-muted)] mt-0.5">0{i + 1}</span>
                     <span>{learning}</span>
                   </li>
@@ -342,6 +343,13 @@ export default async function ProjectDetailPage({ params }: Props) {
             ← Back to all projects
           </Link>
 
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-3 rounded-xl bg-accent px-5 py-3 text-sm font-medium text-[var(--btn-primary-fg)] transition-colors hover:bg-accent-strong"
+          >
+            Say hello <span aria-hidden="true">↗</span>
+          </Link>
+
           {nextProject && nextProject.slug !== project.slug && (
             <Link
               href={`/projects/${nextProject.slug}`}
@@ -358,7 +366,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </main>
 
-      <Footer />
+      <Footer showSearch={false} />
     </div>
   );
 }

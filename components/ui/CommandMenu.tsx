@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "./sound";
 import { useTheme } from "./theme";
@@ -31,6 +32,7 @@ export default function CommandMenu() {
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const wasOpenRef = useRef(false);
+  const previousFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setSoundState(isSoundEnabled());
@@ -42,7 +44,7 @@ export default function CommandMenu() {
   const navigateToSection = (sectionId: string) => {
     setIsOpen(false);
     if (pathname === "/") {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      window.location.hash = sectionId;
     } else {
       router.push(`/#${sectionId}`);
     }
@@ -60,14 +62,14 @@ export default function CommandMenu() {
       // Navigation
       {
         id: "nav-work",
-        title: "Jump to Selected Work",
+        title: "Jump to Work",
         category: "Navigation",
         badge: "Projects",
         action: () => navigateToSection("projects"),
       },
       {
         id: "nav-stack",
-        title: "Jump to Capabilities & Stack",
+        title: "Jump to Skills",
         category: "Navigation",
         badge: "Skills",
         action: () => navigateToSection("stack"),
@@ -108,7 +110,7 @@ export default function CommandMenu() {
           if (p.liveUrl && p.liveUrl !== "#") {
             entries.push({
               id: `proj-${p.slug}-live`,
-              title: `${p.name} — Live Demo`,
+              title: `${p.name} — ${p.status === "Live" ? "Live Demo" : "Preview"}`,
               subtitle: p.liveUrl.replace("https://", ""),
               category: "Projects",
               badge: p.status,
@@ -141,9 +143,14 @@ export default function CommandMenu() {
         subtitle: PORTFOLIO_DATA.personal.email,
         category: "Actions",
         badge: "Clipboard",
-        action: () => {
-          navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
-          setCopiedMessage("Email copied to clipboard!");
+        action: async () => {
+          try {
+            await navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
+            setCopiedMessage("Copied! Talk soon.");
+          } catch {
+            setCopiedMessage("Couldn’t copy. Select the address below.");
+            return;
+          }
           setTimeout(() => {
             setCopiedMessage(null);
             setIsOpen(false);
@@ -188,7 +195,7 @@ export default function CommandMenu() {
       {
         id: "pref-theme",
         title: theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode",
-        subtitle: "Toggle archival light and matte dark theme",
+        subtitle: "Change the color theme",
         category: "Preferences",
         badge: theme === "light" ? "LIGHT" : "DARK",
         action: () => {
@@ -237,10 +244,16 @@ export default function CommandMenu() {
   // Global keybindings + modal focus trap
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       const activeTag = document.activeElement?.tagName;
       const isInput = activeTag === "INPUT" || activeTag === "TEXTAREA";
 
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const shortcut = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+      if (!isOpen && (shortcut || (e.key === "/" && !isInput))) {
+        previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      }
+
+      if (shortcut) {
         e.preventDefault();
         setIsOpen((prev) => {
           if (!prev) playClickSound();
@@ -306,13 +319,16 @@ export default function CommandMenu() {
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true;
-      setTimeout(() => inputRef.current?.focus(), 30);
+      inputRef.current?.focus({ preventScroll: true });
     } else {
       setSearch("");
       setCopiedMessage(null);
       if (wasOpenRef.current) {
         wasOpenRef.current = false;
-        triggerRef.current?.focus();
+        const previous = previousFocus.current;
+        const target = previous?.isConnected ? previous : triggerRef.current;
+        target?.focus({ preventScroll: true });
+        previousFocus.current = null;
       }
     }
   }, [isOpen]);
@@ -326,16 +342,16 @@ export default function CommandMenu() {
           playClickSound();
           setIsOpen(true);
         }}
-        title="Open Command Palette (⌘K)"
-        aria-label="Open Command Palette"
-        className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--chip-bg)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        title="Open command palette (Ctrl/⌘ K)"
+        aria-keyshortcuts="Control+k Meta+k /"
+        className="group inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--chip-bg)] px-2 sm:px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)] cursor-pointer"
       >
         <svg className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <span className="font-mono text-[11px] sm:font-sans sm:text-xs">Search</span>
-        <kbd className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]">
-          ⌘K
+        <span className="sr-only sm:not-sr-only">Search</span>
+        <kbd aria-hidden="true" className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]">
+          /
         </kbd>
       </button>
     );
@@ -343,9 +359,9 @@ export default function CommandMenu() {
 
   const activeCommandId = filtered[selectedIndex]?.id;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 p-4 pt-16 sm:pt-24 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-[8dvh] backdrop-blur-sm animate-in fade-in duration-150"
       onClick={() => setIsOpen(false)}
     >
       <div
@@ -375,7 +391,7 @@ export default function CommandMenu() {
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            aria-label="Close command palette"
+            aria-label="Esc — close command palette"
             className="cursor-pointer rounded border border-[var(--border-default)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
           >
             ESC
@@ -386,7 +402,7 @@ export default function CommandMenu() {
           <div
             role="status"
             aria-live="polite"
-            className="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center font-mono text-xs text-emerald-500"
+            className="border-b border-[var(--border-default)] px-4 py-2 text-center text-sm text-accent"
           >
             {copiedMessage}
           </div>
@@ -397,7 +413,7 @@ export default function CommandMenu() {
           id="command-menu-list"
           role="listbox"
           aria-label="Available commands"
-          className="max-h-[360px] overflow-y-auto p-2"
+          className="max-h-[min(360px,50dvh)] overflow-y-auto p-2"
         >
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-xs text-[var(--color-text-muted)]">
@@ -427,7 +443,7 @@ export default function CommandMenu() {
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--color-text-primary)]"
                   }`}
                 >
-                  <div className="flex flex-col gap-0.5">
+                  <div className="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
                     <span className="font-medium text-[var(--color-text-primary)]">{cmd.title}</span>
                     {cmd.subtitle && (
                       <span className="font-mono text-[11px] text-[var(--color-text-muted)]">{cmd.subtitle}</span>
@@ -477,6 +493,7 @@ export default function CommandMenu() {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
