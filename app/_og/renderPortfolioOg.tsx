@@ -19,11 +19,11 @@ export function renderPortfolioOg() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#121a23",
+          backgroundColor: "#07080b",
           backgroundImage:
-            "radial-gradient(circle at 18% 18%, rgba(142,218,201,0.18), transparent 55%)",
+            "radial-gradient(circle at 18% 18%, rgba(59,130,246,0.18), transparent 55%)",
           padding: "56px 64px",
-          color: "#f4f7f6",
+          color: "#ffffff",
           fontFamily: "sans-serif",
           border: "1px solid rgba(255,255,255,0.08)",
         }}
@@ -42,7 +42,7 @@ export function renderPortfolioOg() {
                 width: "48px",
                 height: "48px",
                 borderRadius: "12px",
-                backgroundColor: "#1c2733",
+                backgroundColor: "#12141c",
                 border: "1px solid rgba(255,255,255,0.14)",
                 display: "flex",
                 alignItems: "center",
@@ -53,7 +53,7 @@ export function renderPortfolioOg() {
             >
               MS
             </div>
-            <div style={{ display: "flex", fontSize: "20px", color: "#cad6df" }}>
+            <div style={{ display: "flex", fontSize: "20px", color: "#b3b3b3" }}>
               manassingh.dev
             </div>
           </div>
@@ -103,7 +103,7 @@ export function renderPortfolioOg() {
             style={{
               display: "flex",
               fontSize: "38px",
-              color: "#8edac9",
+              color: "#93c5fd",
               fontFamily: "serif",
               fontStyle: "italic",
             }}
@@ -114,7 +114,7 @@ export function renderPortfolioOg() {
             style={{
               display: "flex",
               fontSize: "22px",
-              color: "#b1c1ce",
+              color: "#9ca3af",
               maxWidth: "920px",
               lineHeight: 1.4,
             }}
@@ -139,7 +139,7 @@ export function renderPortfolioOg() {
                   display: "flex",
                   padding: "8px 16px",
                   borderRadius: "8px",
-                  backgroundColor: "#1c2733",
+                  backgroundColor: "#12141c",
                   border: "1px solid rgba(255,255,255,0.12)",
                   fontSize: "16px",
                   color: "#e5e7eb",
@@ -150,7 +150,7 @@ export function renderPortfolioOg() {
             ))}
           </div>
 
-          <div style={{ display: "flex", fontSize: "17px", color: "#9aaeba" }}>
+          <div style={{ display: "flex", fontSize: "17px", color: "#808080" }}>
             {`${personal.city}, ${personal.country}`}
           </div>
         </div>
@@ -167,7 +167,7 @@ export function renderProjectOg(slug: string) {
     return renderPortfolioOg();
   }
 
-  const inProgress = project.status === "In Progress";
+  const isLive = project.status === "Live";
   const projectUrl = `manassingh.dev/projects/${project.slug}`;
 
   return new ImageResponse(
@@ -179,11 +179,11 @@ export function renderProjectOg(slug: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#121a23",
+          backgroundColor: "#07080b",
           backgroundImage:
-            "radial-gradient(circle at 80% 18%, rgba(142,218,201,0.18), transparent 55%)",
+            "radial-gradient(circle at 80% 18%, rgba(59,130,246,0.18), transparent 55%)",
           padding: "56px 64px",
-          color: "#f4f7f6",
+          color: "#ffffff",
           fontFamily: "sans-serif",
           border: "1px solid rgba(255,255,255,0.08)",
         }}
@@ -196,7 +196,7 @@ export function renderProjectOg(slug: string) {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", fontSize: "18px", color: "#b1c1ce" }}>
+          <div style={{ display: "flex", fontSize: "18px", color: "#9ca3af" }}>
             Manas Singh · Technical Case Study
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -205,10 +205,10 @@ export function renderProjectOg(slug: string) {
                 display: "flex",
                 padding: "6px 14px",
                 borderRadius: "8px",
-                backgroundColor: "#1c2733",
+                backgroundColor: "#12141c",
                 border: "1px solid rgba(255,255,255,0.12)",
                 fontSize: "16px",
-                color: "#8edac9",
+                color: "#60a5fa",
               }}
             >
               {String(project.year)}
@@ -218,13 +218,13 @@ export function renderProjectOg(slug: string) {
                 display: "flex",
                 padding: "6px 14px",
                 borderRadius: "9999px",
-                backgroundColor: !inProgress
+                backgroundColor: isLive
                   ? "rgba(16, 185, 129, 0.12)"
                   : "rgba(251, 191, 36, 0.12)",
-                border: !inProgress
+                border: isLive
                   ? "1px solid rgba(16, 185, 129, 0.35)"
                   : "1px solid rgba(251, 191, 36, 0.35)",
-                color: !inProgress ? "#34d399" : "#fbbf24",
+                color: isLive ? "#34d399" : "#fbbf24",
                 fontSize: "15px",
                 fontWeight: 600,
               }}
@@ -250,7 +250,7 @@ export function renderProjectOg(slug: string) {
             style={{
               display: "flex",
               fontSize: "26px",
-              color: "#cad6df",
+              color: "#b3b3b3",
               maxWidth: "980px",
               lineHeight: 1.4,
             }}
@@ -275,7 +275,7 @@ export function renderProjectOg(slug: string) {
                   display: "flex",
                   padding: "8px 16px",
                   borderRadius: "8px",
-                  backgroundColor: "#1c2733",
+                  backgroundColor: "#12141c",
                   border: "1px solid rgba(255,255,255,0.12)",
                   fontSize: "16px",
                   color: "#e5e7eb",
@@ -286,7 +286,7 @@ export function renderProjectOg(slug: string) {
             ))}
           </div>
 
-          <div style={{ display: "flex", fontSize: "17px", color: "#8edac9" }}>
+          <div style={{ display: "flex", fontSize: "17px", color: "#60a5fa" }}>
             {projectUrl}
           </div>
         </div>

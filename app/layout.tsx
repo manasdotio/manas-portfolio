@@ -1,5 +1,4 @@
 import "./globals.css";
-import { PORTFOLIO_DATA } from "../data/portfolio";
 import type { ReactNode } from "react";
 import { Inter, Instrument_Serif } from "next/font/google";
 
@@ -17,8 +16,6 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const { city } = PORTFOLIO_DATA.personal;
-
 export const metadata = {
   metadataBase: new URL("https://manassingh.dev"),
   title: {
@@ -26,7 +23,7 @@ export const metadata = {
     template: "%s | Manas Singh",
   },
   description:
-    `Fullstack developer based in ${city} building complete web applications — from database to UI. Open to full-time roles and freelance projects.`,
+    "Fullstack developer based in Jaipur building complete web applications — from database to UI. Open to full-time roles and freelance projects.",
   keywords: [
     "fullstack developer",
     "React",
@@ -37,7 +34,7 @@ export const metadata = {
     "Tailwind CSS",
     "portfolio",
     "Manas Singh",
-    city,
+    "Jaipur",
     "India",
     "software engineer",
   ],
@@ -61,7 +58,7 @@ export const metadata = {
   openGraph: {
     title: "Manas Singh — Fullstack Developer",
     description:
-      `Fullstack developer based in ${city} building complete web applications — from database to UI.`,
+      "Fullstack developer based in Jaipur building complete web applications — from database to UI.",
     url: "https://manassingh.dev",
     siteName: "Manas Singh Portfolio",
     locale: "en_US",
@@ -92,7 +89,7 @@ const jsonLd = {
       ],
       address: {
         "@type": "PostalAddress",
-        addressLocality: city,
+        addressLocality: "Jaipur",
         addressCountry: "IN",
       },
       knowsAbout: [
@@ -112,7 +109,7 @@ const jsonLd = {
       "@id": "https://manassingh.dev/#website",
       url: "https://manassingh.dev",
       name: "Manas Singh Portfolio",
-      description: `Portfolio of Manas Singh, Fullstack Developer based in ${city}.`,
+      description: "Portfolio of Manas Singh, Fullstack Developer based in Jaipur.",
       publisher: {
         "@id": "https://manassingh.dev/#person",
       },
@@ -156,12 +153,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <a
-          href="#main"
-          className="fixed -top-24 left-4 z-[110] rounded-lg bg-accent px-4 py-3 text-[var(--btn-primary-fg)] focus:top-4"
-        >
-          Skip to content
-        </a>
         {children}
       </body>
     </html>

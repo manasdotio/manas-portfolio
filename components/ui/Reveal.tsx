@@ -4,27 +4,31 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const Reveal = ({
   children,
+  delay = 0,
   className,
 }: {
   children: ReactNode;
+  delay?: number;
   className?: string;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"pending" | "visible">();
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    setState("pending");
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setState("visible");
+          setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0, rootMargin: "0px 0px 32px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -33,7 +37,9 @@ const Reveal = ({
   return (
     <div
       ref={ref}
-      data-reveal={state}
+      data-reveal
+      data-visible={visible}
+      style={{ transitionDelay: `${delay}ms` }}
       className={className}
     >
       {children}

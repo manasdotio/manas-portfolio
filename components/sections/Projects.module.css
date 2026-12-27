@@ -1,3 +1,89 @@
+.section {
+  padding-top: 8px;
+}
+
+.headingWrapper {
+  margin-bottom: 36px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.kickerIndex {
+  color: var(--color-text-secondary);
+}
+
+.kickerDivider {
+  color: var(--color-text-ghost);
+}
+
+.headingRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.headingTitle {
+  font-family: var(--font-instrument);
+  font-size: clamp(36px, 4.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.headingSubtitle {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  line-height: 1.65;
+}
+
+.filterBar {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.filterChip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.filterChip:hover {
+  color: var(--color-text-primary);
+  background: var(--chip-bg);
+}
+
+.filterChipActive {
+  border-color: var(--border-default);
+  background: var(--surface-2);
+  color: var(--color-text-primary);
+}
+
+/* ── Editorial Project Grid ── */
 .projectsGrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -15,7 +101,6 @@
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.projectCard:focus-within,
 .projectCard:hover {
   border-color: var(--border-hover);
   background: var(--surface-1-hover);
@@ -44,8 +129,7 @@
   }
 
   .imageWrapFeatured {
-    aspect-ratio: auto;
-    min-height: 360px;
+    aspect-ratio: 16 / 10;
     height: 100%;
     border-bottom: none;
     border-right: 1px solid var(--border-subtle);
@@ -54,15 +138,13 @@
 
 .projectImage {
   object-fit: cover;
-  filter: brightness(0.94);
+  filter: brightness(0.92) contrast(1.03);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .projectCard:hover .projectImage {
-    transform: scale(1.025);
-    filter: brightness(1);
-  }
+.projectCard:hover .projectImage {
+  transform: scale(1.02);
+  filter: brightness(0.98) contrast(1.03);
 }
 
 .imageScrim {
@@ -75,37 +157,52 @@
 .cardBody {
   display: flex;
   flex-direction: column;
-  padding: clamp(20px, 3vw, 32px);
-  padding-bottom: 18px;
+  padding: 26px 24px 24px;
   flex-grow: 1;
 }
 
-.projectType {
-  font-size: 14px;
-  color: var(--color-accent);
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 12px;
 }
 
-/* The title also opens the case study when the preview is tapped. */
-.titleLink::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.indexText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
 }
 
-.titleLink:focus-visible::before {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -3px;
-  border-radius: var(--radius-lg);
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
 }
 
-.description, .tagsRow, .linksRow {
-  position: relative;
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-status-live);
+}
+
+.statusDotProgress {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-status-wip);
 }
 
 .projectName {
   font-family: var(--font-instrument);
-  font-size: clamp(33px, 4vw, 39px);
+  font-size: 30px;
   font-weight: 400;
   line-height: 1.12;
   color: var(--color-text-primary);
@@ -118,9 +215,10 @@
 }
 
 .description {
-  font-size: 16px;
+  font-size: 13.5px;
   line-height: 1.65;
   color: var(--color-text-secondary);
+  font-weight: 300;
   margin: 0 0 20px 0;
   flex-grow: 1;
 }
@@ -133,7 +231,8 @@
 }
 
 .tagPill {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   padding: 3px 8px;
   border-radius: 4px;
   background: var(--chip-bg);
@@ -144,32 +243,29 @@
 .linksRow {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  padding-top: 8px;
+  gap: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
 }
 
-.linksRow a {
+.caseStudyLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-primary);
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-}
-
-.caseStudyLink {
-  color: var(--color-accent);
-  font-size: 15px;
-  font-weight: 500;
   gap: 6px;
   transition: color 0.2s ease;
 }
 
 .caseStudyLink:hover {
-  color: var(--color-accent-strong);
+  color: var(--color-accent);
 }
 
 .actionLink {
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--color-text-muted);
   transition: color 0.2s ease;
 }
@@ -185,9 +281,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--color-text-muted);
 }
 
