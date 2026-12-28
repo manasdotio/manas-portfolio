@@ -19,13 +19,8 @@ const Contact = () => {
         {/* Left Column: Editorial Invite & Direct Channels */}
         <div className={styles.infoCol}>
           <div className={styles.headingWrapper}>
-            <div className={styles.kicker}>
-              <span className={styles.kickerIndex}>04</span>
-              <span className={styles.kickerDivider} aria-hidden="true">/</span>
-              <span>Contact</span>
-            </div>
             <h2 className={styles.headingTitle}>
-              Let&apos;s Work Together.
+              Let&apos;s work together
             </h2>
             <p className={styles.headingSubtitle}>
               Have an engineering challenge, a product idea, or an open fullstack role? Reach out directly or send a note here.

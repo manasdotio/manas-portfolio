@@ -5,15 +5,12 @@ import TechMarquee from "../components/sections/TechMarquee";
 import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/sections/Footer";
-import Background from "../components/ui/Background";
-import ScrollProgress from "../components/ui/ScrollProgress";
 import Reveal from "../components/ui/Reveal";
 
 export default function Page() {
   return (
-    <Background>
-      <ScrollProgress />
-      <div className="mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16 pt-2">
+    <>
+      <div className="mx-auto w-full max-w-[1184px] px-6 sm:px-10 lg:px-16">
         <Header />
         <main className="flex flex-col space-y-14 sm:space-y-16 md:space-y-20 lg:space-y-22 pb-20">
           <Hero />
@@ -36,6 +33,6 @@ export default function Page() {
         </main>
       </div>
       <Footer />
-    </Background>
+    </>
   );
 }

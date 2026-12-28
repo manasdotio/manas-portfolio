@@ -12,13 +12,8 @@ const About = () => {
   return (
     <section id="about" className={styles.section} aria-label="About and journey">
       <div className={styles.headingWrapper}>
-        <div className={styles.kicker}>
-          <span className={styles.kickerIndex}>03</span>
-          <span className={styles.kickerDivider} aria-hidden="true">/</span>
-          <span>Trajectory</span>
-        </div>
         <h2 className={styles.headingTitle}>
-          Grounded in Execution.
+          About me
         </h2>
         <p className={styles.headingSubtitle}>
           Self-taught since 2022. I learn by architecting complete systems end-to-end, debugging edge cases, and shipping code people actually use.

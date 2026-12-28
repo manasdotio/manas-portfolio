@@ -39,13 +39,13 @@
 :root {
   --color-text-primary: #f4f4f5;
   --color-text-secondary: #a1a1aa;
-  --color-text-muted: #71717a;
+  --color-text-muted: #96969e;
   --color-text-dim: #52525b;
   --color-text-ghost: #3f3f46;
 
-  --surface-0: #07080b;
-  --surface-1: #0c0e13;
-  --surface-1-hover: #0f1219;
+  --surface-0: #0c0c0d;
+  --surface-1: #131315;
+  --surface-1-hover: #171719;
   --surface-2: #12151c;
   --surface-3: #191d26;
   --surface-4: #222733;
@@ -88,7 +88,7 @@
 :root[data-theme="light"] {
   --color-text-primary: #111827;
   --color-text-secondary: #4b5563;
-  --color-text-muted: #6b7280;
+  --color-text-muted: #626570;
   --color-text-dim: #9ca3af;
   --color-text-ghost: #d1d5db;
 

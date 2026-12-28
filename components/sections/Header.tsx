@@ -6,35 +6,24 @@ import CommandMenu from "../ui/CommandMenu";
 import ThemeToggle from "../ui/ThemeToggle";
 import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "../ui/sound";
 import { useTheme } from "../ui/theme";
-import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 const NAV_LINKS = [
   { label: "Work", href: "#projects" },
-  { label: "Capabilities", href: "#stack" },
+  { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
 const Header = () => {
   const [soundState, setSoundState] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, mounted, toggleTheme } = useTheme();
-  const { availableForWork } = PORTFOLIO_DATA.personal;
 
   useEffect(() => {
     setSoundState(isSoundEnabled());
     const handleSoundChange = () => setSoundState(isSoundEnabled());
     window.addEventListener("portfolio_sound_change", handleSoundChange);
     return () => window.removeEventListener("portfolio_sound_change", handleSoundChange);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleSoundToggle = () => {
@@ -45,37 +34,28 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-4 z-50 w-full transition-all duration-300">
+    <header className="sticky top-0 z-50 bg-[var(--surface-0)]">
       <nav
         aria-label="Primary navigation"
-        className={`flex w-full items-center justify-between px-4 sm:px-5 py-2.5 rounded-xl backdrop-blur-xl transition-all duration-300 border ${
-          scrolled
-            ? "bg-[var(--surface-glass-scrolled)] border-[var(--border-default)] shadow-lg shadow-black/10"
-            : "bg-[var(--surface-glass)] border-[var(--border-subtle)]"
-        }`}
+        className="flex h-19 items-center justify-between border-b border-[var(--border-default)]"
       >
         {/* Wordmark */}
         <Link
-          href="/"
+          href="/" aria-label="Manas Singh home"
           onClick={() => playClickSound()}
           className="group flex items-baseline gap-0.5"
         >
-          <span className="text-[15px] font-medium tracking-tight text-[var(--color-text-primary)] transition-opacity group-hover:opacity-80">
-            Manas
-          </span>
-          <span className="font-instrument text-xl font-normal italic leading-none text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-text-primary)]">
-            .
-          </span>
+          <span className="text-xl font-semibold tracking-[-0.06em]">ms<span className="text-[var(--color-accent-strong)]">.</span></span>
         </Link>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-3 md:flex">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
                 onClick={() => playClickSound()}
-                className="rounded-lg px-3 py-1.5 text-[13px] font-normal text-[var(--color-text-muted)] transition-colors duration-200 hover:text-[var(--color-text-primary)] hover:bg-[var(--chip-bg)]"
+                className="rounded-lg px-3 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-[var(--color-text-primary)] hover:bg-[var(--chip-bg)]"
               >
                 {label}
               </a>
@@ -113,18 +93,6 @@ const Header = () => {
               </svg>
             )}
           </button>
-
-          {/* Subtle Availability Status */}
-          {availableForWork && (
-            <a
-              href="#contact"
-              onClick={() => playClickSound()}
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--chip-bg)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)]"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-status-live)]" />
-              <span className="text-[12px] tracking-tight">Available</span>
-            </a>
-          )}
 
           {/* Mobile Menu Toggle */}
           <button

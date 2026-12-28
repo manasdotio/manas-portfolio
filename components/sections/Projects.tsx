@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import LatestPush from "../ui/LatestPush";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Projects.module.css";
@@ -10,7 +11,7 @@ import { doesProjectMatchTech, useTechFilter } from "../ui/stackFilter";
 
 const Projects = () => {
   const [ytDistractMode, setYtDistractMode] = useState(false);
-  const { selectedTech, setTechFilter, toggleTechFilter } = useTechFilter();
+  const { selectedTech, setTechFilter } = useTechFilter();
 
   const enabledProjects = PORTFOLIO_DATA.projects.filter((p) => p.enabled);
 
@@ -40,54 +41,16 @@ const Projects = () => {
   return (
     <section id="projects" className={styles.section} aria-label="Selected works">
       <div className={styles.headingWrapper}>
-        <div className={styles.kicker}>
-          <span className={styles.kickerIndex}>01</span>
-          <span className={styles.kickerDivider} aria-hidden="true">/</span>
-          <span>Selected Works</span>
-        </div>
-
-        <div className={styles.headingRow}>
-          <div>
-            <h2 className={styles.headingTitle}>
-              Featured Projects &amp; Systems.
-            </h2>
-            <p className={styles.headingSubtitle}>
-              Production web applications, browser runtime simulations, and privacy-first extensions engineered end to end.
-            </p>
-          </div>
-        </div>
-
-        {/* Stack Filter Bar */}
-        {filterChips.length > 0 && (
-          <div className={styles.filterBar} role="group" aria-label="Filter projects by technology">
-            <button
-              type="button"
-              onClick={() => setTechFilter(null)}
-              aria-pressed={selectedTech === null}
-              className={`${styles.filterChip} ${
-                selectedTech === null ? styles.filterChipActive : ""
-              }`}
-            >
-              All ({enabledProjects.length})
-            </button>
-            {filterChips.map((chip) => {
-              const isActive = selectedTech === chip;
-              return (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => toggleTechFilter(chip)}
-                  aria-pressed={isActive}
-                  className={`${styles.filterChip} ${
-                    isActive ? styles.filterChipActive : ""
-                  }`}
-                >
-                  {chip}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <h2 className={styles.headingTitle}>Selected work</h2>
+        <select
+          aria-label="Filter projects by technology"
+          value={selectedTech ?? ""}
+          onChange={(event) => setTechFilter(event.target.value || null)}
+          className={styles.filter}
+        >
+          <option value="">All technologies</option>
+          {filterChips.map((chip) => <option key={chip}>{chip}</option>)}
+        </select>
       </div>
 
       <div className={styles.projectsGrid}>
@@ -235,7 +198,7 @@ const Projects = () => {
       </div>
 
       <div className={styles.footerNote}>
-        <span>Open source experiments &amp; repositories</span>
+        <LatestPush />
         <a
           href={githubHref}
           target="_blank"
@@ -243,7 +206,7 @@ const Projects = () => {
           className={styles.footerLink}
           onClick={() => playClickSound()}
         >
-          GitHub Archive ↗
+          GitHub ↗
         </a>
       </div>
     </section>

@@ -102,13 +102,8 @@ const TechMarquee = () => {
   return (
     <section id="stack" className={styles.section} aria-label="Capabilities and stack">
       <div className={styles.headingWrapper}>
-        <div className={styles.kicker}>
-          <span className={styles.kickerIndex}>02</span>
-          <span className={styles.kickerDivider} aria-hidden="true">/</span>
-          <span>Capabilities</span>
-        </div>
         <h2 className={styles.headingTitle}>
-          Core Stack &amp; Tooling.
+          Tech stack
         </h2>
         <p className={styles.headingSubtitle}>
           Focused on typed interfaces, resilient REST APIs, relational and document stores, and browser extension runtimes.
