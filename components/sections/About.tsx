@@ -4,7 +4,6 @@ import styles from "./About.module.css";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 const About = () => {
-  const metrics = PORTFOLIO_DATA.metrics.filter((m) => m.enabled);
   const timeline = PORTFOLIO_DATA.timeline.filter((t) => t.enabled);
   const currentFocus = PORTFOLIO_DATA.currentFocus;
   const currentYear = timeline[0]?.year ?? new Date().getFullYear();
@@ -35,17 +34,7 @@ const About = () => {
             </p>
           </div>
 
-          {/* Hairline-divided Key Metrics */}
-          <div className={styles.metricsStrip}>
-            {metrics.map((m) => (
-              <div className={styles.metricItem} key={m.label}>
-                <p className={styles.metricValue}>{m.value}</p>
-                <p className={styles.metricLabel}>{m.label}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Restrained Focus Panel */}
+          {/* Current focus */}
           <div className={styles.nowCard}>
             <div className={styles.nowHeader}>
               <span className={styles.nowTitle}>Current Focus · {currentYear}</span>
