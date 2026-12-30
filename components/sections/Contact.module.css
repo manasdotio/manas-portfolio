@@ -1,102 +1,59 @@
-.section {
-  padding-top: 8px;
-  padding-bottom: 36px;
-}
+.section { padding: 8px 0 36px; }
 
 .layoutGrid {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 40px;
-  align-items: start;
+  align-items: center;
 }
 
 @media (min-width: 960px) {
   .layoutGrid {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 64px;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 48px;
   }
 }
 
 .infoCol {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
-.headingWrapper {
-  margin: 0;
+.headingWrapper .headingTitle {
+  margin-top: 16px;
+  font-size: clamp(34px, 4.7vw, 62px);
 }
 
-.headingTitle {
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
+.headingTitle em {
+  font-style: normal;
+  color: var(--color-accent);
 }
 
 .headingSubtitle {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 300;
+  margin-top: 16px;
+  font-size: 16px;
   color: var(--color-text-secondary);
-  max-width: 440px;
+  max-width: 42ch;
   line-height: 1.65;
 }
 
-.directEmailCard {
-  background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.emailLabel {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-text-muted);
-}
-
 .emailValue {
-  font-family: var(--font-instrument);
-  font-size: 26px;
-  line-height: 1.2;
-  color: var(--color-text-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  word-break: break-word;
-}
-
-.emailValue:hover {
-  color: var(--color-accent);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: -.04em;
+  font-weight: 500;
 }
 
 .socialRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 18px;
-  padding-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
 }
 
-.socialLink {
-  color: var(--color-text-muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--border-default);
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+.socialLink:hover,
+.emailValue:hover {
+  color: var(--color-accent);
 }
 
-.socialLink:hover {
-  color: var(--color-text-primary);
-  text-decoration-color: var(--border-hover);
-}
-
-.formCol {
-  width: 100%;
-}
+.formCol { min-width: 0; }

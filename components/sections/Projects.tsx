@@ -1,216 +1,142 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import LatestPush from "../ui/LatestPush";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import styles from "./Projects.module.css";
-import { playClickSound, playToggleSound } from "../ui/sound";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
+import LatestPush from "../ui/LatestPush";
+import { playClickSound, playToggleSound } from "../ui/sound";
 import { doesProjectMatchTech, useTechFilter } from "../ui/stackFilter";
+import styles from "./Projects.module.css";
 
-const Projects = () => {
-  const [ytDistractMode, setYtDistractMode] = useState(false);
+const projects = PORTFOLIO_DATA.projects.filter((project) => project.enabled);
+const technologies = PORTFOLIO_DATA.skills.filter(
+  (skill) =>
+    skill.enabled &&
+    projects.some((project) => doesProjectMatchTech(project.tags, skill.name))
+);
+const github = PORTFOLIO_DATA.socialLinks.find((link) => link.platform === "GitHub");
+
+export default function Projects() {
+  const [showOriginal, setShowOriginal] = useState(false);
+  const [screenshots, setScreenshots] = useState(false);
   const { selectedTech, setTechFilter } = useTechFilter();
-
-  const enabledProjects = PORTFOLIO_DATA.projects.filter((p) => p.enabled);
-
-  const githubHref =
-    PORTFOLIO_DATA.socialLinks.find((s) => s.platform === "GitHub")?.href ??
-    "https://github.com/manasdotio";
-
-  const filterChips = useMemo(() => {
-    return PORTFOLIO_DATA.skills
-      .filter((s) => s.enabled)
-      .map((s) => s.name)
-      .filter((name) =>
-        enabledProjects.some((project) => doesProjectMatchTech(project.tags, name))
-      );
-  }, [enabledProjects]);
-
-  const filteredProjects = useMemo(() => {
-    if (!selectedTech) return enabledProjects;
-    return enabledProjects.filter((project) =>
-      doesProjectMatchTech(project.tags, selectedTech)
-    );
-  }, [enabledProjects, selectedTech]);
-
-  const useFeaturedLayout =
-    filteredProjects.length === 1 || filteredProjects.length % 2 === 1;
+  const visibleProjects = selectedTech
+    ? projects.filter((project) => doesProjectMatchTech(project.tags, selectedTech))
+    : projects;
+  const previewSizes = visibleProjects.length >= 3
+    ? "(max-width: 639px) 100vw, (max-width: 959px) 50vw, 358px"
+    : "(max-width: 639px) 100vw, (max-width: 1248px) 50vw, 548px";
 
   return (
-    <section id="projects" className={styles.section} aria-label="Selected works">
-      <div className={styles.headingWrapper}>
-        <h2 className={styles.headingTitle}>Selected work</h2>
-        <select
-          aria-label="Filter projects by technology"
-          value={selectedTech ?? ""}
-          onChange={(event) => setTechFilter(event.target.value || null)}
-          className={styles.filter}
-        >
-          <option value="">All technologies</option>
-          {filterChips.map((chip) => <option key={chip}>{chip}</option>)}
-        </select>
+    <section id="projects" className={styles.section} aria-labelledby="work-title">
+      <div className={styles.heading}>
+        <h2 id="work-title">Selected work<sup aria-live="polite">({String(visibleProjects.length).padStart(2, "0")})</sup></h2>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={screenshots}
+            onClick={() => {
+              setScreenshots(!screenshots);
+              setShowOriginal(false);
+              playToggleSound(!screenshots);
+            }}
+          >
+            <span className={styles.switch} />
+            Screenshots
+          </button>
+          <label className={styles.filter}>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.75" fill="none" aria-hidden="true">
+              <path d="M2 7h4m5 0h11M2 17h11m5 0h4" />
+              <circle cx="8.5" cy="7" r="2.5" />
+              <circle cx="15.5" cy="17" r="2.5" />
+            </svg>
+            <select
+              aria-label="Filter projects by technology"
+              value={selectedTech ?? ""}
+              onChange={(event) => setTechFilter(event.target.value || null)}
+            >
+              <option value="">All technologies</option>
+              {technologies.map(({ name }) => <option key={name}>{name}</option>)}
+            </select>
+            <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
+              <path d="m5 9 7 7 7-7" />
+            </svg>
+          </label>
+        </div>
       </div>
 
-      <div className={styles.projectsGrid}>
-        {filteredProjects.map((project, index) => {
-          const isYt = project.slug === "intentional-yt";
-          const currentImg =
-            isYt && ytDistractMode && project.altImage
-              ? project.altImage
-              : project.image;
-          const isLive = project.status === "Live";
-          const isFeaturedCard = useFeaturedLayout && index === 0;
-
-          return (
-            <article
-              aria-label={project.name}
-              className={`${styles.projectCard} ${
-                isFeaturedCard ? styles.projectCardFeatured : ""
-              } group`}
-              key={project.slug}
-            >
-              {/* Screenshot Banner */}
-              <div
-                className={`${styles.imageWrap} ${
-                  isFeaturedCard ? styles.imageWrapFeatured : ""
-                }`}
-              >
+      <div className={styles.grid}>
+        {visibleProjects.map((project) => (
+          <article className={styles.project} key={project.slug} aria-label={project.name}>
+            {!screenshots && project.cover ? (
+              <div className={`${styles.preview} ${styles.cover}`} style={{ backgroundColor: project.cover.color }}>
+                <Image src={project.cover.src} alt="" fill unoptimized loading="eager" />
+              </div>
+            ) : (
+              <div className={styles.preview}>
                 <Image
-                  src={currentImg}
-                  alt={project.name}
-                  fill
-                  sizes={
-                    isFeaturedCard
-                      ? "(max-width: 900px) 100vw, 680px"
-                      : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  src={showOriginal && project.altImage ? project.altImage : project.image}
+                  alt={
+                    project.altImage
+                      ? (showOriginal ? "Original YouTube feed" : "YouTube with a 15-video cap")
+                      : `${project.name} preview`
                   }
-                  className={styles.projectImage}
-                  {...(index === 0
-                    ? { priority: true }
-                    : { loading: "lazy" as const })}
+                  fill
+                  sizes={previewSizes}
                 />
-                <div className={styles.imageScrim} aria-hidden="true" />
-
-                {/* Intentional YT Focus Toggle */}
-                {isYt && project.altImage && (
-                  <div className="absolute bottom-3 right-3 z-20">
-                    <button
-                      type="button"
-                      aria-pressed={ytDistractMode}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const next = !ytDistractMode;
-                        setYtDistractMode(next);
-                        playToggleSound(!next);
-                      }}
-                      title="Compare before/after view"
-                      className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#07080b]/90 px-2.5 py-1 text-[10px] font-mono text-zinc-200 backdrop-blur-md transition-colors hover:border-white/30 cursor-pointer"
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          ytDistractMode ? "bg-amber-400" : "bg-emerald-400"
-                        }`}
-                      />
-                      <span>
-                        {ytDistractMode ? "Original YouTube" : "15-Video Cap"}
-                      </span>
-                    </button>
-                  </div>
+                {project.altImage && (
+                  <button
+                    type="button"
+                    className={styles.compare}
+                    onClick={() => {
+                      setShowOriginal(!showOriginal);
+                      playToggleSound(showOriginal);
+                    }}
+                  >
+                    {showOriginal ? "Show 15-video cap" : "Show original"}
+                  </button>
                 )}
               </div>
+            )}
 
-              {/* Card Content */}
-              <div className={styles.cardBody}>
-                <div className={styles.metaRow}>
-                  <span className={styles.indexText}>
-                    0{index + 1} · {project.year}
-                    {isYt ? " · Chrome · Firefox · Edge" : ""}
-                  </span>
-                  <span className={styles.statusBadge}>
-                    <span
-                      className={
-                        isLive ? styles.statusDot : styles.statusDotProgress
-                      }
-                    />
-                    {project.status}
-                  </span>
-                </div>
-
-                <Link
-                  href={`/projects/${project.slug}`}
-                  onClick={() => playClickSound()}
-                  className="block"
-                >
-                  <h3 className={styles.projectName}>{project.name}</h3>
-                </Link>
-
-                <p className={styles.description}>{project.description}</p>
-
-                {/* Tags */}
-                <div className={styles.tagsRow}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className={styles.tagPill}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Links */}
-                <div className={styles.linksRow}>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className={styles.caseStudyLink}
-                    onClick={() => playClickSound()}
-                  >
-                    <span>Case Study</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1 inline-block">
-                      →
-                    </span>
-                  </Link>
-                  {project.liveUrl && project.liveUrl !== "#" && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionLink}
-                      onClick={() => playClickSound()}
-                    >
-                      Live ↗
-                    </a>
-                  )}
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.actionLink}
-                    onClick={() => playClickSound()}
-                  >
-                    Source ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+            <h3>
+              <Link
+                href={`/projects/${project.slug}`}
+                className={styles.caseStudy}
+                onClick={playClickSound}
+              >
+                {project.name}
+                <span className="sr-only"> case study</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </h3>
+            <p className={styles.summary}>{project.summary}</p>
+            <div className={styles.links}>
+              {project.liveUrl && project.liveUrl !== "#" ? (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={playClickSound}>
+                  Live site <span aria-hidden="true">&#8599;</span>
+                </a>
+              ) : (
+                <span>{project.status}</span>
+              )}
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" onClick={playClickSound}>
+                Source <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <div className={styles.footerNote}>
+      <div className={styles.footer}>
         <LatestPush />
-        <a
-          href={githubHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.footerLink}
-          onClick={() => playClickSound()}
-        >
-          GitHub ↗
-        </a>
+        {github && (
+          <a href={github.href} target="_blank" rel="noopener noreferrer" onClick={playClickSound}>
+            More on GitHub <span aria-hidden="true">&#8599;</span>
+          </a>
+        )}
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

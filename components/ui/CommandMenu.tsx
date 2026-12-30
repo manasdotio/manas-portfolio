@@ -42,7 +42,7 @@ export default function CommandMenu() {
   const navigateToSection = (sectionId: string) => {
     setIsOpen(false);
     if (pathname === "/") {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(sectionId)?.scrollIntoView();
     } else {
       router.push(`/#${sectionId}`);
     }
@@ -74,7 +74,7 @@ export default function CommandMenu() {
       },
       {
         id: "nav-about",
-        title: "Jump to About & Timeline",
+        title: "Jump to About me",
         category: "Navigation",
         badge: "Bio",
         action: () => navigateToSection("about"),
@@ -326,15 +326,14 @@ export default function CommandMenu() {
           playClickSound();
           setIsOpen(true);
         }}
-        title="Open Command Palette (⌘K)"
+        title="Search commands (Ctrl/⌘ K)"
         aria-label="Open Command Palette"
-        className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--chip-bg)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] px-2.5 py-2 text-xs text-[var(--color-text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--color-text-primary)] cursor-pointer"
       >
         <svg className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <span className="font-mono text-[11px] sm:font-sans sm:text-xs">Search</span>
-        <kbd className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]">
+        <kbd className="hidden sm:inline-block text-xs">
           ⌘K
         </kbd>
       </button>

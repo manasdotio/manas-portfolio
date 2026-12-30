@@ -2,13 +2,13 @@
 
 /* ═══════════════════════════════════════════════════════════
    Design Token System
-   Supports Dark (default) & Archival Light via [data-theme]
+   Ink and paper themes
    ═══════════════════════════════════════════════════════════ */
 
 @theme {
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-instrument: var(--font-instrument), "Instrument Serif", Georgia, serif;
-  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+  --font-handwriting: var(--font-caveat), cursive;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   --color-surface-0: var(--surface-0);
   --color-surface-1: var(--surface-1);
@@ -37,14 +37,14 @@
 }
 
 :root {
-  --color-text-primary: #f4f4f5;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #96969e;
-  --color-text-dim: #52525b;
+  --color-text-primary: #f4f3ed;
+  --color-text-secondary: #b9bcc7;
+  --color-text-muted: #a2a7b5;
+  --color-text-dim: #9095a3;
   --color-text-ghost: #3f3f46;
 
-  --surface-0: #0c0c0d;
-  --surface-1: #131315;
+  --surface-0: #121419;
+  --surface-1: #191c23;
   --surface-1-hover: #171719;
   --surface-2: #12151c;
   --surface-3: #191d26;
@@ -58,8 +58,8 @@
   --border-default: rgba(255, 255, 255, 0.11);
   --border-hover: rgba(255, 255, 255, 0.20);
 
-  --color-accent: #93c5fd;
-  --color-accent-strong: #60a5fa;
+  --color-accent: #91adff;
+  --color-accent-strong: #91adff;
   --color-status-live: #34d399;
   --color-status-wip: #fbbf24;
 
@@ -86,14 +86,14 @@
 }
 
 :root[data-theme="light"] {
-  --color-text-primary: #111827;
-  --color-text-secondary: #4b5563;
-  --color-text-muted: #626570;
-  --color-text-dim: #9ca3af;
+  --color-text-primary: #191a1e;
+  --color-text-secondary: #505159;
+  --color-text-muted: #61636c;
+  --color-text-dim: #70727b;
   --color-text-ghost: #d1d5db;
 
-  --surface-0: #f8f8f6;
-  --surface-1: #ffffff;
+  --surface-0: #faf9f5;
+  --surface-1: #fffefa;
   --surface-1-hover: #f3f3f0;
   --surface-2: #efefeb;
   --surface-3: #e5e5df;
@@ -107,13 +107,13 @@
   --border-default: rgba(15, 23, 42, 0.13);
   --border-hover: rgba(15, 23, 42, 0.24);
 
-  --color-accent: #2563eb;
-  --color-accent-strong: #1d4ed8;
-  --color-status-live: #16a34a;
+  --color-accent: #284fe0;
+  --color-accent-strong: #244bdc;
+  --color-status-live: #159761;
   --color-status-wip: #d97706;
 
-  --btn-primary-bg: #111827;
-  --btn-primary-hover: #030712;
+  --btn-primary-bg: #1c1d21;
+  --btn-primary-hover: #294cda;
   --btn-primary-fg: #f9fafb;
 
   --chip-bg: rgba(15, 23, 42, 0.04);
@@ -189,7 +189,7 @@
   body {
     width: 100%;
     min-height: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--surface-0);
     color: var(--color-text-primary);
     font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -203,4 +203,36 @@
   a {
     text-decoration: none;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+.portfolio {
+  padding-bottom: 4rem;
+}
+
+.portfolio > [data-reveal] {
+  margin-top: clamp(56px, 6vw, 88px);
+  padding-top: 36px;
+  border-top: 1px solid var(--border-default);
+}
+
+main h2 {
+  font-style: normal;
+  font-family: var(--font-handwriting);
+  font-size: clamp(32px, 3.5vw, 42px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.portfolio h2 {
+  font-size: clamp(36px, 4vw, 48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

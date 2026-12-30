@@ -89,17 +89,17 @@ export default async function ProjectDetailPage({ params }: Props) {
       />
 
       {/* Top Sticky Bar */}
-      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-glass-scrolled)] px-6 sm:px-10 lg:px-16 py-3.5 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1232px] items-center justify-between gap-3">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-3 sm:px-10 lg:px-16 py-3.5">
+        <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-2">
           <Link
             href="/#projects"
             className="group inline-flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
-            <span>Selected Work</span>
+            <span><span className="hidden sm:inline">Selected </span>Work</span>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1 sm:gap-2.5">
             <CommandMenu />
             <ThemeToggle />
             {project.liveUrl && project.liveUrl !== "#" && (
@@ -144,9 +144,16 @@ export default async function ProjectDetailPage({ params }: Props) {
             </span>
           </div>
 
-          <h1 className="font-instrument text-4xl sm:text-6xl font-normal tracking-[-0.02em] text-[var(--color-text-primary)] mb-4">
-            {project.name}
-          </h1>
+          <div className="flex items-center gap-4 mb-4 sm:gap-6">
+            {project.cover && (
+              <div className="hidden w-32 shrink-0 rounded-xl sm:block" style={{ background: project.cover.color }}>
+                <Image src={project.cover.src} width={128} height={75} alt="" unoptimized />
+              </div>
+            )}
+            <h1 className="font-handwriting text-5xl sm:text-6xl md:text-7xl font-semibold leading-none tracking-tight">
+              {project.name}<span className="text-[var(--color-accent)]">.</span>
+            </h1>
+          </div>
 
           <p className="text-base sm:text-xl text-[var(--color-text-secondary)] font-light leading-relaxed max-w-[58ch]">
             {project.caseStudy.tagline}
@@ -223,7 +230,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
               <span>Overview</span>
             </div>
-            <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
+            <h2 className="text-[var(--color-text-primary)]">
               Context &amp; Scope
             </h2>
             <p className="max-w-[65ch] text-[var(--color-text-secondary)]">
@@ -260,7 +267,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
                 <span>Architecture</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
+              <h2 className="text-[var(--color-text-primary)]">
                 System Design &amp; Decisions
               </h2>
             </div>
@@ -289,8 +296,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
                 <span>Capabilities</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
-                Key Features Shipped
+              <h2 className="text-[var(--color-text-primary)]">
+                Key Features
               </h2>
             </div>
 
@@ -315,7 +322,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="text-[var(--color-text-ghost)]" aria-hidden="true">/</span>
                 <span>Retrospective</span>
               </div>
-              <h2 className="font-instrument text-2xl sm:text-3xl text-[var(--color-text-primary)] font-normal">
+              <h2 className="text-[var(--color-text-primary)]">
                 What I Learned
               </h2>
             </div>
@@ -350,7 +357,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span className="text-[11px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider">
                 Next Project
               </span>
-              <span className="font-instrument text-2xl text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-strong)] transition-colors">
+              <span className="font-handwriting text-3xl font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-strong)] transition-colors">
                 {nextProject.name} →
               </span>
             </Link>

@@ -7,7 +7,7 @@ export type ThemeMode = "dark" | "light";
 const STORAGE_KEY = "portfolio_theme";
 
 export function getStoredTheme(): ThemeMode {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
@@ -15,7 +15,7 @@ export function getStoredTheme(): ThemeMode {
     // Storage unavailable
   }
   const attr = document.documentElement.dataset.theme;
-  return attr === "light" ? "light" : "dark";
+  return attr === "dark" ? "dark" : "light";
 }
 
 export function applyTheme(theme: ThemeMode): void {
@@ -31,7 +31,7 @@ export function applyTheme(theme: ThemeMode): void {
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

@@ -11,7 +11,7 @@ const Footer = () => {
 
   const scrollToTop = () => {
     playClickSound();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   return (

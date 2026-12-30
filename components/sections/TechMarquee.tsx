@@ -95,18 +95,16 @@ const TechMarquee = () => {
     if (next) {
       document
         .getElementById("projects")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        ?.scrollIntoView({ block: "start" });
     }
   };
 
   return (
     <section id="stack" className={styles.section} aria-label="Capabilities and stack">
       <div className={styles.headingWrapper}>
-        <h2 className={styles.headingTitle}>
-          Tech stack
-        </h2>
+        <h2>Tech stack</h2>
         <p className={styles.headingSubtitle}>
-          Focused on typed interfaces, resilient REST APIs, relational and document stores, and browser extension runtimes.
+          Select a tool with a project count to see where I’ve used it.
         </p>
       </div>
 

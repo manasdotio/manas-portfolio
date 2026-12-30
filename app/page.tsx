@@ -10,14 +10,12 @@ import Reveal from "../components/ui/Reveal";
 export default function Page() {
   return (
     <>
-      <div className="mx-auto w-full max-w-[1184px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto w-full max-w-[1248px] px-5 sm:px-10 lg:px-16">
         <Header />
-        <main className="flex flex-col space-y-14 sm:space-y-16 md:space-y-20 lg:space-y-22 pb-20">
+        <main className="portfolio">
           <Hero />
 
-          <Reveal delay={50}>
-            <Projects />
-          </Reveal>
+          <Projects />
 
           <Reveal delay={50}>
             <TechMarquee />

@@ -6,12 +6,14 @@ import CommandMenu from "../ui/CommandMenu";
 import ThemeToggle from "../ui/ThemeToggle";
 import { playClickSound, playToggleSound, isSoundEnabled, setSoundEnabled } from "../ui/sound";
 import { useTheme } from "../ui/theme";
+import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 const NAV_LINKS = [
   { label: "Work", href: "#projects" },
   { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Resume", href: PORTFOLIO_DATA.personal.resumeUrl },
 ];
 
 const Header = () => {
@@ -37,38 +39,43 @@ const Header = () => {
     <header className="sticky top-0 z-50 bg-[var(--surface-0)]">
       <nav
         aria-label="Primary navigation"
-        className="flex h-19 items-center justify-between border-b border-[var(--border-default)]"
+        className="flex h-17 items-center justify-between border-b border-[var(--border-default)] md:grid md:h-21 md:grid-cols-[1fr_auto_1fr]"
       >
         {/* Wordmark */}
         <Link
           href="/" aria-label="Manas Singh home"
           onClick={() => playClickSound()}
-          className="group flex items-baseline gap-0.5"
+          className="w-fit text-[var(--color-accent-strong)]"
         >
-          <span className="text-xl font-semibold tracking-[-0.06em]">ms<span className="text-[var(--color-accent-strong)]">.</span></span>
+          <svg width="57" height="42" viewBox="0 0 62 44" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path strokeWidth="3.8" d="M4 30Q11 20 13 10L6 31C19 11 24 5 21 15L16 29C36 0 33 11 28 24Q24 36 42 17M52 9C55 2 33 14 42 18C54 23 42 29 36 28Q29 26 52 21"/>
+            <path strokeWidth="2" d="M8 38Q25 31 50 32"/>
+            <circle cx="56" cy="25" r="2.7" fill="currentColor" stroke="none"/>
+          </svg>
         </Link>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden items-center gap-3 md:flex">
+        <ul className="hidden items-center gap-6 md:flex lg:gap-9">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
                 onClick={() => playClickSound()}
-                className="rounded-lg px-3 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-[var(--color-text-primary)] hover:bg-[var(--chip-bg)]"
+                target={href.startsWith("#") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                className="py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
               >
                 {label}
+                {!href.startsWith("#") && <span aria-hidden="true"> ↗</span>}
               </a>
             </li>
           ))}
         </ul>
 
         {/* Right Utility */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center justify-self-end gap-1 sm:gap-2">
           <CommandMenu />
-
-          {/* Light / Dark Mode Toggle */}
-          <ThemeToggle />
+          <span className="mx-1 hidden h-4 w-px bg-[var(--border-default)] sm:block" />
 
           {/* Sound Toggle (desktop) */}
           <button
@@ -79,21 +86,22 @@ const Header = () => {
             title={soundState ? "Mute sound" : "Enable tactile sound"}
             className={`hidden sm:inline-flex items-center justify-center rounded-lg p-1.5 transition-colors duration-200 cursor-pointer ${
               soundState
-                ? "text-[var(--color-text-primary)] bg-[var(--chip-bg)]"
-                : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--chip-bg)]"
+                ? "text-[var(--color-accent)] bg-[var(--chip-active-bg)]"
+                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--chip-bg)]"
             }`}
           >
             {soundState ? (
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
+              <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
               </svg>
             ) : (
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
+              <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
               </svg>
             )}
           </button>
 
+          <ThemeToggle className="[&_svg]:size-[18px] text-[var(--color-text-primary)]" />
           {/* Mobile Menu Toggle */}
           <button
             type="button"
@@ -123,13 +131,15 @@ const Header = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-nav"
-          className="mt-2 w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-panel)] p-2.5 backdrop-blur-xl shadow-xl shadow-black/15 md:hidden"
+          className="absolute mt-2 w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-panel)] p-2.5 backdrop-blur-xl shadow-xl shadow-black/15 md:hidden"
         >
           <ul className="flex flex-col gap-0.5">
             {NAV_LINKS.map(({ label, href }) => (
               <li key={label}>
                 <a
                   href={href}
+                  target={href.startsWith("#") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
                   onClick={() => {
                     playClickSound();
                     setMobileMenuOpen(false);

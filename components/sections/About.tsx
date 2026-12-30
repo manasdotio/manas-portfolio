@@ -1,75 +1,37 @@
-"use client";
-
+import Image from "next/image";
 import styles from "./About.module.css";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 
-const About = () => {
-  const timeline = PORTFOLIO_DATA.timeline.filter((t) => t.enabled);
-  const currentFocus = PORTFOLIO_DATA.currentFocus;
-  const currentYear = timeline[0]?.year ?? new Date().getFullYear();
+export default function About() {
+  const { personal, currentFocus } = PORTFOLIO_DATA;
 
   return (
-    <section id="about" className={styles.section} aria-label="About and journey">
-      <div className={styles.headingWrapper}>
-        <h2 className={styles.headingTitle}>
-          About me
-        </h2>
-        <p className={styles.headingSubtitle}>
-          Self-taught since 2022. I learn by architecting complete systems end-to-end, debugging edge cases, and shipping code people actually use.
-        </p>
+    <section id="about" className={styles.about} aria-labelledby="about-heading">
+      <div className={styles.heading}>
+        <Image src="/assets/avatar.webp" width={66} height={66} alt="" />
+        <h2 id="about-heading">About me</h2>
       </div>
-
-      <div className={styles.contentGrid}>
-        {/* Left Column: Narrative, Metrics & Current Focus */}
-        <div className={styles.leftCol}>
-          <div className={styles.bioText}>
-            <p>
-              I build web software with an emphasis on <strong>quiet ergonomics</strong>, strict typing, and resilient backend architecture. Over the past four years, I moved from foundational JavaScript to shipping full-stack platforms, browser simulation environments, and zero-telemetry extensions.
-            </p>
-            <p>
-              I prefer web standards and straightforward architecture over bloated abstractions—whether that means GPU-composited drag interactions at 60 FPS or single-roundtrip MongoDB aggregation pipelines.
-            </p>
-            <p>
-              Based in <strong>{PORTFOLIO_DATA.personal.city}, {PORTFOLIO_DATA.personal.country}</strong>, looking for full-time engineering roles and meaningful product work.
-            </p>
-          </div>
-
-          {/* Current focus */}
-          <div className={styles.nowCard}>
-            <div className={styles.nowHeader}>
-              <span className={styles.nowTitle}>Current Focus · {currentYear}</span>
-            </div>
-            <ul className={styles.nowList}>
-              {currentFocus.map((item) => (
-                <li key={item.label}>
-                  <span className={styles.nowLabel}>{item.label}</span>
-                  <span>{item.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className={styles.content}>
+        <div className={styles.bio}>
+          <p>
+            I’m Manas, a self-taught developer from <strong>{personal.city}, {personal.country}</strong>. I started with HTML and CSS in 2022. Three years later, I was building a desktop inside a browser tab.
+          </p>
+          <p>
+            I like working out what should happen between two actions. If you create a file in the terminal, it should appear in the file explorer straight away. Getting those two windows to agree taught me how to share state across apps.
+          </p>
         </div>
-
-        {/* Right Column: Timeline */}
-        <div className={styles.rightCol}>
-          <p className={styles.timelineHeading}>Progression Timeline</p>
-          <div className={styles.timelineList}>
-            {timeline.map((item, index) => (
-              <div
-                key={item.year}
-                className={`${styles.timelineItem} ${index === 0 ? styles.timelineItemActive : ""}`}
-              >
-                <span className={styles.timelineDot} aria-hidden="true" />
-                <span className={styles.timelineYear}>{item.year}</span>
-                <h4 className={styles.timelineTitle}>{item.title}</h4>
-                <p className={styles.timelineDesc}>{item.description}</p>
+        <div className={styles.focus}>
+          <h3>Current focus</h3>
+          <dl>
+            {currentFocus.map(({ label, text }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

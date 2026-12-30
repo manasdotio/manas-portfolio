@@ -25,11 +25,13 @@ export type Project = {
   year: number;
   status: "Live" | "In Progress";
   enabled: boolean;
+  summary: string;
   description: string;
   tags: string[];
   liveUrl?: string;
   githubUrl: string;
   image: string;
+  cover?: { src: string; color: string };
   altImage?: string;
   extraImage?: string;
   extraImageCaption?: string;
@@ -38,13 +40,6 @@ export type Project = {
     href: string;
   }>;
   caseStudy: CaseStudy;
-};
-
-export type TimelineItem = {
-  year: string;
-  title: string;
-  description: string;
-  enabled: boolean;
 };
 
 export type MetricItem = {
@@ -139,44 +134,6 @@ export const PORTFOLIO_DATA = {
     { value: "26 Langs", label: "Localized on Intentional YT", enabled: true },
   ] as MetricItem[],
 
-  timeline: [
-    {
-      year: "2026",
-      title: "Intentional YT v3.0 & Fullstack Systems",
-      description:
-        "Launched intentionalyt.me and shipped Intentional YT v3.0 across Chrome, Firefox, and Edge in 26 languages alongside Next.js and TypeScript web systems.",
-      enabled: true,
-    },
-    {
-      year: "2025",
-      title: "Shipping Core Projects",
-      description:
-        "Built WebOS (browser desktop simulator with POSIX VFS & terminal CLI), Intentional YT, and the VividStream video backend.",
-      enabled: true,
-    },
-    {
-      year: "2024",
-      title: "Fullstack & Backend APIs",
-      description:
-        "Learned Node.js, Express, and MongoDB. Built REST APIs with authentication, token rotation, and database queries.",
-      enabled: true,
-    },
-    {
-      year: "2023",
-      title: "React & Modern Frontend",
-      description:
-        "Built interactive web applications using React, TypeScript, and Tailwind CSS. Focused on clean UI and component reusability.",
-      enabled: true,
-    },
-    {
-      year: "2022",
-      title: "First Steps into Coding",
-      description:
-        "Started learning programming fundamentals, semantic HTML, modern CSS layouts, and vanilla JavaScript.",
-      enabled: true,
-    },
-  ] as TimelineItem[],
-
   currentFocus: [
     {
       label: "Building",
@@ -199,12 +156,14 @@ export const PORTFOLIO_DATA = {
       year: 2025,
       status: "Live",
       enabled: true,
+      summary: "A desktop in your browser with a terminal, resizable windows, and a virtual file system.",
       description:
         "Browser-based desktop environment built with React 19, Vite, and Redux Toolkit. Features a multi-instance PID window manager (react-rnd, Alt+Tab, Ctrl+K Spotlight), POSIX virtual file system with drag-and-drop ingestion, interactive Terminal CLI, Task Manager, and File Explorer.",
       tags: ["React", "JavaScript", "Redux", "Tailwind", "Vite", "Vitest"],
       liveUrl: "https://operating-system-nine.vercel.app",
       githubUrl: "https://github.com/manasdotio/operating-system",
       image: "/assets/os.webp",
+      cover: { src: "/assets/desktop-cover.svg", color: "#dbe7ff" },
       caseStudy: {
         tagline: "A multi-instance desktop environment with a POSIX virtual file system and CLI shell running in the browser.",
         overview:
@@ -247,12 +206,14 @@ export const PORTFOLIO_DATA = {
       year: 2026,
       status: "Live",
       enabled: true,
+      summary: "A YouTube extension that caps the feed at 15 videos and lets you set daily watch limits.",
       description:
         "Privacy-first YouTube focus extension (v3.0) for Chrome, Firefox, and Edge in 26 languages. Zero-flash document_start blocking, 15-video Newspaper Cap, hard daily watch limits that pause playback, channel/keyword filters, and Focus Lock — 100% local with zero telemetry.",
       tags: ["JavaScript", "Browser Extension", "Chrome", "Firefox", "Edge", "CSS"],
       liveUrl: "https://www.intentionalyt.me",
       githubUrl: "https://github.com/manasdotio/intentional-yt",
       image: "/assets/intentional-yt.webp",
+      cover: { src: "/assets/focus-cover.svg", color: "#ffe0d6" },
       altImage: "/assets/intentional-yt-cluttered.webp",
       extraImage: "/assets/intentional-yt-panels.webp",
       extraImageCaption: "Intentional YT v3.0 — Channel/Keyword Blocklists, Focus Lock Shield, and Mindful Intent Gate",
@@ -313,12 +274,14 @@ export const PORTFOLIO_DATA = {
       year: 2025,
       status: "In Progress",
       enabled: true,
+      summary: "A video streaming platform with channel subscriptions, watch history, and comments.",
       description:
         "Full-stack MERN video streaming platform with JWT access/refresh token rotation via HttpOnly cookies, Cloudinary-backed media pipeline, and MongoDB aggregation pipelines for feed rankings, watch history, and analytics.",
       tags: ["React", "Node.js", "Express", "MongoDB"],
       liveUrl: "#",
       githubUrl: "https://github.com/manasdotio/vividstream",
       image: "/assets/vividstream.svg",
+      cover: { src: "/assets/stream-cover.svg", color: "#e9dfff" },
       caseStudy: {
         tagline: "Full-stack video streaming and community platform with production-grade authentication.",
         overview:

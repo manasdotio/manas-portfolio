@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" fill="none" stroke="#76261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+  <defs>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v4" stroke-width="1.3"/></pattern>
+  </defs>
+  <g transform="rotate(-9 168 107)">
+    <rect x="99" y="56" width="151" height="109" rx="31" fill="#c63626"/>
+    <rect x="99" y="56" width="151" height="109" rx="31" fill="url(#lines)"/>
+    <rect x="88" y="45" width="151" height="109" rx="30" fill="#ff5140"/>
+    <path d="M97 81v-5q0-22 22-22h30m8 0h10" stroke="#ffc0ab" stroke-width="3"/>
+    <path fill="#fffdf5" d="M146 76q0-5 5-2l41 24q4 2 0 5l-41 23q-5 3-5-3z"/>
+  </g>
+  <g transform="rotate(10 233 139)">
+    <rect x="223" y="85" width="18" height="13" rx="2" fill="#fff9ec"/>
+    <rect x="218" y="80" width="27" height="9" rx="3" fill="#ff8979"/>
+    <path fill="#ff8979" d="m262 104 7-7 7 8-8 8z"/>
+    <circle cx="237" cy="141" r="43" fill="#b73923"/>
+    <circle cx="237" cy="141" r="43" fill="url(#lines)"/>
+    <circle cx="232" cy="138" r="43" fill="#ff9e89"/>
+    <circle cx="232" cy="138" r="35" fill="#fffdf6"/>
+    <path d="M232 109v4m29 25h-4m-25 29v-4m-29-25h4"/>
+    <path d="M232 138v-20m0 20 15 7" stroke-width="4"/>
+    <circle cx="232" cy="138" r="4" fill="#ff5140"/>
+  </g>
+  <path d="M247 39l8-13m0 21 16-6m-12 18 11 1M81 134l-11 1m15 9-16 10m24-3-6 14" stroke="#dc492e"/>
+  <path d="M51 78q1 15 13 16-12 1-13 16-1-15-13-16 12-1 13-16ZM298 96q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12Z" fill="#e33822" stroke="none"/>
+  <path d="M74 48v10m-5-5h10m218 100v9m-4.5-4.5h9" stroke="#e33822" stroke-width="1.8"/>
+</svg>

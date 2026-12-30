@@ -5,7 +5,7 @@ import { useTheme } from "./theme";
 
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, mounted, toggleTheme } = useTheme();
-  const isLight = mounted && theme === "light";
+  const isLight = !mounted || theme === "light";
 
   const handleToggle = () => {
     const next = toggleTheme();

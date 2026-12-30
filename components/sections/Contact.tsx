@@ -19,16 +19,19 @@ const Contact = () => {
         {/* Left Column: Editorial Invite & Direct Channels */}
         <div className={styles.infoCol}>
           <div className={styles.headingWrapper}>
+            <svg width="142" height="72" viewBox="0 0 142 72" fill="none" stroke="var(--color-accent)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true">
+              <path strokeDasharray="4 5" d="M3 58q38 15 49-12C62 18 12 36 39 53q20 12 48-15"/>
+              <path d="m77 24 60-20-22 53-13-19-13 6 4-14zM93 30l44-26-35 34m-13 6 48-40" />
+            </svg>
             <h2 className={styles.headingTitle}>
-              Let&apos;s work together
+              Let’s work <em>together.</em>
             </h2>
             <p className={styles.headingSubtitle}>
-              Have an engineering challenge, a product idea, or an open fullstack role? Reach out directly or send a note here.
+              I’m open to full-time roles and freelance projects. Tell me a little about what you’re building.
             </p>
           </div>
 
-          <div className={styles.directEmailCard}>
-            <span className={styles.emailLabel}>Direct Email</span>
+          <div>
             <a
               href={`mailto:${email}`}
               className={styles.emailValue}

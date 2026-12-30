@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { ReactNode } from "react";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Caveat, Inter } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,11 +8,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const caveat = Caveat({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -125,11 +123,11 @@ const themeBootScript = `
 (function() {
   try {
     var t = localStorage.getItem('portfolio_theme');
-    if (t !== 'light' && t !== 'dark') t = 'dark';
+    if (t !== 'light' && t !== 'dark') t = 'light';
     document.documentElement.dataset.theme = t;
     document.documentElement.style.colorScheme = t;
   } catch (e) {
-    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.theme = 'light';
   }
 })();
 `;
@@ -138,8 +136,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${inter.variable} ${instrumentSerif.variable}`}
+      data-scroll-behavior="smooth"
+      data-theme="light"
+      className={`${inter.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <head>

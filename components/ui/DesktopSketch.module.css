@@ -1,0 +1,41 @@
+.sketch {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  cursor: pointer;
+  color: var(--color-accent-strong);
+  isolation: isolate;
+  border-radius: 20%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sketch::before {
+  content: "";
+  position: absolute;
+  inset: -10% -7%;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--color-accent) 1px, transparent 1.25px);
+  background-size: 16px 16px;
+  opacity: .27;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 73%);
+}
+
+.sketch svg { width: 100%; overflow: visible; }
+:global([data-theme="dark"]) .cables { stroke: #abb8da; }
+.eye { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .eye { animation: blink 5s infinite; }
+  .sketch svg { transition: transform .3s ease; }
+  .sketch:active svg { transform: scale(.975); }
+}
+
+@keyframes blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.12); }
+}
+
+@media (max-width: 767px) {
+  .sketch { width: 86%; max-width: 330px; justify-self: center; }
+}
